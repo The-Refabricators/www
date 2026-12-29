@@ -1,7 +1,7 @@
 /* ==========================================================================
    The Refabricators — calm pixel page
-   Neutral charcoal hero, stepped parchment edge, text-only port cards,
-   install steps, footer. Zero runtime JavaScript.
+   Neutral charcoal hero, stepped parchment edge, port cards with small
+   official mod marks, search/filter enhancement, install steps, footer.
    ========================================================================== */
 
 :root {
@@ -91,6 +91,10 @@ ol {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 img,
@@ -458,11 +462,147 @@ em {
   color: var(--paper-muted);
 }
 
+.rf-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: clamp(24px, 3vw, 34px);
+  padding: 14px 16px;
+  background: var(--paper-2);
+  border: 2px solid #202329;
+  box-shadow: 5px 5px 0 var(--paper-shadow);
+}
+
+.rf-toolbar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.rf-search {
+  position: relative;
+  display: flex;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.rf-search__icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  line-height: 0;
+  color: var(--paper-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.rf-search__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px 8px 36px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--paper-ink);
+  background: var(--paper);
+  border: 2px solid #202329;
+  border-radius: 0;
+  box-shadow: inset 2px 2px 0 #e6dac1;
+  appearance: none;
+}
+
+.rf-search__input::placeholder {
+  color: var(--paper-muted);
+  opacity: 1;
+}
+
+.rf-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.rf-results {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--paper-muted);
+}
+
+.rf-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rf-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--paper-soft);
+  background: var(--paper);
+  border: 2px solid #202329;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--paper-shadow);
+  cursor: pointer;
+  transition:
+    transform 0.08s steps(2, end),
+    box-shadow 0.08s steps(2, end),
+    background-color 0.08s steps(2, end),
+    color 0.08s steps(2, end);
+}
+
+.rf-filter:hover {
+  background: var(--paper-2);
+  color: var(--paper-ink);
+}
+
+.rf-filter:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--paper-shadow);
+}
+
+.rf-filter[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--paper-ink);
+  border-color: var(--paper-ink);
+}
+
+.rf-filter[aria-pressed="true"]:hover {
+  color: var(--paper-2);
+  background: var(--paper-ink);
+}
+
+.rf-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--paper-soft);
+  background: var(--paper-2);
+  border: 2px solid #202329;
+  box-shadow: 5px 5px 0 var(--paper-shadow);
+}
+
 .rf-grid {
   display: grid;
   grid-template-columns: repeat(var(--rf-cols, 2), minmax(0, 1fr));
   gap: clamp(18px, 2.4vw, 28px);
-  margin-top: clamp(24px, 3vw, 34px);
+  margin-top: clamp(18px, 2.2vw, 24px);
 }
 
 .rf-grid__note {
@@ -501,13 +641,54 @@ em {
     clamp(14px, 1.6vw, 18px);
 }
 
+.rf-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rf-card__slot {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--ink-950);
+  border: 2px solid #202329;
+  box-shadow:
+    inset 0 0 0 1px #24221f,
+    inset 0 -3px 0 var(--accent),
+    4px 4px 0 var(--paper-shadow);
+}
+
+.rf-card__logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.rf-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rf-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
 .rf-card__version {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.4;
   letter-spacing: 0.01em;
   color: var(--accent-ink);
@@ -521,22 +702,74 @@ em {
   box-shadow: 0 0 0 1px #202329;
 }
 
+.rf-card__kind {
+  position: relative;
+  padding-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+
+.rf-card__kind::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  content: "";
+  background: var(--accent);
+  box-shadow: 0 0 0 1px #202329;
+  transform: translateY(-50%);
+}
+
 .rf-card__name {
-  margin-top: 2px;
   font-family: var(--font-pixel);
   font-weight: 700;
-  font-size: clamp(1.14rem, 1.6vw, 1.38rem);
-  line-height: 1.32;
+  font-size: clamp(1.14rem, 1.6vw, 1.34rem);
+  line-height: 1.3;
   color: var(--paper-ink);
   text-wrap: balance;
 }
 
 .rf-card__desc {
   max-width: 52ch;
-  margin-bottom: 6px;
   font-size: 16px;
   line-height: 1.62;
   color: var(--paper-soft);
+}
+
+.rf-card__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.rf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--paper-soft);
+  background: var(--paper);
+  border: 2px solid #202329;
+  box-shadow: 2px 2px 0 var(--paper-shadow);
+}
+
+.rf-chip::before {
+  flex-shrink: 0;
+  width: 4px;
+  height: 4px;
+  content: "";
+  background: var(--accent);
+  box-shadow: 0 0 0 1px #202329;
 }
 
 .rf-card__foot {
@@ -829,6 +1062,58 @@ em {
    Responsive
    -------------------------------------------------------------------------- */
 
+@media (min-width: 1201px) {
+  .rf-grid[data-cols="3"] .rf-card__body {
+    padding: 22px 20px 14px;
+  }
+
+  .rf-grid[data-cols="3"] .rf-card__head {
+    gap: 12px;
+  }
+
+  .rf-grid[data-cols="3"] .rf-card__slot {
+    width: 48px;
+    height: 48px;
+  }
+
+  .rf-grid[data-cols="3"] .rf-card__logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .rf-grid[data-cols="4"] .rf-card__body {
+    gap: 8px;
+    padding: 18px 16px 12px;
+  }
+
+  .rf-grid[data-cols="4"] .rf-card__head {
+    gap: 10px;
+  }
+
+  .rf-grid[data-cols="4"] .rf-card__slot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .rf-grid[data-cols="4"] .rf-card__logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .rf-grid[data-cols="4"] .rf-card__name {
+    font-size: 1.12rem;
+  }
+
+  .rf-grid[data-cols="4"] .rf-card__desc {
+    font-size: 15px;
+  }
+
+  .rf-grid[data-cols="4"] .rf-chip {
+    padding: 3px 7px;
+    font-size: 10.5px;
+  }
+}
+
 @media (max-width: 1280px) {
   .rf-hero {
     padding-top: clamp(32px, 4.4vw, 60px);
@@ -938,6 +1223,18 @@ em {
   .rf-nav__link--ext svg {
     width: 9px;
     height: 9px;
+  }
+
+  .rf-toolbar {
+    padding: 12px;
+  }
+
+  .rf-search {
+    flex-basis: 100%;
+  }
+
+  .rf-filter {
+    padding: 0 12px;
   }
 
   .rf-footer__credits {

@@ -2,10 +2,14 @@
 import Icon from "./Icon.astro";
 import {
   ACCENTS,
+  filters,
   gridColumns,
+  kindLabelFor,
   ports,
   requirementFor,
+  searchTextFor,
 } from "../data/refabricators";
+import { asset } from "../lib/url";
 
 const columns = gridColumns(ports.length);
 ---
@@ -20,24 +24,117 @@ const columns = gridColumns(ports.length);
   </header>
 
   <div
+    class="rf-toolbar"
+    role="search"
+    aria-label="Search and filter ports"
+    hidden
+    data-rf-toolbar
+  >
+    <div class="rf-toolbar__row">
+      <div class="rf-search">
+        <label class="rf-sr" for="port-search">Search ports</label>
+        <span class="rf-search__icon" aria-hidden="true">
+          <Icon name="search" size={14} />
+        </span>
+        <input
+          class="rf-search__input"
+          id="port-search"
+          type="search"
+          name="port-search"
+          placeholder="Search ports…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="port-grid"
+          data-rf-search
+        />
+      </div>
+      <p class="rf-results" aria-live="polite" data-rf-results>
+        {ports.length}
+        {ports.length === 1 ? "port" : "ports"}
+      </p>
+    </div>
+    <div class="rf-filters" role="group" aria-label="Filter by category">
+      <button
+        type="button"
+        class="rf-filter"
+        data-rf-filter="all"
+        aria-pressed="true">All</button
+      >
+      {
+        filters.map((filter) => (
+          <button
+            type="button"
+            class="rf-filter"
+            data-rf-filter={filter.id}
+            aria-pressed="false"
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="rf-empty" hidden data-rf-empty>
+    <p class="rf-empty__text" data-rf-empty-text>No ports match.</p>
+    <button type="button" class="rf-filter rf-empty__clear" data-rf-clear>
+      Reset filters
+    </button>
+  </div>
+
+  <div
     class="rf-grid"
+    id="port-grid"
+    data-rf-grid
     data-count={ports.length}
+    data-cols={columns}
     style={`--rf-cols:${columns}`}
   >
     {
       ports.map((port) => (
         <article
           class="rf-card"
-          data-mod={port.id}
+          id={`port-${port.id}`}
+          data-port={port.id}
           data-accent={port.accent}
+          data-categories={port.categories.join(" ")}
+          data-search={searchTextFor(port)}
           style={`--accent:${ACCENTS[port.accent].strip};--accent-ink:${ACCENTS[port.accent].ink}`}
         >
           <div class="rf-card__body">
-            <p class="rf-card__version">
-              <span class="rf-card__dot" aria-hidden="true" />v{port.version}
-            </p>
-            <h3 class="rf-card__name">{port.name}</h3>
+            <div class="rf-card__head">
+              <span class="rf-card__slot">
+                <img
+                  class="rf-card__logo"
+                  src={asset(port.logo)}
+                  alt=""
+                  width="40"
+                  height="40"
+                  decoding="async"
+                />
+              </span>
+              <div class="rf-card__heading">
+                <p class="rf-card__meta">
+                  <span class="rf-card__version">
+                    <span class="rf-card__dot" aria-hidden="true" />v{
+                      port.version
+                    }
+                  </span>
+                  <span class="rf-card__kind">{kindLabelFor(port)}</span>
+                </p>
+                <h3 class="rf-card__name">{port.name}</h3>
+              </div>
+            </div>
+
             <p class="rf-card__desc">{port.description}</p>
+
+            <ul
+              class="rf-card__features"
+              aria-label={`${port.name} highlights`}
+            >
+              {port.features.map((feature) => <li class="rf-chip">{feature}</li>)}
+            </ul>
+
             <div class="rf-card__foot">
               <p class="rf-card__req">{requirementFor(port)}</p>
               <div class="rf-card__links">
@@ -78,3 +175,9 @@ const columns = gridColumns(ports.length);
     release page.
   </p>
 </section>
+
+<script>
+  import { initPortFilter } from "../scripts/port-filter";
+
+  initPortFilter();
+</script>
