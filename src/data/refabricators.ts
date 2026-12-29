@@ -32,21 +32,24 @@ export interface ModPort {
   jar?: string;
   description: string;
   features: string[];
-  requirementLine: string;
+  /** Card requirement note; omit for add-ons, whose line is derived from dependsOn. */
+  requirementLine?: string;
   /** Hard mod dependencies by id (Fabric API is implicit for every port). */
   dependsOn: ModId[];
-  /** Human readable requirement summary used by the loadout manifest. */
-  needsLabel: string;
   requirements: Requirement[];
   bundled: string[];
   optional: string[];
   overview: string[];
   installNote: string;
-  extras?: string[];
+  /** Path relative to the site base, e.g. "logos/create.png". */
   logo: { src: string; alt: string };
-  dialogImage?: { src: string; alt: string; caption: string };
-  /** Short line shown in the loadout tile and wiring diagram. */
-  loadoutNote: string;
+  dialogImage?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+  };
 }
 
 export const ports: ModPort[] = [
@@ -74,7 +77,6 @@ export const ports: ModPort[] = [
     ],
     requirementLine: "Fabric API only — everything else bundled",
     dependsOn: [],
-    needsLabel: "Fabric API only",
     requirements: [
       { label: "Minecraft", value: "1.21.1" },
       { label: "Java", value: "21" },
@@ -105,9 +107,7 @@ export const ports: ModPort[] = [
     ],
     installNote:
       "Drop create-fabric-1.21.1-6.0.0.0+mc1.21.1.jar into your mods folder alongside Fabric API. Fresh Fabric worlds and datapacks are supported.",
-    extras: ["Quilt: not tested."],
-    logo: { src: "/logos/create.png", alt: "Create Refabricated logo" },
-    loadoutNote: "Standalone — hub for both Create add-ons",
+    logo: { src: "logos/create.png", alt: "Create Refabricated logo" },
   },
   {
     id: "create-additions",
@@ -132,15 +132,12 @@ export const ports: ModPort[] = [
       "20 blocks · 154 recipes",
       "Accumulators, wires, Tesla coil",
     ],
-    requirementLine: "Create Refabricated 6.0.0.0 + Fabric API",
     dependsOn: ["create"],
-    needsLabel: "Create Refabricated 6.0.0.0 + Fabric API",
     requirements: [
       { label: "Minecraft", value: "1.21.1" },
       { label: "Java", value: "21" },
       { label: "Fabric Loader", value: "0.17.3+" },
       { label: "Fabric API", value: "0.116.19+1.21.1" },
-      { label: "Create Refabricated", value: "6.0.0.0" },
     ],
     bundled: ["Graft", "Forge Config API Port", "Energy API"],
     optional: [
@@ -157,12 +154,10 @@ export const ports: ModPort[] = [
     ],
     installNote:
       "Drop createaddition-fabric-1.21.1-1.7.2.0+mc1.21.1.jar into your mods folder together with Create Refabricated 6.0.0.0 and Fabric API 0.116.19+1.21.1. Config defaults are written to config/createaddition-common.toml on first launch.",
-    extras: ["Quilt: not tested."],
     logo: {
-      src: "/logos/create-additions.png",
+      src: "logos/create-additions.png",
       alt: "Create Crafts & Additions Refabricated logo",
     },
-    loadoutNote: "Add-on — needs Create Refabricated",
   },
   {
     id: "industrial-foregoing",
@@ -189,7 +184,6 @@ export const ports: ModPort[] = [
     ],
     requirementLine: "Fabric API only — Titanium and Graft bundled",
     dependsOn: [],
-    needsLabel: "Fabric API only",
     requirements: [
       { label: "Minecraft", value: "1.21.1" },
       { label: "Java", value: "21" },
@@ -200,6 +194,7 @@ export const ports: ModPort[] = [
     optional: [
       "JEI",
       "EMI",
+      "Jade",
       "Patchouli",
       "Trinkets (+ CCA)",
       "FTB Chunks (+ FTB Library / Teams, Architectury)",
@@ -211,17 +206,17 @@ export const ports: ModPort[] = [
     ],
     installNote:
       "Drop industrialforegoing-fabric-1.21.1-3.6.40+mc1.21.1.jar into your mods folder alongside Fabric API. Configs generate in config/industrialforegoing/ on first launch, and the Infinity Backpack opens with its own keybind.",
-    extras: ["Quilt: not tested."],
     logo: {
-      src: "/logos/industrial-foregoing.png",
+      src: "logos/industrial-foregoing.png",
       alt: "Industrial Foregoing Refabricated logo",
     },
     dialogImage: {
-      src: "/logos/industrial-foregoing-gui.png",
+      src: "logos/industrial-foregoing-gui.png",
       alt: "A Dissolution Chamber machine interface from Industrial Foregoing Refabricated running in Minecraft 1.21.1",
       caption: "A Dissolution Chamber interface in game.",
+      width: 960,
+      height: 480,
     },
-    loadoutNote: "Standalone — needs only Fabric API",
   },
   {
     id: "steam-n-rails",
@@ -245,15 +240,12 @@ export const ports: ModPort[] = [
       "Semaphores and conductors",
       "Bogeys, paint, smokestacks",
     ],
-    requirementLine: "Create Refabricated 6.0.0.0 + Fabric API",
     dependsOn: ["create"],
-    needsLabel: "Create Refabricated 6.0.0.0 + Fabric API",
     requirements: [
       { label: "Minecraft", value: "1.21.1" },
       { label: "Java", value: "21" },
       { label: "Fabric Loader", value: "0.16.10+" },
       { label: "Fabric API", value: "0.116.1+" },
-      { label: "Create Refabricated", value: "6.0.0.0" },
     ],
     bundled: ["MixinExtras", "Fabric ASM"],
     optional: [
@@ -271,12 +263,10 @@ export const ports: ModPort[] = [
     ],
     installNote:
       "Drop Steam_Rails-1.8.2+fabric-mc1.21.1.jar into your mods folder with Create Refabricated 6.0.0.0 and Fabric API 0.116.1+. Railway config files generate in config/ on first launch.",
-    extras: ["Quilt: not tested."],
     logo: {
-      src: "/logos/steam-n-rails.png",
+      src: "logos/steam-n-rails.png",
       alt: "Create: Steam 'n' Rails Refabricated logo",
     },
-    loadoutNote: "Add-on — needs Create Refabricated",
   },
   {
     id: "mekanism",
@@ -294,19 +284,72 @@ export const ports: ModPort[] = [
     features: [],
     requirementLine: "No public release yet — watch the GitHub org",
     dependsOn: [],
-    needsLabel: "In development",
     requirements: [],
     bundled: [],
     optional: [],
     overview: [],
     installNote: "",
     logo: { src: "", alt: "" },
-    loadoutNote: "In development — not available yet",
   },
 ];
 
+export function portById(id: ModId): ModPort {
+  const port = ports.find((p) => p.id === id);
+  if (!port) throw new Error(`Unknown port: ${id}`);
+  return port;
+}
+
 export const livePorts = ports.filter((p) => p.status === "live");
-export const devPorts = ports.filter((p) => p.status === "dev");
+
+/** Drop the "Refabricated" suffix for compact prose. */
+export function plainName(port: ModPort): string {
+  return port.name.replace(/ Refabricated$/, "");
+}
+
+/** Read a requirement value from a port's requirement table. */
+export function requirementOf(port: ModPort, label: string): string {
+  return port.requirements.find((r) => r.label === label)?.value ?? "";
+}
+
+/** Requirements shown in the dialog: own requirements plus derived mod dependencies. */
+export function requirementsFor(port: ModPort): Requirement[] {
+  return [
+    ...port.requirements,
+    ...port.dependsOn.map((id) => {
+      const dep = portById(id);
+      return { label: dep.name, value: dep.version ?? "" };
+    }),
+  ];
+}
+
+/** "Create Refabricated 6.0.0.0 + Fabric API" for add-ons. */
+function dependencyList(port: ModPort): string {
+  const deps = port.dependsOn.map((id) => {
+    const dep = portById(id);
+    return `${dep.name} ${dep.version}`;
+  });
+  return [...deps, "Fabric API"].join(" + ");
+}
+
+export function externalDependencies(port: ModPort): string {
+  return port.dependsOn.length > 0 ? dependencyList(port) : "Fabric API only";
+}
+
+export function cardRequirement(port: ModPort): string {
+  if (port.dependsOn.length === 0) return port.requirementLine ?? "";
+  return dependencyList(port);
+}
+
+/** One-line hint for loadout tiles and the manifest. */
+export function loadoutNeed(port: ModPort): string {
+  if (port.dependsOn.length === 0) return "Standalone · Fabric API only";
+  return `Needs ${port.dependsOn
+    .map((id) => {
+      const dep = portById(id);
+      return `${dep.name} ${dep.version}`;
+    })
+    .join(" + ")}`;
+}
 
 /** Order used by the loadout manifest: dependencies always come first. */
 export const loadoutOrder: ModId[] = [
@@ -316,12 +359,41 @@ export const loadoutOrder: ModId[] = [
   "steam-n-rails",
 ];
 
+/** Newest requirements across all four ports; every one of them is satisfied by this set. */
 export const baseStack = [
-  { label: "Minecraft", value: "1.21.1" },
-  { label: "Java", value: "21" },
-  { label: "Fabric Loader", value: "0.17.3+" },
-  { label: "Fabric API", value: "0.116.19+1.21.1" },
-] as const;
+  { label: "Minecraft", value: requirementOf(portById("create"), "Minecraft") },
+  { label: "Java", value: requirementOf(portById("create"), "Java") },
+  {
+    label: "Fabric Loader",
+    value: requirementOf(portById("create-additions"), "Fabric Loader"),
+  },
+  {
+    label: "Fabric API",
+    value: requirementOf(portById("create-additions"), "Fabric API"),
+  },
+];
+
+export function baseValue(label: string): string {
+  return baseStack.find((item) => item.label === label)?.value ?? "";
+}
+
+/** Fabric Loader requirements grouped from lowest to highest, derived from the ports. */
+export const loaderGroups = [
+  ...new Set(livePorts.map((p) => requirementOf(p, "Fabric Loader"))),
+]
+  .sort((a, b) => parseFloat(a) - parseFloat(b))
+  .map((value) => ({
+    value,
+    ports: livePorts.filter((p) => requirementOf(p, "Fabric Loader") === value),
+  }));
+
+export const loaderMin = loaderGroups[0];
+
+export function joinNames(names: string[]): string {
+  if (names.length <= 1) return names.join("");
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
 
 export const presets = [
   { id: "just-create", label: "Just Create", ids: ["create"] as ModId[] },
@@ -347,18 +419,34 @@ export interface FaqItem {
   a: string;
 }
 
+const create = portById("create");
+const cca = portById("create-additions");
+const snr = portById("steam-n-rails");
+
+const loaderFaq = loaderGroups
+  .map((group, index) => {
+    const names = joinNames(group.ports.map(plainName));
+    const verb = group.ports.length === 1 ? "asks" : "ask";
+    const tail =
+      index === loaderGroups.length - 1 && loaderGroups.length > 1
+        ? `, which covers all four`
+        : "";
+    return `${names} ${verb} for ${group.value}${tail}`;
+  })
+  .join("; ");
+
 export const faqs: FaqItem[] = [
   {
     q: "Is this official?",
     a: "No. These are unofficial community ports of open-source mods to Fabric 1.21.1. All credit for the original mods goes to their authors and teams. The Refabricators is not affiliated with Mojang, the original mod authors, or their teams.",
   },
   {
-    q: "Do my existing worlds and IDs work?",
+    q: "Do existing IDs, schematics and datapacks still work?",
     a: "Namespaced IDs are preserved, including create:, createaddition: and railways:, so blocks, items, fluids and recipes keep their identifiers. Create Refabricated also reads legacy Create fluid NBT and old deployer item NBT from 1.20.1 structures and schematics. Fresh Fabric worlds and datapacks are supported.",
   },
   {
     q: "What do I need to install?",
-    a: "Minecraft 1.21.1, Java 21, Fabric Loader and Fabric API 0.116.19+1.21.1. Create Crafts & Additions and Steam 'n' Rails also need Create Refabricated 6.0.0.0. Create uses Loader 0.16.10+, Steam 'n' Rails 0.16.10+ and Industrial Foregoing 0.16.10+; Create Crafts & Additions asks for 0.17.3+, which covers all four. Everything else — Porting Lib, Ponder, Flywheel, Registrate, Titanium, Graft, the Energy API and friends — is bundled inside the jars.",
+    a: `Minecraft ${baseValue("Minecraft")}, Java ${baseValue("Java")}, Fabric Loader and Fabric API ${baseValue("Fabric API")}. ${plainName(cca)} and ${plainName(snr)} also need ${create.name} ${create.version}. Fabric Loader: ${loaderFaq}. Everything else — Porting Lib, Ponder, Flywheel, Registrate, Titanium, Graft, the Energy API and friends — is bundled inside the jars.`,
   },
   {
     q: "Is Quilt supported?",
@@ -418,12 +506,13 @@ export function loadoutPayload() {
     base: baseStack,
     presets: presets.map((p) => ({ id: p.id, label: p.label, ids: p.ids })),
     mods: livePorts.map((p) => ({
-      id: p.id,
+      id: p.id as string,
       name: p.name,
       version: p.version ?? "",
       jar: p.jar ?? "",
       releaseUrl: p.releasesUrl ?? SITE.orgUrl,
-      dependsOn: p.dependsOn,
+      dependsOn: p.dependsOn as string[],
+      needs: loadoutNeed(p),
     })),
   };
 }

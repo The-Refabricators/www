@@ -112,7 +112,7 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-1);
-  background-image: url("/textures/deepslate.svg");
+  background-image: var(--rf-tile);
   background-size: 96px 96px;
   color: var(--text);
   font-family: var(--font-sans);
@@ -814,6 +814,10 @@ em {
   box-shadow:
     inset 1px 1px 0 #1c3a2a,
     2px 2px 0 var(--shadow);
+  white-space: nowrap;
+}
+
+.rf-status__text {
   white-space: nowrap;
 }
 
@@ -2812,6 +2816,31 @@ em {
     6px 6px 0 var(--shadow);
 }
 
+.rf-wire-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-soft);
+  background: #0a101b;
+  border: 2px solid #22324c;
+  box-shadow: inset 1px 1px 0 #17253c;
+}
+
+.rf-wire-hint::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.42em;
+  background: var(--brass);
+  box-shadow: 0 0 0 2px #05080e;
+}
+
 .rf-wire-stage {
   --wg: 72px;
   --wcol: calc((100% - 2 * var(--wg)) / 3);
@@ -2839,10 +2868,26 @@ em {
     opacity 0.08s steps(2, end);
 }
 
+.rf-node {
+  cursor: pointer;
+  user-select: none;
+}
+
 .rf-node:hover,
-.rf-node:focus-visible {
+.rf-node:focus-visible,
+.rf-node.is-pinned,
+.rf-node[aria-pressed="true"] {
   border-color: var(--accent);
   outline: none;
+}
+
+.rf-node.is-pinned,
+.rf-node[aria-pressed="true"] {
+  box-shadow:
+    inset 2px 2px 0 var(--accent-lo),
+    inset -2px -2px 0 var(--bevel-lo),
+    0 0 0 2px var(--accent-lo),
+    4px 4px 0 var(--shadow);
 }
 
 .rf-node:focus-visible {
@@ -3133,18 +3178,6 @@ em {
   align-items: flex-start;
 }
 
-.rf-wire-note {
-  position: absolute;
-  left: calc(var(--wcol) + var(--wg) + 12px);
-  top: 250px;
-  width: calc(var(--wcol) / 2 - 28px);
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.55;
-  color: var(--faint);
-}
-
 .rf-wire--if::after,
 .rf-wire--mek::after {
   content: "";
@@ -3374,6 +3407,7 @@ em {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   padding: 10px 10px;
   background: #0d1626;
   border: 2px solid var(--line);
@@ -3396,6 +3430,8 @@ em {
   font-size: 11.5px;
   line-height: 1.35;
   color: var(--text);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .rf-tree__meta {
@@ -3403,6 +3439,11 @@ em {
   font-size: 11px;
   line-height: 1.4;
   color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.rf-tree__card > .rf-version {
+  flex-shrink: 0;
 }
 
 .rf-tree__item--hub > .rf-tree__card {
@@ -3780,7 +3821,8 @@ em {
   }
 
   .rf-crate {
-    max-width: 720px;
+    width: 100%;
+    max-width: none;
   }
 }
 
@@ -3809,6 +3851,10 @@ em {
 }
 
 @media (max-width: 960px) {
+  .rf-wire-desktop {
+    display: none;
+  }
+
   .rf-wire-stage {
     display: none;
   }
@@ -3843,24 +3889,28 @@ em {
       "brand meta"
       "nav nav";
     height: auto;
-    gap: 0;
+    column-gap: 8px;
+    row-gap: 0;
     padding-top: 6px;
     padding-inline: 0;
   }
 
   .rf-brand {
     grid-area: brand;
+    justify-self: start;
     padding-left: var(--gutter);
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .rf-brand__mark {
+    width: 22px;
+    height: 22px;
   }
 
   .rf-brand__text {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.02em;
-  }
-
-  .rf-brand__the {
-    display: none;
   }
 
   .rf-header__meta {
@@ -3870,10 +3920,19 @@ em {
   }
 
   .rf-status {
-    height: 38px;
-    padding: 0 8px;
-    font-size: 9.5px;
+    height: 44px;
+    padding: 0 7px;
+    font-size: 9px;
     gap: 6px;
+  }
+
+  .rf-status__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    line-height: 1.2;
+    white-space: nowrap;
   }
 
   .rf-header__gh {
@@ -4159,6 +4218,41 @@ em {
   }
 }
 
+@media (max-width: 359px) {
+  /* Keep the full THE REFABRICATORS wordmark readable with room to spare. */
+  .rf-status {
+    display: none;
+  }
+}
+
+@media (max-width: 370px) {
+  /* Very narrow phones: give the version chip its own row under the text so
+     names and metadata never run into it. */
+  .rf-tree__card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 9px;
+    row-gap: 7px;
+  }
+
+  .rf-tree__card > .rf-node__slot {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .rf-tree__card > .rf-tree__text {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .rf-tree__card > .rf-version {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+
 @media (max-width: 400px) {
   .rf-bay__legend li {
     font-size: 11px;
@@ -4289,6 +4383,42 @@ html.rf-og {
 }
 
 /* --------------------------------------------------------------------------
+   No-JavaScript fallback: static starter loadout, no dead controls
+   -------------------------------------------------------------------------- */
+
+.rf-workbench__nojs {
+  display: none;
+}
+
+html:not(.js) .rf-presets,
+html:not(.js) .rf-copy,
+html:not(.js) [data-dialog-open] {
+  display: none !important;
+}
+
+html:not(.js) .rf-tile {
+  pointer-events: none;
+  cursor: default;
+}
+
+html:not(.js) .rf-workbench__nojs {
+  display: block;
+  margin: 0 20px 14px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-soft);
+  background: #0a111c;
+  border: 2px dashed #3a4f73;
+}
+
+@media (max-width: 560px) {
+  html:not(.js) .rf-workbench__nojs {
+    margin: 0 14px 14px;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Reduced motion
    -------------------------------------------------------------------------- */
 
@@ -4331,8 +4461,7 @@ html.rf-og {
   .rf-sc-steam,
   .rf-spark,
   .rf-sc-spark,
-  .rf-sc-bolt--b,
-  .rf-sc-steam {
+  .rf-sc-bolt--b {
     animation: none !important;
     opacity: 0;
   }

@@ -1,6 +1,11 @@
 ---
 import Icon from "./Icon.astro";
-import type { ModPort } from "../../data/refabricators";
+import {
+  externalDependencies,
+  requirementsFor,
+  type ModPort,
+} from "../../data/refabricators";
+import { asset } from "../../lib/url";
 
 interface Props {
   port: ModPort;
@@ -19,7 +24,7 @@ const titleId = `dlg-${port.id}-title`;
     <header class="rf-dialog__head">
       <span class="rf-medallion rf-medallion--lg">
         <img
-          src={port.logo.src}
+          src={asset(port.logo.src)}
           alt={port.logo.alt}
           width="64"
           height="64"
@@ -59,7 +64,7 @@ const titleId = `dlg-${port.id}-title`;
           <h4 class="rf-dialog__h">Requirements</h4>
           <dl class="rf-reqlist">
             {
-              port.requirements.map((req) => (
+              requirementsFor(port).map((req) => (
                 <div>
                   <dt>{req.label}</dt>
                   <dd>{req.value}</dd>
@@ -68,7 +73,8 @@ const titleId = `dlg-${port.id}-title`;
             }
           </dl>
           <p class="rf-dialog__fine">
-            External mod dependencies: {port.needsLabel}. Quilt: not tested.
+            External mod dependencies: {externalDependencies(port)}. Quilt: not
+            tested.
           </p>
         </section>
 
@@ -99,10 +105,10 @@ const titleId = `dlg-${port.id}-title`;
         port.dialogImage && (
           <figure class="rf-dialog__figure">
             <img
-              src={port.dialogImage.src}
+              src={asset(port.dialogImage.src)}
               alt={port.dialogImage.alt}
-              width="960"
-              height="540"
+              width={port.dialogImage.width}
+              height={port.dialogImage.height}
               loading="lazy"
               decoding="async"
             />
@@ -119,7 +125,7 @@ const titleId = `dlg-${port.id}-title`;
           <code>{port.jar}</code>
         </p>
         <p class="rf-dialog__fine">
-          Fresh Fabric worlds and datapacks are supported. Quilt: not tested.
+          Fresh Fabric worlds and datapacks are supported.
         </p>
       </section>
 

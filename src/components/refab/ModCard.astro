@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
-import type { ModPort } from "../../data/refabricators";
+import { cardRequirement, type ModPort } from "../../data/refabricators";
+import { asset } from "../../lib/url";
 import {
   ccaScene,
   createScene,
@@ -51,7 +52,7 @@ const scene = scenes[port.id];
           <div class="rf-card__id">
             <span class="rf-medallion">
               <img
-                src={port.logo.src}
+                src={asset(port.logo.src)}
                 alt=""
                 width="52"
                 height="52"
@@ -79,7 +80,7 @@ const scene = scenes[port.id];
 
         <p class="rf-card__req">
           <span class="rf-reqtag">Requires</span>
-          <span>{port.requirementLine}</span>
+          <span>{cardRequirement(port)}</span>
         </p>
 
         <div class="rf-card__actions">

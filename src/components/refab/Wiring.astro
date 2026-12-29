@@ -1,14 +1,31 @@
 ---
 import Icon from "./Icon.astro";
-import { ports, type ModId, type ModPort } from "../../data/refabricators";
+import {
+  baseValue,
+  joinNames,
+  loaderMin,
+  plainName,
+  portById,
+  requirementOf,
+  type ModPort,
+} from "../../data/refabricators";
+import { asset } from "../../lib/url";
 
-const byId = (id: ModId) => ports.find((p) => p.id === id) as ModPort;
+const create = portById("create");
+const cca = portById("create-additions");
+const snr = portById("steam-n-rails");
+const fore = portById("industrial-foregoing");
+const mek = portById("mekanism");
 
-const cca = byId("create-additions");
-const create = byId("create");
-const snr = byId("steam-n-rails");
-const fore = byId("industrial-foregoing");
-const mek = byId("mekanism");
+const minecraft = baseValue("Minecraft");
+const java = baseValue("Java");
+const loader = baseValue("Fabric Loader");
+const fabricApi = baseValue("Fabric API");
+const createFabricApi = requirementOf(create, "Fabric API");
+const loaderLowerNames = joinNames(loaderMin.ports.map(plainName));
+
+const v = (port: ModPort) => `v${port.version ?? ""}`;
+const needsCreate = () => `Needs ${create.shortName} ${create.version ?? ""}`;
 
 const stageNodes: {
   key: string;
@@ -23,33 +40,33 @@ const stageNodes: {
     key: "cca",
     port: cca,
     cls: "rf-node--cca",
-    chip: "v1.7.2",
-    need: "Needs Create 6.0.0.0",
-    aria: "Create Crafts & Additions 1.7.2, requires Create Refabricated 6.0.0.0",
+    chip: v(cca),
+    need: needsCreate(),
+    aria: `${cca.name} ${cca.version}, requires ${create.name} ${create.version}`,
   },
   {
     key: "create",
     port: create,
     cls: "rf-node--create",
-    chip: "v6.0.0.0",
-    need: "Hub · needs Fabric API 0.116.1+",
-    aria: "Create Refabricated 6.0.0.0, hub for both add-ons, needs Fabric API",
+    chip: v(create),
+    need: `Hub · needs Fabric API ${createFabricApi}`,
+    aria: `${create.name} ${create.version}, hub for both add-ons, needs Fabric API ${createFabricApi}`,
   },
   {
     key: "snr",
     port: snr,
     cls: "rf-node--snr",
-    chip: "v1.8.2",
-    need: "Needs Create 6.0.0.0",
-    aria: "Create: Steam 'n' Rails 1.8.2, requires Create Refabricated 6.0.0.0",
+    chip: v(snr),
+    need: needsCreate(),
+    aria: `${snr.name} ${snr.version}, requires ${create.name} ${create.version}`,
   },
   {
     key: "if",
     port: fore,
     cls: "rf-node--if",
-    chip: "v3.6.40",
+    chip: v(fore),
     need: "Standalone · needs Fabric API",
-    aria: "Industrial Foregoing 3.6.40, standalone, needs Fabric API",
+    aria: `${fore.name} ${fore.version}, standalone, needs Fabric API`,
   },
   {
     key: "mek",
@@ -58,9 +75,14 @@ const stageNodes: {
     chip: "In development",
     need: "Not wired yet · on the workbench",
     ghost: true,
-    aria: "Mekanism Refabricated, in development, no public release yet",
+    aria: `${mek.name}, in development, no public release yet`,
   },
 ];
+
+const stageLabel = `Dependency schematic. Fabric API ${fabricApi}, Minecraft ${minecraft} and Java ${java} form the base. ${create.name} ${create.version} and ${fore.name} ${fore.version} sit on that base. ${cca.name} ${cca.version} and ${snr.name} ${snr.version} require ${create.name}. ${mek.name} is in development and not wired yet.`;
+const treeLabel = `Dependency tree. Fabric API ${fabricApi}, Minecraft ${minecraft}, Java ${java} and Fabric Loader form the base. ${create.name} ${create.version} branches to ${cca.name} ${cca.version} and ${snr.name} ${snr.version}. ${fore.name} ${fore.version} is standalone on the base. ${mek.name} is in development.`;
+const treeNote = `Newest requirements shown — they satisfy every port. Fabric Loader ${loader} covers every port; ${loaderMin.value} is enough for ${loaderLowerNames}. Quilt: not tested.`;
+const hint = `Hover, focus or tap a module to trace its wires. Click or press Enter to pin; click again or Escape to clear. Fabric Loader ${loader} covers all four — ${loaderMin.value} is enough for ${loaderLowerNames}.`;
 ---
 
 <section class="rf-section" id="wiring" aria-labelledby="wiring-title">
@@ -76,164 +98,167 @@ const stageNodes: {
       </p>
       <h2 class="rf-sechead__title" id="wiring-title">What needs what.</h2>
       <p class="rf-sechead__desc">
-        Every port plugs into the same Minecraft 1.21.1, Java 21 and Fabric API
-        base. Create Refabricated sits in the middle because both Create add-ons
+        Every port plugs into the same Minecraft {minecraft}, Java {java} and Fabric
+        API base. Create Refabricated sits in the middle because both Create add-ons
         depend on it; Industrial Foregoing wires straight in.
       </p>
     </header>
 
     <div class="rf-wires">
       <!-- Desktop / tablet schematic -->
-      <div
-        class="rf-wire-stage"
-        data-wire-stage
-        role="group"
-        aria-label="Dependency schematic. Fabric API 0.116.19+1.21.1, Minecraft 1.21.1 and Java 21 form the base. Create Refabricated 6.0.0.0 and Industrial Foregoing 3.6.40 sit on that base. Create Crafts & Additions 1.7.2 and Create: Steam 'n' Rails 1.8.2 require Create Refabricated. Mekanism Refabricated is in development and not wired yet."
-      >
-        {
-          stageNodes.map((node) => (
-            <div
-              class={`rf-node ${node.cls}${node.ghost ? " rf-node--ghost" : ""}`}
-              data-node={node.key}
-              data-mod={node.port.id}
-              tabindex="0"
-              role="group"
-              aria-label={node.aria}
-            >
-              <div class="rf-node__top">
-                <span class="rf-node__slot">
-                  {node.ghost ? (
-                    <Icon name="atom" size={22} />
-                  ) : (
-                    <img
-                      src={node.port.logo.src}
-                      alt=""
-                      width="36"
-                      height="36"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                </span>
-                <span
-                  class={`rf-version rf-version--sm${node.ghost ? " rf-version--dev" : ""}`}
-                >
-                  {node.chip}
-                </span>
+      <div class="rf-wire-desktop">
+        <div
+          class="rf-wire-stage"
+          data-wire-stage
+          role="group"
+          aria-label={stageLabel}
+          aria-describedby="rf-wire-hint"
+        >
+          {
+            stageNodes.map((node) => (
+              <div
+                class={`rf-node ${node.cls}${node.ghost ? " rf-node--ghost" : ""}`}
+                data-node={node.key}
+                data-mod={node.port.id}
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-label={node.aria}
+              >
+                <div class="rf-node__top">
+                  <span class="rf-node__slot">
+                    {node.ghost ? (
+                      <Icon name="atom" size={22} />
+                    ) : (
+                      <img
+                        src={asset(node.port.logo.src)}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                  </span>
+                  <span
+                    class={`rf-version rf-version--sm${node.ghost ? " rf-version--dev" : ""}`}
+                  >
+                    {node.chip}
+                  </span>
+                </div>
+                <h3 class="rf-node__name">{node.port.shortName}</h3>
+                <p class="rf-node__need">{node.need}</p>
               </div>
-              <h3 class="rf-node__name">{node.port.shortName}</h3>
-              <p class="rf-node__need">{node.need}</p>
-            </div>
-          ))
-        }
+            ))
+          }
 
-        <!-- wires -->
-        <div
-          class="rf-wire rf-wire--cca"
-          data-wire="cca"
-          data-link="cca create"
-          aria-hidden="true"
-        >
-        </div>
-        <div
-          class="rf-wire rf-wire--snr"
-          data-wire="snr"
-          data-link="create snr"
-          aria-hidden="true"
-        >
-        </div>
-        <div
-          class="rf-wire rf-wire--create"
-          data-wire="create"
-          data-link="create"
-          aria-hidden="true"
-        >
-        </div>
-        <div
-          class="rf-wire rf-wire--if"
-          data-wire="if"
-          data-link="if"
-          aria-hidden="true"
-        >
-        </div>
-        <div
-          class="rf-wire rf-wire--mek"
-          data-wire="mek"
-          data-link="mek"
-          aria-hidden="true"
-        >
-        </div>
-
-        <!-- wire labels -->
-        <span
-          class="rf-wire-label rf-wire-label--cca"
-          data-link="cca create"
-          aria-hidden="true"
-        >
-          <em>requires</em>
-          <b>Create</b>
-          <b>6.0.0.0</b>
-        </span>
-        <span
-          class="rf-wire-label rf-wire-label--snr"
-          data-link="create snr"
-          aria-hidden="true"
-        >
-          <em>requires</em>
-          <b>Create</b>
-          <b>6.0.0.0</b>
-        </span>
-        <span
-          class="rf-wire-label rf-wire-label--create"
-          data-link="create"
-          aria-hidden="true"
-        >
-          <em>needs</em>
-          <b>Fabric API</b>
-          <b>0.116.1+</b>
-        </span>
-        <p class="rf-wire-note" aria-hidden="true">
-          Hover or focus a module to trace its wires.
-        </p>
-
-        <!-- base plate -->
-        <div class="rf-bus">
-          <div class="rf-bus__api">
-            <span class="rf-bus__tag">Base bus</span>
-            <strong>Fabric API 0.116.19+1.21.1</strong>
-            <span class="rf-bus__note">one API for all four ports</span>
+          <!-- wires -->
+          <div
+            class="rf-wire rf-wire--cca"
+            data-wire="cca"
+            data-link="cca create"
+            aria-hidden="true"
+          >
           </div>
-          <div class="rf-bus__row">
-            <div class="rf-bus__cell">
-              <span>Minecraft</span>
-              <strong>1.21.1</strong>
-            </div>
-            <div class="rf-bus__cell">
-              <span>Java</span>
-              <strong>21</strong>
-            </div>
-            <div class="rf-bus__cell rf-bus__cell--wide">
-              <span>Fabric Loader</span>
-              <strong>0.16.10+ <em>· 0.17.3+ for CCA</em></strong>
-            </div>
+          <div
+            class="rf-wire rf-wire--snr"
+            data-wire="snr"
+            data-link="create snr"
+            aria-hidden="true"
+          >
           </div>
-          <p class="rf-bus__fine">
-            Newest requirements shown — they satisfy every port. Quilt: not
-            tested.
-          </p>
+          <div
+            class="rf-wire rf-wire--create"
+            data-wire="create"
+            data-link="create"
+            aria-hidden="true"
+          >
+          </div>
+          <div
+            class="rf-wire rf-wire--if"
+            data-wire="if"
+            data-link="if"
+            aria-hidden="true"
+          >
+          </div>
+          <div
+            class="rf-wire rf-wire--mek"
+            data-wire="mek"
+            data-link="mek"
+            aria-hidden="true"
+          >
+          </div>
+
+          <!-- wire labels: each carries the single key of its own wire -->
+          <span
+            class="rf-wire-label rf-wire-label--cca"
+            data-link="cca"
+            aria-hidden="true"
+          >
+            <em>requires</em>
+            <b>{create.shortName}</b>
+            <b>{create.version}</b>
+          </span>
+          <span
+            class="rf-wire-label rf-wire-label--snr"
+            data-link="snr"
+            aria-hidden="true"
+          >
+            <em>requires</em>
+            <b>{create.shortName}</b>
+            <b>{create.version}</b>
+          </span>
+          <span
+            class="rf-wire-label rf-wire-label--create"
+            data-link="create"
+            aria-hidden="true"
+          >
+            <em>needs</em>
+            <b>Fabric API</b>
+            <b>{createFabricApi}</b>
+          </span>
+
+          <!-- base plate -->
+          <div class="rf-bus">
+            <div class="rf-bus__api">
+              <span class="rf-bus__tag">Base bus</span>
+              <strong>Fabric API {fabricApi}</strong>
+              <span class="rf-bus__note">one API for all four ports</span>
+            </div>
+            <div class="rf-bus__row">
+              <div class="rf-bus__cell">
+                <span>Minecraft</span>
+                <strong>{minecraft}</strong>
+              </div>
+              <div class="rf-bus__cell">
+                <span>Java</span>
+                <strong>{java}</strong>
+              </div>
+              <div class="rf-bus__cell rf-bus__cell--wide">
+                <span>Fabric Loader</span>
+                <strong>{loader} <em>· newest requirement</em></strong>
+              </div>
+            </div>
+            <p class="rf-bus__fine">
+              Newest requirements shown — they satisfy every port. Quilt: not
+              tested.
+            </p>
+          </div>
         </div>
+
+        <p class="rf-wire-hint" id="rf-wire-hint">{hint}</p>
       </div>
 
       <!-- Mobile / narrow: indented tree -->
-      <div
-        class="rf-wire-tree"
-        role="group"
-        aria-label="Dependency tree. Fabric API 0.116.19+1.21.1, Minecraft 1.21.1, Java 21 and Fabric Loader form the base. Create Refabricated 6.0.0.0 branches to Create Crafts & Additions 1.7.2 and Create: Steam 'n' Rails 1.8.2. Industrial Foregoing 3.6.40 is standalone on the base. Mekanism Refabricated is in development."
-      >
+      <div class="rf-wire-tree" role="group" aria-label={treeLabel}>
         <div class="rf-tree__base">
-          <span class="rf-bus__tag">Base · Fabric 1.21.1</span>
-          <strong>Minecraft 1.21.1 · Java 21 · Fabric Loader 0.17.3+</strong>
-          <span>Fabric API 0.116.19+1.21.1 — one API for all four ports</span>
+          <span class="rf-bus__tag">Base · Fabric {minecraft}</span>
+          <strong
+            >Minecraft {minecraft} · Java {java} · Fabric Loader {
+              loader
+            }</strong
+          >
+          <span>Fabric API {fabricApi} — one API for all four ports</span>
         </div>
 
         <ul class="rf-tree">
@@ -241,7 +266,7 @@ const stageNodes: {
             <div class="rf-tree__card">
               <span class="rf-node__slot">
                 <img
-                  src={create.logo.src}
+                  src={asset(create.logo.src)}
                   alt=""
                   width="36"
                   height="36"
@@ -250,19 +275,19 @@ const stageNodes: {
                 />
               </span>
               <div class="rf-tree__text">
-                <span class="rf-tree__name">Create Refabricated</span>
-                <span class="rf-tree__meta"
-                  >v6.0.0.0 · hub · needs Fabric API 0.116.1+</span
-                >
+                <span class="rf-tree__name">{create.name}</span>
+                <span class="rf-tree__meta">
+                  {v(create)} · hub · needs Fabric API {createFabricApi}
+                </span>
               </div>
-              <span class="rf-version rf-version--sm">v6.0.0.0</span>
+              <span class="rf-version rf-version--sm">{v(create)}</span>
             </div>
             <ul class="rf-tree__children">
               <li class="rf-tree__item" data-mod="create-additions">
                 <div class="rf-tree__card">
                   <span class="rf-node__slot">
                     <img
-                      src={cca.logo.src}
+                      src={asset(cca.logo.src)}
                       alt=""
                       width="36"
                       height="36"
@@ -271,21 +296,20 @@ const stageNodes: {
                     />
                   </span>
                   <div class="rf-tree__text">
-                    <span class="rf-tree__name"
-                      >Create Crafts &amp; Additions</span
-                    >
-                    <span class="rf-tree__meta"
-                      >Add-on · needs Create Refabricated 6.0.0.0</span
-                    >
+                    <span class="rf-tree__name">{cca.name}</span>
+                    <span class="rf-tree__meta">
+                      Add-on · needs {create.name}
+                      {create.version}
+                    </span>
                   </div>
-                  <span class="rf-version rf-version--sm">v1.7.2</span>
+                  <span class="rf-version rf-version--sm">{v(cca)}</span>
                 </div>
               </li>
               <li class="rf-tree__item" data-mod="steam-n-rails">
                 <div class="rf-tree__card">
                   <span class="rf-node__slot">
                     <img
-                      src={snr.logo.src}
+                      src={asset(snr.logo.src)}
                       alt=""
                       width="36"
                       height="36"
@@ -294,12 +318,13 @@ const stageNodes: {
                     />
                   </span>
                   <div class="rf-tree__text">
-                    <span class="rf-tree__name">Create: Steam 'n' Rails</span>
-                    <span class="rf-tree__meta"
-                      >Add-on · needs Create Refabricated 6.0.0.0</span
-                    >
+                    <span class="rf-tree__name">{snr.name}</span>
+                    <span class="rf-tree__meta">
+                      Add-on · needs {create.name}
+                      {create.version}
+                    </span>
                   </div>
-                  <span class="rf-version rf-version--sm">v1.8.2</span>
+                  <span class="rf-version rf-version--sm">{v(snr)}</span>
                 </div>
               </li>
             </ul>
@@ -308,7 +333,7 @@ const stageNodes: {
             <div class="rf-tree__card">
               <span class="rf-node__slot">
                 <img
-                  src={fore.logo.src}
+                  src={asset(fore.logo.src)}
                   alt=""
                   width="36"
                   height="36"
@@ -317,12 +342,12 @@ const stageNodes: {
                 />
               </span>
               <div class="rf-tree__text">
-                <span class="rf-tree__name">Industrial Foregoing</span>
+                <span class="rf-tree__name">{fore.name}</span>
                 <span class="rf-tree__meta"
                   >Standalone · needs only Fabric API</span
                 >
               </div>
-              <span class="rf-version rf-version--sm">v3.6.40</span>
+              <span class="rf-version rf-version--sm">{v(fore)}</span>
             </div>
           </li>
           <li class="rf-tree__item rf-tree__item--ghost" data-mod="mekanism">
@@ -331,7 +356,7 @@ const stageNodes: {
                 <Icon name="atom" size={22} />
               </span>
               <div class="rf-tree__text">
-                <span class="rf-tree__name">Mekanism Refabricated</span>
+                <span class="rf-tree__name">{mek.name}</span>
                 <span class="rf-tree__meta"
                   >In development · not wired yet · no release</span
                 >
@@ -342,11 +367,7 @@ const stageNodes: {
             </div>
           </li>
         </ul>
-        <p class="rf-tree__note">
-          Newest requirements shown — they satisfy every port. Fabric Loader
-          0.17.3+ is the Create Crafts &amp; Additions requirement; Create and
-          Steam 'n' Rails accept 0.16.10+. Quilt: not tested.
-        </p>
+        <p class="rf-tree__note">{treeNote}</p>
       </div>
     </div>
   </div>

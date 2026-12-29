@@ -54,9 +54,32 @@ dialogs.forEach((dlg) => {
     .forEach((btn) => {
       btn.addEventListener("click", () => closeDialog(dlg));
     });
-  // Backdrop click: the dialog box itself only receives clicks outside the panel.
+  // Backdrop click: only close when the press both started and ended on the
+  // backdrop itself, so a text-selection drag that ends outside the panel does
+  // not dismiss the dialog.
+  let downOnBackdrop = false;
+  const isBackdropPoint = (event: MouseEvent) => {
+    const panel = dlg.querySelector<HTMLElement>(".rf-dialog__panel");
+    if (!panel) return event.target === dlg;
+    const r = panel.getBoundingClientRect();
+    return (
+      event.clientX < r.left ||
+      event.clientX > r.right ||
+      event.clientY < r.top ||
+      event.clientY > r.bottom
+    );
+  };
+  dlg.addEventListener("pointerdown", (event) => {
+    downOnBackdrop = event.target === dlg && isBackdropPoint(event);
+  });
   dlg.addEventListener("click", (event) => {
-    if (event.target === dlg) closeDialog(dlg);
+    const fromBackdrop =
+      downOnBackdrop && event.target === dlg && isBackdropPoint(event);
+    downOnBackdrop = false;
+    if (fromBackdrop) closeDialog(dlg);
+  });
+  dlg.addEventListener("pointercancel", () => {
+    downOnBackdrop = false;
   });
   dlg.addEventListener("close", () => onDialogClosed(dlg));
   // Fallback for browsers where Escape only fires cancel on an open polyfilled dialog.
@@ -83,6 +106,11 @@ const order = data.order as string[];
 const inputs = Array.from(
   document.querySelectorAll<HTMLInputElement>("[data-mod-toggle]"),
 );
+// The checkboxes are rendered disabled so they stay inert without JavaScript;
+// the builder script enables them once the manifest renderer is wired up.
+inputs.forEach((input) => {
+  input.disabled = false;
+});
 const itemsEl = document.querySelector<HTMLElement>("[data-items]");
 const emptyEl = document.querySelector<HTMLElement>("[data-empty]");
 const crateCountEl = document.querySelector<HTMLElement>("[data-crate-count]");
@@ -105,12 +133,6 @@ function escapeHtml(value: string) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-}
-
-function needsText(mod: LoadoutMod) {
-  return mod.dependsOn.includes("create")
-    ? "Needs Create Refabricated 6.0.0.0"
-    : "Standalone · Fabric API only";
 }
 
 function selectedInOrder() {
@@ -149,7 +171,7 @@ function renderLoadout() {
             </div>
             <code class="rf-item__jar">${escapeHtml(mod.jar)}</code>
             <div class="rf-item__meta">
-              <span class="rf-item__needs">${needsText(mod)}</span>
+              <span class="rf-item__needs">${escapeHtml(mod.needs)}</span>
               <a class="rf-item__link" href="${escapeHtml(mod.releaseUrl)}" target="_blank" rel="noopener noreferrer">Release<svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 3.5H12.5V11.5M12 4L3.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="rf-sr"> of ${name} (opens in a new tab)</span></a>
             </div>
           </div>
@@ -288,7 +310,7 @@ function buildInstallList() {
     lines.push(`- ${item.label} ${item.value}`);
   });
   lines.push("");
-  lines.push("Mods (load in this order):");
+  lines.push("Mods (dependencies first):");
   ids.forEach((id, index) => {
     const mod = modById.get(id);
     if (!mod) return;
@@ -369,37 +391,95 @@ document.querySelectorAll<HTMLElement>("[data-wire-stage]").forEach((stage) => {
     stage.querySelectorAll<HTMLElement>(".rf-wire-label"),
   );
 
-  const clear = () => {
-    stage.classList.remove("has-lit");
+  let pinned: string | null = null;
+  let hovered: string | null = null;
+
+  const paint = (key: string | null) => {
     stage
       .querySelectorAll<HTMLElement>(".is-lit")
       .forEach((el) => el.classList.remove("is-lit"));
-  };
-
-  const light = (key: string) => {
+    if (!key) {
+      stage.classList.remove("has-lit");
+      return;
+    }
     const path = wirePaths[key] || { wires: [key], nodes: [key] };
     stage.classList.add("has-lit");
     wires.forEach((el) => {
       el.classList.toggle("is-lit", path.wires.includes(el.dataset.wire || ""));
     });
+    // Each label carries the single key of its own wire, so a path only lights
+    // the labels of the wires it actually traces.
     labels.forEach((el) => {
-      const links = (el.dataset.link || "").split(" ");
-      el.classList.toggle(
-        "is-lit",
-        links.some((link) => path.wires.includes(link)),
-      );
+      el.classList.toggle("is-lit", path.wires.includes(el.dataset.link || ""));
     });
     nodes.forEach((el) => {
       el.classList.toggle("is-lit", path.nodes.includes(el.dataset.node || ""));
     });
   };
 
+  const update = () => {
+    paint(hovered ?? pinned);
+    nodes.forEach((node) => {
+      const isPinned = pinned === node.dataset.node;
+      node.classList.toggle("is-pinned", isPinned);
+      node.setAttribute("aria-pressed", isPinned ? "true" : "false");
+    });
+  };
+
+  const togglePin = (key: string) => {
+    pinned = pinned === key ? null : key;
+    update();
+  };
+
+  const clearPin = () => {
+    if (pinned !== null) {
+      pinned = null;
+      update();
+    }
+  };
+
   nodes.forEach((node) => {
     const key = node.dataset.node || "";
-    node.addEventListener("pointerenter", () => light(key));
-    node.addEventListener("pointerleave", clear);
-    node.addEventListener("focus", () => light(key));
-    node.addEventListener("blur", clear);
+    node.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") return;
+      hovered = key;
+      update();
+    });
+    node.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
+      if (hovered === key) {
+        hovered = null;
+        update();
+      }
+    });
+    node.addEventListener("focus", () => {
+      hovered = key;
+      update();
+    });
+    node.addEventListener("blur", () => {
+      if (hovered === key) {
+        hovered = null;
+        update();
+      }
+    });
+    node.addEventListener("click", () => togglePin(key));
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        togglePin(key);
+      } else if (event.key === "Escape") {
+        clearPin();
+      }
+    });
+  });
+
+  // Clicking or tapping empty space clears a pinned highlight.
+  stage.addEventListener("click", (event) => {
+    const target = event.target as Element | null;
+    if (!target?.closest("[data-node]")) clearPin();
+  });
+  stage.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") clearPin();
   });
 });
 

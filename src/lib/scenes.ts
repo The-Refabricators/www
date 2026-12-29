@@ -1053,7 +1053,7 @@ export function ccaScene(): Scene {
     rects.map(([x, y, w, h]) => rect(x, y, w, h, "#ffd23f")).join("") +
     rects
       .filter((_, i) => i % 3 === 0)
-      .map(([x, y, w, h]) => rect(x, y, Math.max(1, w - 1), 1, "#fff8c9"))
+      .map(([x, y, w]) => rect(x, y, Math.max(1, w - 1), 1, "#fff8c9"))
       .join("");
   s += `<g class="rf-sc-bolt rf-sc-bolt--a">${arc(arcA)}</g>`;
   s += `<g class="rf-sc-bolt rf-sc-bolt--b">${arc(arcB)}</g>`;

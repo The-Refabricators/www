@@ -188,26 +188,3 @@ export function wheel(
   const rows = wheelRows(radius);
   return sprite(rows, WHEEL_PALETTE, cx - radius, cy - radius, attrs);
 }
-
-/** Generate a stepped diagonal stripe pattern for hazard tape / belt marks. */
-export function hazardStripe(
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  a: string,
-  b: string,
-  step = 8,
-): string {
-  let out = rect(x, y, w, h, a);
-  for (let i = -h; i < w + h; i += step * 2) {
-    // draw 45-degree stripe as stepped 2px columns clipped to the band
-    for (let cx = 0; cx < h; cx++) {
-      const sx = x + i + cx;
-      const px = Math.max(x, sx);
-      const px2 = Math.min(x + w, sx + Math.min(4, step - 1));
-      if (px2 > px) out += rect(px, y + cx, px2 - px, 1, b);
-    }
-  }
-  return out;
-}

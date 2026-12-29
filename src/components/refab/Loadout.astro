@@ -3,17 +3,12 @@ import Icon from "./Icon.astro";
 import {
   baseStack,
   livePorts,
+  loadoutNeed,
   presets,
-  type ModPort,
 } from "../../data/refabricators";
+import { asset } from "../../lib/url";
 
 const initial = livePorts.filter((p) => p.id === "create");
-
-function needsText(port: ModPort) {
-  return port.dependsOn.length > 0
-    ? "Needs Create Refabricated 6.0.0.0"
-    : "Standalone · Fabric API only";
-}
 ---
 
 <section class="rf-section" id="loadout" aria-labelledby="loadout-title">
@@ -70,11 +65,12 @@ function needsText(port: ModPort) {
                   value={port.id}
                   data-mod-toggle
                   checked={port.id === "create"}
+                  disabled
                   aria-describedby={`tile-hint-${port.id}`}
                 />
                 <span class="rf-tile__slot" aria-hidden="true">
                   <img
-                    src={port.logo.src}
+                    src={asset(port.logo.src)}
                     alt=""
                     width="44"
                     height="44"
@@ -84,12 +80,9 @@ function needsText(port: ModPort) {
                 </span>
                 <span class="rf-tile__main">
                   <span class="rf-tile__name">{port.shortName}</span>
-                  <span class="rf-tile__meta">
-                    v{port.version} ·{" "}
-                    {port.dependsOn.length > 0 ? "Add-on" : "Standalone"}
-                  </span>
+                  <span class="rf-tile__meta">v{port.version}</span>
                   <span class="rf-tile__hint" id={`tile-hint-${port.id}`}>
-                    {needsText(port)}
+                    {loadoutNeed(port)}
                   </span>
                 </span>
                 <span class="rf-tile__check" aria-hidden="true">
@@ -121,6 +114,11 @@ function needsText(port: ModPort) {
           </div>
         </div>
 
+        <p class="rf-workbench__nojs" data-nojs-note>
+          JavaScript is off, so this is the starter loadout (Create
+          Refabricated). Enable JavaScript to pick other ports, use presets and
+          copy the install list.
+        </p>
         <p class="rf-workbench__note">
           Removing Create Refabricated also removes the two add-ons that need
           it. Industrial Foregoing runs on its own. Quilt is not tested.
@@ -164,7 +162,7 @@ function needsText(port: ModPort) {
             </ul>
 
             <h4 class="rf-manifest__h rf-manifest__h--ports">
-              Ports <span>load in this order</span>
+              Ports <span>dependencies first</span>
             </h4>
 
             <div class="rf-empty" data-empty hidden>
@@ -198,7 +196,7 @@ function needsText(port: ModPort) {
             <ol
               class="rf-items"
               data-items
-              aria-label="Selected ports in load order"
+              aria-label="Selected ports, dependencies first"
             >
               {
                 initial.map((port, i) => (
@@ -215,7 +213,7 @@ function needsText(port: ModPort) {
                       </div>
                       <code class="rf-item__jar">{port.jar}</code>
                       <div class="rf-item__meta">
-                        <span class="rf-item__needs">{needsText(port)}</span>
+                        <span class="rf-item__needs">{loadoutNeed(port)}</span>
                         <a
                           class="rf-item__link"
                           href={port.releasesUrl}
