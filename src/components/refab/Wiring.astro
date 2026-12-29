@@ -1,0 +1,353 @@
+---
+import Icon from "./Icon.astro";
+import { ports, type ModId, type ModPort } from "../../data/refabricators";
+
+const byId = (id: ModId) => ports.find((p) => p.id === id) as ModPort;
+
+const cca = byId("create-additions");
+const create = byId("create");
+const snr = byId("steam-n-rails");
+const fore = byId("industrial-foregoing");
+const mek = byId("mekanism");
+
+const stageNodes: {
+  key: string;
+  port: ModPort;
+  cls: string;
+  chip: string;
+  need: string;
+  ghost?: boolean;
+  aria: string;
+}[] = [
+  {
+    key: "cca",
+    port: cca,
+    cls: "rf-node--cca",
+    chip: "v1.7.2",
+    need: "Needs Create 6.0.0.0",
+    aria: "Create Crafts & Additions 1.7.2, requires Create Refabricated 6.0.0.0",
+  },
+  {
+    key: "create",
+    port: create,
+    cls: "rf-node--create",
+    chip: "v6.0.0.0",
+    need: "Hub · needs Fabric API 0.116.1+",
+    aria: "Create Refabricated 6.0.0.0, hub for both add-ons, needs Fabric API",
+  },
+  {
+    key: "snr",
+    port: snr,
+    cls: "rf-node--snr",
+    chip: "v1.8.2",
+    need: "Needs Create 6.0.0.0",
+    aria: "Create: Steam 'n' Rails 1.8.2, requires Create Refabricated 6.0.0.0",
+  },
+  {
+    key: "if",
+    port: fore,
+    cls: "rf-node--if",
+    chip: "v3.6.40",
+    need: "Standalone · needs Fabric API",
+    aria: "Industrial Foregoing 3.6.40, standalone, needs Fabric API",
+  },
+  {
+    key: "mek",
+    port: mek,
+    cls: "rf-node--mek",
+    chip: "In development",
+    need: "Not wired yet · on the workbench",
+    ghost: true,
+    aria: "Mekanism Refabricated, in development, no public release yet",
+  },
+];
+---
+
+<section class="rf-section" id="wiring" aria-labelledby="wiring-title">
+  <div class="rf-shell">
+    <header class="rf-sechead">
+      <p class="rf-sechead__meta">
+        <span class="rf-sechead__no">03</span>
+        <span class="rf-sechead__label">Wiring</span>
+        <span class="rf-sechead__rule" aria-hidden="true"></span>
+        <span class="rf-sechead__stat"
+          >Create is the hub · Industrial Foregoing runs standalone</span
+        >
+      </p>
+      <h2 class="rf-sechead__title" id="wiring-title">What needs what.</h2>
+      <p class="rf-sechead__desc">
+        Every port plugs into the same Minecraft 1.21.1, Java 21 and Fabric API
+        base. Create Refabricated sits in the middle because both Create add-ons
+        depend on it; Industrial Foregoing wires straight in.
+      </p>
+    </header>
+
+    <div class="rf-wires">
+      <!-- Desktop / tablet schematic -->
+      <div
+        class="rf-wire-stage"
+        data-wire-stage
+        role="group"
+        aria-label="Dependency schematic. Fabric API 0.116.19+1.21.1, Minecraft 1.21.1 and Java 21 form the base. Create Refabricated 6.0.0.0 and Industrial Foregoing 3.6.40 sit on that base. Create Crafts & Additions 1.7.2 and Create: Steam 'n' Rails 1.8.2 require Create Refabricated. Mekanism Refabricated is in development and not wired yet."
+      >
+        {
+          stageNodes.map((node) => (
+            <div
+              class={`rf-node ${node.cls}${node.ghost ? " rf-node--ghost" : ""}`}
+              data-node={node.key}
+              data-mod={node.port.id}
+              tabindex="0"
+              role="group"
+              aria-label={node.aria}
+            >
+              <div class="rf-node__top">
+                <span class="rf-node__slot">
+                  {node.ghost ? (
+                    <Icon name="atom" size={22} />
+                  ) : (
+                    <img
+                      src={node.port.logo.src}
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </span>
+                <span
+                  class={`rf-version rf-version--sm${node.ghost ? " rf-version--dev" : ""}`}
+                >
+                  {node.chip}
+                </span>
+              </div>
+              <h3 class="rf-node__name">{node.port.shortName}</h3>
+              <p class="rf-node__need">{node.need}</p>
+            </div>
+          ))
+        }
+
+        <!-- wires -->
+        <div
+          class="rf-wire rf-wire--cca"
+          data-wire="cca"
+          data-link="cca create"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="rf-wire rf-wire--snr"
+          data-wire="snr"
+          data-link="create snr"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="rf-wire rf-wire--create"
+          data-wire="create"
+          data-link="create"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="rf-wire rf-wire--if"
+          data-wire="if"
+          data-link="if"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="rf-wire rf-wire--mek"
+          data-wire="mek"
+          data-link="mek"
+          aria-hidden="true"
+        >
+        </div>
+
+        <!-- wire labels -->
+        <span
+          class="rf-wire-label rf-wire-label--cca"
+          data-link="cca create"
+          aria-hidden="true"
+        >
+          <em>requires</em>
+          <b>Create</b>
+          <b>6.0.0.0</b>
+        </span>
+        <span
+          class="rf-wire-label rf-wire-label--snr"
+          data-link="create snr"
+          aria-hidden="true"
+        >
+          <em>requires</em>
+          <b>Create</b>
+          <b>6.0.0.0</b>
+        </span>
+        <span
+          class="rf-wire-label rf-wire-label--create"
+          data-link="create"
+          aria-hidden="true"
+        >
+          <em>needs</em>
+          <b>Fabric API</b>
+          <b>0.116.1+</b>
+        </span>
+        <p class="rf-wire-note" aria-hidden="true">
+          Hover or focus a module to trace its wires.
+        </p>
+
+        <!-- base plate -->
+        <div class="rf-bus">
+          <div class="rf-bus__api">
+            <span class="rf-bus__tag">Base bus</span>
+            <strong>Fabric API 0.116.19+1.21.1</strong>
+            <span class="rf-bus__note">one API for all four ports</span>
+          </div>
+          <div class="rf-bus__row">
+            <div class="rf-bus__cell">
+              <span>Minecraft</span>
+              <strong>1.21.1</strong>
+            </div>
+            <div class="rf-bus__cell">
+              <span>Java</span>
+              <strong>21</strong>
+            </div>
+            <div class="rf-bus__cell rf-bus__cell--wide">
+              <span>Fabric Loader</span>
+              <strong>0.16.10+ <em>· 0.17.3+ for CCA</em></strong>
+            </div>
+          </div>
+          <p class="rf-bus__fine">
+            Newest requirements shown — they satisfy every port. Quilt: not
+            tested.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mobile / narrow: indented tree -->
+      <div
+        class="rf-wire-tree"
+        role="group"
+        aria-label="Dependency tree. Fabric API 0.116.19+1.21.1, Minecraft 1.21.1, Java 21 and Fabric Loader form the base. Create Refabricated 6.0.0.0 branches to Create Crafts & Additions 1.7.2 and Create: Steam 'n' Rails 1.8.2. Industrial Foregoing 3.6.40 is standalone on the base. Mekanism Refabricated is in development."
+      >
+        <div class="rf-tree__base">
+          <span class="rf-bus__tag">Base · Fabric 1.21.1</span>
+          <strong>Minecraft 1.21.1 · Java 21 · Fabric Loader 0.17.3+</strong>
+          <span>Fabric API 0.116.19+1.21.1 — one API for all four ports</span>
+        </div>
+
+        <ul class="rf-tree">
+          <li class="rf-tree__item rf-tree__item--hub" data-mod="create">
+            <div class="rf-tree__card">
+              <span class="rf-node__slot">
+                <img
+                  src={create.logo.src}
+                  alt=""
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <div class="rf-tree__text">
+                <span class="rf-tree__name">Create Refabricated</span>
+                <span class="rf-tree__meta"
+                  >v6.0.0.0 · hub · needs Fabric API 0.116.1+</span
+                >
+              </div>
+              <span class="rf-version rf-version--sm">v6.0.0.0</span>
+            </div>
+            <ul class="rf-tree__children">
+              <li class="rf-tree__item" data-mod="create-additions">
+                <div class="rf-tree__card">
+                  <span class="rf-node__slot">
+                    <img
+                      src={cca.logo.src}
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <div class="rf-tree__text">
+                    <span class="rf-tree__name"
+                      >Create Crafts &amp; Additions</span
+                    >
+                    <span class="rf-tree__meta"
+                      >Add-on · needs Create Refabricated 6.0.0.0</span
+                    >
+                  </div>
+                  <span class="rf-version rf-version--sm">v1.7.2</span>
+                </div>
+              </li>
+              <li class="rf-tree__item" data-mod="steam-n-rails">
+                <div class="rf-tree__card">
+                  <span class="rf-node__slot">
+                    <img
+                      src={snr.logo.src}
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <div class="rf-tree__text">
+                    <span class="rf-tree__name">Create: Steam 'n' Rails</span>
+                    <span class="rf-tree__meta"
+                      >Add-on · needs Create Refabricated 6.0.0.0</span
+                    >
+                  </div>
+                  <span class="rf-version rf-version--sm">v1.8.2</span>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <li class="rf-tree__item" data-mod="industrial-foregoing">
+            <div class="rf-tree__card">
+              <span class="rf-node__slot">
+                <img
+                  src={fore.logo.src}
+                  alt=""
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <div class="rf-tree__text">
+                <span class="rf-tree__name">Industrial Foregoing</span>
+                <span class="rf-tree__meta"
+                  >Standalone · needs only Fabric API</span
+                >
+              </div>
+              <span class="rf-version rf-version--sm">v3.6.40</span>
+            </div>
+          </li>
+          <li class="rf-tree__item rf-tree__item--ghost" data-mod="mekanism">
+            <div class="rf-tree__card">
+              <span class="rf-node__slot rf-node__slot--ghost">
+                <Icon name="atom" size={22} />
+              </span>
+              <div class="rf-tree__text">
+                <span class="rf-tree__name">Mekanism Refabricated</span>
+                <span class="rf-tree__meta"
+                  >In development · not wired yet · no release</span
+                >
+              </div>
+              <span class="rf-version rf-version--sm rf-version--dev"
+                >In dev</span
+              >
+            </div>
+          </li>
+        </ul>
+        <p class="rf-tree__note">
+          Newest requirements shown — they satisfy every port. Fabric Loader
+          0.17.3+ is the Create Crafts &amp; Additions requirement; Create and
+          Steam 'n' Rails accept 0.16.10+. Quilt: not tested.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

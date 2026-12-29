@@ -1,0 +1,125 @@
+---
+import Icon from "./Icon.astro";
+import { SITE } from "../../data/refabricators";
+import { heroBay } from "../../lib/scenes";
+
+const bay = heroBay();
+const legend = [
+  { name: "Create", note: "kinetics & press", color: "#e8a33c" },
+  { name: "CCA", note: "FE coil", color: "#4fd6e6" },
+  { name: "Industrial Foregoing", note: "laser drill", color: "#6aa5f2" },
+  { name: "Steam 'n' Rails", note: "rail & steam", color: "#ef6353" },
+];
+---
+
+<section class="rf-hero" id="top" aria-labelledby="rf-hero-title">
+  <div class="rf-hero__pixels" aria-hidden="true"></div>
+  <div class="rf-shell rf-hero__grid">
+    <div class="rf-hero__copy">
+      <div class="rf-hero__readout" data-boot style="--d: 0ms">
+        <span class="rf-tag rf-tag--live"
+          ><span class="rf-led rf-led--live"></span>4 ports live</span
+        >
+        <span class="rf-tag rf-tag--dev"
+          ><span class="rf-led rf-led--dev"></span>1 on the workbench</span
+        >
+        <span class="rf-tag">MC 1.21.1 / Java 21</span>
+      </div>
+
+      <h1 class="rf-hero__title" id="rf-hero-title" data-boot style="--d: 70ms">
+        <span class="rf-hero__the">
+          <span>The</span>
+          <span class="rf-hero__the-rule" aria-hidden="true"></span>
+          <span class="rf-hero__the-tag" aria-hidden="true">Fabric 1.21.1</span>
+        </span>
+        <span class="rf-hero__name">Refabricators</span>
+      </h1>
+
+      <p class="rf-hero__promise" data-boot style="--d: 140ms">
+        The factory floor, <span>rebuilt for Fabric.</span>
+      </p>
+
+      <p class="rf-hero__lede" data-boot style="--d: 200ms">
+        Unofficial ports of Create, Create Crafts &amp; Additions, Industrial
+        Foregoing and Create: Steam 'n' Rails for Minecraft 1.21.1 on Fabric.
+        Blocks, namespaced IDs and recipes stay intact — runtime libraries come
+        bundled in the jar.
+      </p>
+
+      <div class="rf-hero__actions" data-boot style="--d: 260ms">
+        <a class="rf-btn rf-btn--brass" href="#loadout">
+          Build your loadout
+          <Icon name="arrow-down" size={15} />
+        </a>
+        <a
+          class="rf-btn rf-btn--steel"
+          href={SITE.orgUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="github" size={17} />
+          GitHub org
+          <Icon name="external" size={13} />
+        </a>
+        <a class="rf-hero__textlink" href="#mods">
+          or browse the four ports
+          <Icon name="arrow-down" size={13} />
+        </a>
+      </div>
+
+      <dl class="rf-stats" data-boot style="--d: 320ms">
+        <div class="rf-stats__cell">
+          <dt>Ports live on Fabric 1.21.1</dt>
+          <dd>04</dd>
+        </div>
+        <div class="rf-stats__cell rf-stats__cell--amber">
+          <dt>On the workbench</dt>
+          <dd>01</dd>
+        </div>
+        <div class="rf-stats__cell">
+          <dt>Minecraft / Java</dt>
+          <dd class="rf-stats__stack">1.21.1<span>/ 21</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="rf-hero__baywrap" data-boot style="--d: 160ms">
+      <figure class="rf-bay">
+        <div class="rf-bay__art">
+          <div class="rf-bay__hud">
+            <span class="rf-bay__chip">
+              <span class="rf-led rf-led--live"></span>
+              Bay B-1 · 4 lines running
+            </span>
+          </div>
+          <svg
+            class="rf-bay__svg"
+            viewBox={bay.viewBox}
+            shape-rendering="crispEdges"
+            role="img"
+            aria-label="Pixel-art cutaway of a machine bay: a brass cog drives a mechanical press on a conveyor, a Tesla coil crackles with electric arcs, an Industrial Foregoing laser drill bores into an ore block, a crimson steam locomotive waits at a semaphore, and a blue blueprint of an atom hangs on the wall."
+            set:html={bay.defs + bay.body}
+          />
+        </div>
+        <figcaption class="rf-bay__legend">
+          <ul>
+            {
+              legend.map((item) => (
+                <li>
+                  <i style={`--c:${item.color}`} aria-hidden="true" />
+                  <span>
+                    {item.name} <em>{item.note}</em>
+                  </span>
+                </li>
+              ))
+            }
+            <li class="is-ghost">
+              <i aria-hidden="true"></i>
+              <span>Mekanism <em>blueprint, in development</em></span>
+            </li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

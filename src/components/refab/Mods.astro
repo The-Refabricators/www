@@ -1,0 +1,43 @@
+---
+import ModCard from "./ModCard.astro";
+import ModDialog from "./ModDialog.astro";
+import { livePorts, ports } from "../../data/refabricators";
+
+const sizes: Record<string, "feature" | "standard" | "wide" | "ghost"> = {
+  create: "feature",
+  "create-additions": "standard",
+  "industrial-foregoing": "standard",
+  "steam-n-rails": "wide",
+  mekanism: "ghost",
+};
+---
+
+<section class="rf-section" id="mods" aria-labelledby="mods-title">
+  <div class="rf-shell">
+    <header class="rf-sechead">
+      <p class="rf-sechead__meta">
+        <span class="rf-sechead__no">01</span>
+        <span class="rf-sechead__label">Mods</span>
+        <span class="rf-sechead__rule" aria-hidden="true"></span>
+        <span class="rf-sechead__stat"
+          >4 live on Fabric 1.21.1 · 1 on the workbench</span
+        >
+      </p>
+      <h2 class="rf-sechead__title" id="mods-title">
+        Four ports live. One on the workbench.
+      </h2>
+      <p class="rf-sechead__desc">
+        Each release rebuilds the full upstream content set for Minecraft 1.21.1
+        on Fabric, keeps its namespaced IDs and bundles the libraries it needs.
+        Open Details for requirements, bundled libraries, optional integrations
+        and the jar name.
+      </p>
+    </header>
+
+    <div class="rf-mods">
+      {ports.map((port) => <ModCard port={port} size={sizes[port.id]} />)}
+    </div>
+  </div>
+
+  {livePorts.map((port) => <ModDialog port={port} />)}
+</section>

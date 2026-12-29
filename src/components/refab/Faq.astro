@@ -1,0 +1,69 @@
+---
+import Icon from "./Icon.astro";
+import { SITE, faqs } from "../../data/refabricators";
+---
+
+<section class="rf-section" id="faq" aria-labelledby="faq-title">
+  <div class="rf-shell rf-faq">
+    <div class="rf-faq__intro">
+      <header class="rf-sechead rf-sechead--compact">
+        <p class="rf-sechead__meta">
+          <span class="rf-sechead__no">04</span>
+          <span class="rf-sechead__label">FAQ</span>
+          <span class="rf-sechead__rule" aria-hidden="true"></span>
+          <span class="rf-sechead__stat">5 answers</span>
+        </p>
+        <h2 class="rf-sechead__title" id="faq-title">
+          Questions, answered plainly.
+        </h2>
+        <p class="rf-sechead__desc">
+          What these ports are, what they need, and where Mekanism stands.
+        </p>
+      </header>
+
+      <div class="rf-faq__aside">
+        <span class="rf-faq__aside-icon" aria-hidden="true">
+          <Icon name="github" size={22} />
+        </span>
+        <div>
+          <p class="rf-faq__aside-title">Found a bug?</p>
+          <p>
+            Open an issue on the port's repository — each card's Source link
+            goes straight to it.
+          </p>
+          <a
+            class="rf-linkbtn rf-linkbtn--standalone"
+            href={`${SITE.orgUrl}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Browse The-Refabricators on GitHub
+            <Icon name="external" size={12} />
+            <span class="rf-sr">(opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rf-faq__list">
+      {
+        faqs.map((item, i) => (
+          <details class="rf-faq-item" name="rf-faq">
+            <summary class="rf-faq-item__q">
+              <span class="rf-faq-item__no" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="rf-faq-item__text" role="heading" aria-level="3">
+                {item.q}
+              </span>
+              <span class="rf-faq-item__mark" aria-hidden="true" />
+            </summary>
+            <div class="rf-faq-item__a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

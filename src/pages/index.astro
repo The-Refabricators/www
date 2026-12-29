@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/refab/Header.astro";
+import Hero from "../components/refab/Hero.astro";
+import Mods from "../components/refab/Mods.astro";
+import Loadout from "../components/refab/Loadout.astro";
+import Wiring from "../components/refab/Wiring.astro";
+import Faq from "../components/refab/Faq.astro";
+import Footer from "../components/refab/Footer.astro";
+---
+
+<BaseLayout>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Mods />
+    <Loadout />
+    <Wiring />
+    <Faq />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import "../scripts/refab";
+</script>

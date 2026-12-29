@@ -1,0 +1,274 @@
+---
+import Icon from "./Icon.astro";
+import {
+  baseStack,
+  livePorts,
+  presets,
+  type ModPort,
+} from "../../data/refabricators";
+
+const initial = livePorts.filter((p) => p.id === "create");
+
+function needsText(port: ModPort) {
+  return port.dependsOn.length > 0
+    ? "Needs Create Refabricated 6.0.0.0"
+    : "Standalone · Fabric API only";
+}
+---
+
+<section class="rf-section" id="loadout" aria-labelledby="loadout-title">
+  <div class="rf-shell">
+    <header class="rf-sechead">
+      <p class="rf-sechead__meta">
+        <span class="rf-sechead__no">02</span>
+        <span class="rf-sechead__label">Loadout</span>
+        <span class="rf-sechead__rule" aria-hidden="true"></span>
+        <span class="rf-sechead__stat">Dependencies resolve automatically</span>
+      </p>
+      <h2 class="rf-sechead__title" id="loadout-title">Build your loadout.</h2>
+      <p class="rf-sechead__desc">
+        Tick the ports you want to run. Create Crafts &amp; Additions and Steam
+        'n' Rails pull in Create Refabricated on their own, and the crate lists
+        the exact base stack and jars to drop into your mods folder.
+      </p>
+    </header>
+
+    <div class="rf-loadout">
+      <div class="rf-panel rf-workbench">
+        <div class="rf-workbench__head">
+          <h3 class="rf-panel__title">Pick your ports</h3>
+          <span class="rf-workbench__count" data-slot-count>1 / 4 slots</span>
+        </div>
+
+        <div class="rf-presets" role="group" aria-label="Quick presets">
+          <span class="rf-presets__label">Presets</span>
+          {
+            presets.map((preset) => (
+              <button
+                class="rf-chipbtn"
+                type="button"
+                data-preset={preset.id}
+                aria-pressed={preset.id === "just-create" ? "true" : "false"}
+              >
+                {preset.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <div
+          class="rf-tiles"
+          role="group"
+          aria-label="Ports to include in the crate"
+        >
+          {
+            livePorts.map((port) => (
+              <label class="rf-tile" data-mod={port.id}>
+                <input
+                  class="rf-tile__input"
+                  type="checkbox"
+                  value={port.id}
+                  data-mod-toggle
+                  checked={port.id === "create"}
+                  aria-describedby={`tile-hint-${port.id}`}
+                />
+                <span class="rf-tile__slot" aria-hidden="true">
+                  <img
+                    src={port.logo.src}
+                    alt=""
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="rf-tile__main">
+                  <span class="rf-tile__name">{port.shortName}</span>
+                  <span class="rf-tile__meta">
+                    v{port.version} ·{" "}
+                    {port.dependsOn.length > 0 ? "Add-on" : "Standalone"}
+                  </span>
+                  <span class="rf-tile__hint" id={`tile-hint-${port.id}`}>
+                    {needsText(port)}
+                  </span>
+                </span>
+                <span class="rf-tile__check" aria-hidden="true">
+                  <Icon name="check" size={16} />
+                </span>
+              </label>
+            ))
+          }
+
+          <div
+            class="rf-tile rf-tile--locked"
+            data-mod="mekanism"
+            aria-disabled="true"
+          >
+            <span class="rf-tile__slot rf-tile__slot--ghost" aria-hidden="true">
+              <Icon name="atom" size={26} />
+            </span>
+            <span class="rf-tile__main">
+              <span class="rf-tile__name">Mekanism Refabricated</span>
+              <span class="rf-tile__meta">In development · no release yet</span>
+              <span class="rf-tile__hint"
+                >On the workbench — not selectable yet</span
+              >
+            </span>
+            <span class="rf-tile__lock" aria-hidden="true">
+              <Icon name="lock" size={12} />
+              Locked
+            </span>
+          </div>
+        </div>
+
+        <p class="rf-workbench__note">
+          Removing Create Refabricated also removes the two add-ons that need
+          it. Industrial Foregoing runs on its own. Quilt is not tested.
+        </p>
+        <p
+          class="rf-sr"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          data-announcer
+        >
+        </p>
+      </div>
+
+      <aside class="rf-crate" aria-labelledby="crate-title">
+        <div class="rf-crate__tape" aria-hidden="true"></div>
+        <div class="rf-crate__head">
+          <div>
+            <p class="rf-crate__kicker">Manifest</p>
+            <h3 class="rf-panel__title rf-panel__title--lg" id="crate-title">
+              Shipping crate
+            </h3>
+          </div>
+          <span class="rf-crate__count" data-crate-count>1 item</span>
+        </div>
+
+        <div class="rf-crate__body">
+          <div class="rf-manifest">
+            <h4 class="rf-manifest__h">
+              Base stack <span>newest requirement across all four</span>
+            </h4>
+            <ul class="rf-base">
+              {
+                baseStack.map((item) => (
+                  <li>
+                    <span>{item.label}</span>
+                    <code>{item.value}</code>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <h4 class="rf-manifest__h rf-manifest__h--ports">
+              Ports <span>load in this order</span>
+            </h4>
+
+            <div class="rf-empty" data-empty hidden>
+              <svg
+                width="64"
+                height="48"
+                viewBox="0 0 16 12"
+                shape-rendering="crispEdges"
+                aria-hidden="true"
+              >
+                <rect x="1" y="5" width="14" height="6" fill="#3a2a0d"></rect>
+                <rect x="2" y="6" width="12" height="4" fill="#8a6426"></rect>
+                <rect x="2" y="6" width="12" height="1" fill="#c99a45"></rect>
+                <rect x="1" y="3" width="3" height="5" fill="#5e4318"></rect>
+                <rect x="12" y="3" width="3" height="5" fill="#5e4318"></rect>
+                <rect x="2" y="3" width="3" height="1" fill="#c99a45"></rect>
+                <rect x="11" y="3" width="3" height="1" fill="#c99a45"></rect>
+                <rect x="1" y="8" width="1" height="3" fill="#3a2a0d"></rect>
+                <rect x="14" y="8" width="1" height="3" fill="#3a2a0d"></rect>
+                <rect x="6" y="6" width="4" height="4" fill="#0b0f17"></rect>
+                <rect x="7" y="7" width="2" height="2" fill="#4a3a20"></rect>
+                <rect x="8" y="1" width="1" height="4" fill="#2a3d5c"></rect>
+                <rect x="11" y="0" width="1" height="4" fill="#2a3d5c"></rect>
+              </svg>
+              <p>
+                Your crate is empty. Pick at least one port on the left — Create
+                is the usual starting point.
+              </p>
+            </div>
+
+            <ol
+              class="rf-items"
+              data-items
+              aria-label="Selected ports in load order"
+            >
+              {
+                initial.map((port, i) => (
+                  <li class="rf-item" data-mod={port.id}>
+                    <span class="rf-item__idx" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div class="rf-item__main">
+                      <div class="rf-item__title">
+                        <span class="rf-item__name">{port.name}</span>
+                        <span class="rf-version rf-version--sm">
+                          v{port.version}
+                        </span>
+                      </div>
+                      <code class="rf-item__jar">{port.jar}</code>
+                      <div class="rf-item__meta">
+                        <span class="rf-item__needs">{needsText(port)}</span>
+                        <a
+                          class="rf-item__link"
+                          href={port.releasesUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Release
+                          <Icon name="external" size={11} />
+                          <span class="rf-sr">
+                            of {port.name} (opens in a new tab)
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+
+        <div class="rf-crate__foot">
+          <button
+            class="rf-btn rf-btn--brass rf-btn--block rf-copy"
+            type="button"
+            data-copy
+          >
+            <Icon
+              name="copy"
+              size={16}
+              class="rf-copy__icon rf-copy__icon--copy"
+            />
+            <Icon
+              name="check"
+              size={16}
+              class="rf-copy__icon rf-copy__icon--check"
+            />
+            <span data-copy-label>Copy install list</span>
+          </button>
+          <p class="rf-crate__fine">
+            Everything besides Fabric API (and Create where required) is bundled
+            in the jars. Quilt: not tested.
+          </p>
+          <p
+            class="rf-sr"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-copy-status
+          >
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
