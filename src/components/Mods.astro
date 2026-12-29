@@ -1,20 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import { ports, type ModId } from "../data/refabricators";
-import {
-  ccaScene,
-  createScene,
-  ifScene,
-  snrScene,
-  type Scene,
-} from "../lib/scenes";
-
-const scenes: Record<ModId, Scene> = {
-  create: createScene(),
-  "create-additions": ccaScene(),
-  "industrial-foregoing": ifScene(),
-  "steam-n-rails": snrScene(),
-};
+import { ports } from "../data/refabricators";
 ---
 
 <section class="rf-mods rf-shell" id="mods" aria-labelledby="mods-title">
@@ -30,13 +16,6 @@ const scenes: Record<ModId, Scene> = {
     {
       ports.map((port) => (
         <article class="rf-card" data-mod={port.id}>
-          <div class="rf-card__banner" aria-hidden="true">
-            <svg
-              viewBox={scenes[port.id].viewBox}
-              shape-rendering="crispEdges"
-              set:html={scenes[port.id].defs + scenes[port.id].body}
-            />
-          </div>
           <div class="rf-card__body">
             <p class="rf-card__version">
               <span class="rf-card__dot" aria-hidden="true" />v{port.version}

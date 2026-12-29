@@ -21,7 +21,7 @@ const { title = SITE.title, description = SITE.description } = Astro.props;
 const canonical = absoluteUrl("");
 const ogImage = absoluteUrl("og.png") ?? "og.png";
 const imageAlt = "The Refabricators — the factory floor, rebuilt for Fabric.";
-const tileUrl = asset("textures/deepslate.svg");
+const tileUrl = asset("textures/charcoal.svg");
 const paperTileUrl = asset("textures/parchment.svg");
 ---
 
@@ -34,7 +34,7 @@ const paperTileUrl = asset("textures/parchment.svg");
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0c1119" />
+    <meta name="theme-color" content="#121211" />
     <link rel="icon" type="image/png" href={asset("favicon.png")} />
     <link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />
     {canonical && <link rel="canonical" href={canonical} />}

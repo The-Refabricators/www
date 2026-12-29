@@ -1,6 +1,6 @@
 /* ==========================================================================
    The Refabricators — calm pixel page
-   Deepslate hero, one pixel-art factory scene, stepped paper edge, four cards,
+   Neutral charcoal hero, stepped parchment edge, four text-only cards,
    install steps, footer. Zero runtime JavaScript.
    ========================================================================== */
 
@@ -9,14 +9,14 @@
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --ink-950: #070a10;
-  --ink-900: #0c1119;
-  --ink-800: #131b28;
-  --ink-line: #2a3a52;
-  --ink-text: #f2eee4;
-  --ink-soft: #c9c5b8;
-  --ink-muted: #9ba6b5;
-  --shadow-dark: #04070c;
+  --ink-950: #0c0c0b;
+  --ink-900: #121211;
+  --ink-800: #1b1a18;
+  --ink-line: #2c2a27;
+  --ink-text: #f4f0e6;
+  --ink-soft: #d7d2c6;
+  --ink-muted: #b7b1a5;
+  --shadow-dark: #070706;
 
   --paper: #f2e9d5;
   --paper-2: #faf3e3;
@@ -32,8 +32,8 @@
   --brass-lo: #9a5f14;
   --brass-ink: #211505;
 
-  --focus-dark: #7fd0ff;
-  --focus-paper: #1d5aa8;
+  --focus-dark: #ffcf70;
+  --focus-paper: #1d1f24;
 
   --gutter: clamp(16px, 4vw, 36px);
   --shell: 1200px;
@@ -42,25 +42,21 @@
 [data-mod="create"] {
   --accent: #e8a33d;
   --accent-ink: #7d4e0b;
-  --art-bg: #17110a;
 }
 
 [data-mod="create-additions"] {
   --accent: #4fd6e6;
   --accent-ink: #0b6470;
-  --art-bg: #07161f;
 }
 
 [data-mod="industrial-foregoing"] {
   --accent: #6aa5f2;
   --accent-ink: #275a9e;
-  --art-bg: #0a1424;
 }
 
 [data-mod="steam-n-rails"] {
   --accent: #ef6353;
   --accent-ink: #96302a;
-  --art-bg: #180c0e;
 }
 
 /* --------------------------------------------------------------------------
@@ -338,25 +334,25 @@ em {
 .rf-btn--steel {
   color: var(--ink-text);
   background: var(--ink-800);
-  border-color: #070b12;
+  border-color: #090908;
   box-shadow:
-    inset 3px 3px 0 #263650,
-    inset -3px -3px 0 #080d16,
+    inset 3px 3px 0 #302e29,
+    inset -3px -3px 0 #0b0b0a,
     4px 4px 0 var(--shadow-dark);
 }
 
 .rf-btn--steel:hover {
-  background: #1a2537;
+  background: #24221f;
   box-shadow:
-    inset 3px 3px 0 #32466a,
-    inset -3px -3px 0 #080d16,
+    inset 3px 3px 0 #3e3a34,
+    inset -3px -3px 0 #0b0b0a,
     5px 5px 0 var(--shadow-dark);
 }
 
 .rf-btn--steel:active {
   box-shadow:
-    inset 3px 3px 0 #080d16,
-    inset -3px -3px 0 #263650,
+    inset 3px 3px 0 #0b0b0a,
+    inset -3px -3px 0 #302e29,
     1px 1px 0 var(--shadow-dark);
 }
 
@@ -504,7 +500,7 @@ em {
   min-width: 0;
   background: var(--paper-2);
   border: 2px solid #202329;
-  border-top: 6px solid var(--accent);
+  border-top: 8px solid var(--accent);
   box-shadow: 6px 6px 0 var(--paper-shadow);
   transition:
     transform 0.1s steps(2, end),
@@ -516,64 +512,49 @@ em {
   box-shadow: 8px 8px 0 var(--paper-shadow);
 }
 
-.rf-card__banner {
-  position: relative;
-  height: clamp(132px, 14vw, 176px);
-  overflow: hidden;
-  background-color: var(--art-bg);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 12px 12px;
-  border-bottom: 2px solid #202329;
-}
-
-.rf-card__banner svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
 .rf-card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 9px;
-  padding: 18px 22px 18px;
+  gap: 10px;
+  padding: clamp(22px, 2.4vw, 30px) clamp(20px, 2.4vw, 30px)
+    clamp(14px, 1.6vw, 18px);
 }
 
 .rf-card__version {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.4;
+  letter-spacing: 0.01em;
   color: var(--accent-ink);
 }
 
 .rf-card__dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   flex-shrink: 0;
   background: var(--accent);
   box-shadow: 0 0 0 1px #202329;
 }
 
 .rf-card__name {
+  margin-top: 2px;
   font-family: var(--font-pixel);
   font-weight: 700;
-  font-size: clamp(1.05rem, 1.42vw, 1.24rem);
-  line-height: 1.34;
+  font-size: clamp(1.14rem, 1.6vw, 1.38rem);
+  line-height: 1.32;
   color: var(--paper-ink);
   text-wrap: balance;
 }
 
 .rf-card__desc {
-  max-width: 56ch;
-  font-size: 15.8px;
+  max-width: 52ch;
+  margin-bottom: 6px;
+  font-size: 16px;
   line-height: 1.62;
   color: var(--paper-soft);
 }
@@ -581,9 +562,10 @@ em {
 .rf-card__foot {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 14px;
+  border-top: 2px solid #e6dac1;
 }
 
 .rf-card__req {
@@ -597,8 +579,8 @@ em {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px 24px;
-  padding-top: 4px;
+  gap: 2px 26px;
+  padding-top: 6px;
 }
 
 .rf-link {
@@ -762,8 +744,8 @@ em {
 .rf-footer {
   padding-top: 26px;
   padding-bottom: 22px;
-  background: #080b11;
-  border-top: 2px solid #1a2638;
+  background: #0d0d0c;
+  border-top: 2px solid #2c2a27;
   color: var(--ink-text);
 }
 
@@ -816,7 +798,7 @@ em {
   gap: 2px 28px;
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 2px solid #141d2b;
+  border-top: 2px solid #22201d;
 }
 
 .rf-footer__disclaimer {
@@ -846,7 +828,7 @@ em {
   width: 4px;
   height: 4px;
   margin: 0 8px;
-  background: #3d4a5e;
+  background: #57524a;
 }
 
 .rf-footer__credits a {
@@ -864,207 +846,6 @@ em {
 }
 
 /* --------------------------------------------------------------------------
-   Shared keyframes for the stepped card-banner animations
-   -------------------------------------------------------------------------- */
-
-@keyframes rf-turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes rf-press-kf {
-  0%,
-  40% {
-    transform: translateY(0);
-  }
-  46%,
-  68% {
-    transform: translateY(7px);
-  }
-  74%,
-  100% {
-    transform: translateY(0);
-  }
-}
-
-@keyframes rf-steam-kf {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-  14% {
-    opacity: 0.85;
-  }
-  70% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translate(-5px, -14px);
-    opacity: 0;
-  }
-}
-
-@keyframes rf-spark-kf {
-  0%,
-  46% {
-    opacity: 0;
-  }
-  48%,
-  66% {
-    opacity: 1;
-  }
-  69%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes rf-bolt-a-kf {
-  0%,
-  12% {
-    opacity: 1;
-  }
-  13%,
-  29% {
-    opacity: 0;
-  }
-  30%,
-  40% {
-    opacity: 1;
-  }
-  41%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes rf-bolt-b-kf {
-  0%,
-  14% {
-    opacity: 0;
-  }
-  15%,
-  24% {
-    opacity: 1;
-  }
-  25%,
-  43% {
-    opacity: 0;
-  }
-  44%,
-  52% {
-    opacity: 1;
-  }
-  53%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes rf-beam-kf {
-  0%,
-  36% {
-    opacity: 1;
-  }
-  37%,
-  43% {
-    opacity: 0.6;
-  }
-  44%,
-  62% {
-    opacity: 1;
-  }
-  63%,
-  69% {
-    opacity: 0.78;
-  }
-  70%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes rf-sem-a-kf {
-  0%,
-  54% {
-    opacity: 1;
-  }
-  55%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes rf-sem-b-kf {
-  0%,
-  54% {
-    opacity: 0;
-  }
-  55%,
-  100% {
-    opacity: 1;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Card banner animations (slower, decorative)
-   -------------------------------------------------------------------------- */
-
-.rf-sc-cog {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: rf-turn 7s steps(8, end) infinite;
-}
-
-.rf-sc-cog--rev {
-  animation: rf-turn 4.4s steps(8, end) infinite reverse;
-}
-
-.rf-sc-press {
-  animation: rf-press-kf 3.2s steps(1, end) infinite;
-}
-
-.rf-sc-spark {
-  animation: rf-spark-kf 3.2s steps(1, end) infinite;
-}
-
-.rf-sc-beam {
-  animation: rf-beam-kf 2.2s steps(1, end) infinite;
-}
-
-.rf-sc-steam {
-  opacity: 0;
-  animation: rf-steam-kf 4.2s steps(6, end) infinite;
-}
-
-.rf-sc-steam--2 {
-  animation-delay: 1.4s;
-}
-
-.rf-sc-steam--3 {
-  animation-delay: 2.8s;
-}
-
-.rf-sc-bolt--a {
-  animation: rf-bolt-a-kf 2.4s steps(1, end) infinite;
-}
-
-.rf-sc-bolt--b {
-  opacity: 0;
-  animation: rf-bolt-b-kf 2.4s steps(1, end) infinite;
-}
-
-.rf-sc-sem-a {
-  animation: rf-sem-a-kf 6s steps(1, end) infinite;
-}
-
-.rf-sc-sem-b {
-  opacity: 0;
-  animation: rf-sem-b-kf 6s steps(1, end) infinite;
-}
-
-/* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
 
@@ -1078,10 +859,6 @@ em {
 @media (max-width: 820px) {
   .rf-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .rf-card__banner {
-    height: clamp(140px, 36vw, 196px);
   }
 
   .rf-install__grid {
@@ -1127,7 +904,7 @@ em {
   }
 
   .rf-card__body {
-    padding: 16px 16px 14px;
+    padding: 20px 18px 12px;
   }
 
   .rf-card__links {
@@ -1215,27 +992,8 @@ em {
   }
 
   .rf-card:hover,
-  .rf-btn:hover {
+  .rf-btn:hover,
+  .rf-btn:active {
     transform: none;
-  }
-
-  .rf-sc-cog,
-  .rf-sc-press,
-  .rf-sc-beam {
-    animation: none !important;
-  }
-
-  .rf-sc-steam,
-  .rf-sc-spark,
-  .rf-sc-bolt--b,
-  .rf-sc-sem-b {
-    animation: none !important;
-    opacity: 0;
-  }
-
-  .rf-sc-bolt--a,
-  .rf-sc-sem-a {
-    animation: none !important;
-    opacity: 1;
   }
 }
