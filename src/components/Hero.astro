@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+import { SITE } from "../data/refabricators";
+---
+
+<section class="rf-hero" id="top" aria-labelledby="rf-hero-title">
+  <div class="rf-shell rf-hero__inner">
+    <p class="rf-kicker">Fabric mod ports</p>
+    <h1 class="rf-hero__title" id="rf-hero-title">
+      <span class="rf-hero__line">The factory floor,</span>{" "}
+      <span class="rf-hero__line">rebuilt for <em>Fabric.</em></span>
+    </h1>
+    <p class="rf-hero__lede">
+      Unofficial Fabric ports of Create, Create Crafts &amp; Additions,
+      Industrial Foregoing and Create: Steam 'n' Rails. Blocks, namespaced IDs
+      and recipes stay intact, and runtime libraries come bundled.
+    </p>
+    <div class="rf-hero__actions">
+      <a class="rf-btn rf-btn--brass" href="#mods">
+        See the mods
+        <Icon name="arrow-down" size={14} />
+      </a>
+      <a
+        class="rf-btn rf-btn--steel"
+        href={SITE.orgUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="github" size={17} />
+        GitHub
+        <Icon name="external" size={12} />
+        <span class="rf-sr">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</section>

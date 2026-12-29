@@ -1,0 +1,68 @@
+---
+import { setupItems } from "../data/refabricators";
+---
+
+<section class="rf-install rf-shell" id="install" aria-labelledby="install-title">
+  <header class="rf-sechead">
+    <h2 id="install-title">Install</h2>
+    <p>
+      Four ports, one Fabric setup. Set up Fabric once, then add the jars you
+      want. Runtime libraries are bundled inside each jar.
+    </p>
+  </header>
+
+  <div class="rf-install__grid">
+    <div class="rf-stack">
+      <h3 class="rf-minor-h">Base setup</h3>
+      <dl class="rf-stack__list">
+        {
+          setupItems.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="rf-stack__note">
+        Each release page lists the supported Minecraft version and exact
+        requirements.
+      </p>
+    </div>
+
+    <ol class="rf-steps-list">
+      <li>
+        <span class="rf-step-no" aria-hidden="true">01</span>
+        <div>
+          <h3 class="rf-minor-h">Install Fabric</h3>
+          <p>
+            Install Fabric Loader and Fabric API for the Minecraft version you
+            play, then create a Fabric profile.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="rf-step-no" aria-hidden="true">02</span>
+        <div>
+          <h3 class="rf-minor-h">Drop the jars in mods</h3>
+          <p>
+            Download the ports you want from their releases pages and put the
+            jars in your <code>mods</code> folder. Create Refabricated and
+            Industrial Foregoing run on their own; Create Crafts &amp; Additions
+            and Steam 'n' Rails also need Create Refabricated.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="rf-step-no" aria-hidden="true">03</span>
+        <div>
+          <h3 class="rf-minor-h">Launch the game</h3>
+          <p>
+            Start Minecraft with the Fabric profile. Fresh Fabric worlds and
+            datapacks are supported.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

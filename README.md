@@ -1,29 +1,46 @@
-# The Refabricators — website
+<h1 align="center">
+  <img src=".github/logo.png" alt="The Refabricators" width="720">
+</h1>
 
-Source for the official website of The Refabricators: unofficial Fabric 1.21.1
-ports of Create, Create Crafts & Additions, Industrial Foregoing,
-Create: Steam 'n' Rails and Mekanism Refabricated. Five live ports, one Fabric
-API base stack.
+<div align="center">
 
-Live content: hero machine bay, mod cards with accessible detail dialogs, a
-loadout builder with dependency resolution and a copyable install list, a
-dependency wiring schematic, FAQ and credits.
+[![github](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_vector.svg)](https://github.com/The-Refabricators/www)
 
-## Stack
+![fabric](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_vector.svg)
 
-- [Astro 6](https://astro.build) static build, one page, no UI framework at runtime.
-- Handcrafted CSS in `src/styles/global.css` (`.rf-*` namespaced, pixel bevels
-  and hard shadows, no border radius).
-- One small vanilla TypeScript module (`src/scripts/refab.ts`) for the native
-  `<dialog>` details, the loadout builder, copy-to-clipboard, wiring highlight
-  and header scroll-spy. Without JavaScript the page falls back to a static
-  starter loadout, plain FAQ and non-interactive mod cards.
-- Self-hosted fonts bundled from `@fontsource`: Silkscreen (display), IBM Plex
-  Sans (body), IBM Plex Mono (versions, jar names, data). No remote requests.
-- Original pixel art is generated as inline SVG from `src/lib/pixel.ts` and
-  `src/lib/scenes.ts` on an integer grid (`shape-rendering="crispEdges"`).
+![minecraft](https://img.shields.io/badge/Minecraft-Fabric-62b47a?style=flat-square)
+![astro](https://img.shields.io/badge/Astro-static-BC52EE?style=flat-square&logo=astro&logoColor=white)
 
-## Develop
+[![Support the refabricator on Ko-fi](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/kofi-singular-alt_vector.svg)](https://ko-fi.com/xhyrom)
+
+</div>
+
+**The Refabricators website** is the home of our unofficial Fabric ports of
+[Create](https://github.com/The-Refabricators/Create),
+[Create Crafts & Additions](https://github.com/The-Refabricators/Create-Crafts-Additions),
+[Industrial Foregoing](https://github.com/The-Refabricators/Industrial-Foregoing) and
+[Create: Steam 'n' Rails](https://github.com/The-Refabricators/Railway).
+
+<p align="center">
+  <img src=".github/screenshot.png" alt="The Refabricators website: a bold pixel headline above a stepped parchment section with four port cards" width="720">
+</p>
+
+## What is this website?
+
+It is a small static [Astro](https://astro.build) site for The Refabricators.
+A calm, typographic hero leads into a stepped parchment edge, four port cards,
+a short install guide and a footer with links and credits. The site ships with
+**zero runtime JavaScript**, self-hosted fonts (Silkscreen, IBM Plex Sans and
+IBM Plex Mono) and no trackers or remote requests.
+
+## What is on the site?
+
+- **Hero** – a big Silkscreen headline, a short note on what the ports are, and links to the mods below and the GitHub organization.
+- **Mods** – one card per port with a pixel-art banner, version, short description, requirement line and Release / Source links. Each release page lists the supported Minecraft version and exact requirements.
+- **Install** – a short, version-agnostic setup checklist and three steps: install Fabric, drop the jars in `mods`, launch.
+- **Footer** – GitHub, website source, Ko-fi, the unofficial-ports disclaimer and upstream credit links.
+
+## Building from source
 
 Requires Node 22.12+ and Bun.
 
@@ -35,106 +52,71 @@ bun run preview    # preview the production build
 bun run check      # astro check (types + templates)
 ```
 
+## Editing content
+
+Port records live in `src/data/refabricators.ts`: names, versions, descriptions,
+version-agnostic requirement lines, repository and release links, plus the
+install checklist and upstream credits. Card banners are original inline pixel
+art in `src/lib/scenes.ts` and `src/lib/pixel.ts`. All styles are in
+`src/styles/global.css`.
+
+`public/icon.png` is the official The Refabricators icon used for the header
+and footer brand mark; `public/favicon.png` and `public/apple-touch-icon.png`
+are generated from it. `public/og.png` is a 1200 × 630 capture of the hero and
+`.github/screenshot.png` is the capture used above. Keep `.github/logo.png` as
+the README title banner.
+
+## Testing and verification
+
+- `bun run build` and `bun run check` must pass cleanly.
+- Page checked in headless Chrome at 1440×900, 1024×768, 768×1024, 390×844,
+  360×800 and 320×640: no horizontal overflow, no console errors or failed
+  requests, no remote runtime requests, all links at least 44 px tall and all
+  text at AA contrast.
+- Builds with `BASE_PATH=/www` and `SITE_URL` were verified to serve every
+  asset from the right path. `prefers-reduced-motion` turns off the stepped
+  card-banner animations.
+
 ## Structure
 
 ```text
+.github/          logo.png (title banner) and screenshot.png
 public/
-  favicon.svg, apple-touch-icon.png, og.png
-  logos/            optimized official mod logos (incl. Mekanism icon + wordmark)
-                    and the Industrial Foregoing GUI shot
-  textures/         deepslate tile background
+  icon.png        official The Refabricators icon (brand mark)
+  favicon.png, apple-touch-icon.png, og.png
+  textures/       deepslate and parchment tiles
 src/
-  pages/index.astro
-  layouts/BaseLayout.astro      metadata, fonts, skip link, base-aware assets
-  components/refab/             Header, Hero, ModCard, ModDialog, Mods,
-                                Loadout, Wiring, Faq, Footer, icons
-  data/refabricators.ts         mod records, base stack, presets, FAQ, credits
-  lib/pixel.ts, lib/scenes.ts   pixel-art renderer and scenes
-  lib/url.ts                    BASE_PATH-aware asset and absolute-URL helpers
-  scripts/refab.ts              client behaviour
-  styles/global.css             every page style
+  components/     Header, Hero, Steps, Mods, Install, Footer, Icon
+  data/           refabricators.ts (port records, install checklist, credits)
+  layouts/        BaseLayout.astro (metadata, fonts, base-aware assets)
+  lib/            url.ts, pixel.ts, scenes.ts (card-banner pixel art)
+  pages/          index.astro
+  styles/         global.css
 ```
-
-## Editing content
-
-`src/data/refabricators.ts` holds the mod records (versions, release tags, jar
-names, requirement tables, bundled libraries, optional integrations, logo and
-screenshot paths, dependency ids), the base stack, presets, FAQ and credits.
-
-These are derived from those records at build time, so bumping a version in
-`ports` updates them everywhere:
-
-- Mod cards: version chip, dependency requirement line, dialog requirements
-  (the `Create Refabricated` row is generated from `dependsOn`+`version`),
-  external dependency summary and loadout hint.
-- Loadout: tile hints, manifest items, dependency resolution and the
-  copy-to-clipboard checklist (`src/scripts/refab.ts` receives the data through
-  `loadoutPayload()`).
-- Wiring schematic and mobile tree: versions, requirement labels, "needs"
-  lines, base bus values and loader notes. `baseStack` is computed from the
-  ports' requirement tables.
-- FAQ answers "What do I need to install?" (base stack, loader groups and
-  add-on dependency versions) and "What about Mekanism?" (version, loader,
-  Fabric API and release link are pulled from the Mekanism record).
-- Counts in copy such as "five ports" and "all five" come from `livePorts` and
-  `liveCountWord`; hero/bay labels that name Mekanism's four modules are copy.
-
-Still written by hand (update these when a release changes): release tags, jar
-filenames, requirement tables themselves, prose such as `description`,
-`overview`, `installNote`, `features`, optional/bundled lists, the other FAQ
-answers, footer credits and the section descriptions in the Astro components.
-
-All five ports are live, including Mekanism Refabricated 10.7.20: the single
-jar bundles Mekanism, Generators, Additions and Tools, needs Fabric API only,
-and is a selectable standalone port in the loadout builder and wiring diagram
-(no Create dependency). Optional per-port extras live on the record too:
-`releaseUrl` (specific release page such as Mekanism's release tag),
-`installFineprint` (for example "NeoForge worlds are not migrated"), `credit`
-(the Fatin-Ishraq MIT-licensed base-port attribution shown in the Mekanism
-dialog) and `emblem` (the Mekanism wordmark in the dialog).
-
-Mekanism Refabricated is a port of upstream Mekanism 10.7.20 built on
-Fatin-Ishraq's MIT-licensed Fabric port, updated to 10.7.20 and repackaged by
-The Refabricators. It is not affiliated with or endorsed by the Mekanism team.
 
 ## Hosting, base path and metadata
 
-The default build is host-agnostic: it targets the domain root (`base: "/"`),
-uses root-relative paths for its own assets, emits a document-relative
-`og:image` (`og.png`) and omits canonical / `og:url` because no final domain
-has been chosen. Do not hardcode a domain in the repo.
-
-Optional build-time environment variables:
+The default build targets the domain root (`base: "/"`), uses a
+document-relative `og:image` (`og.png`) and omits canonical / `og:url`, so no
+domain is hardcoded in the repository. Optional build-time variables:
 
 ```bash
-# Serve from a sub-path, e.g. a GitHub Pages project site:
-BASE_PATH=/www bun run build        # assets, links, OG image, texture all move under /www/
-
-# Known production origin: adds canonical, og:url and absolute og:image/twitter:image:
-SITE_URL=https://example.org/ bun run build
+BASE_PATH=/www bun run build                    # serve from a sub-path
+SITE_URL=https://example.org/ bun run build     # canonical + absolute social URLs
 SITE_URL=https://example.org/ BASE_PATH=/www bun run build
 ```
 
-- **Sub-path deploy:** set `BASE_PATH` to the deploy path (for example `/www`).
-  All public assets go through `src/lib/url.ts` (`asset()`), so logos, icons,
-  the deepslate texture and the manifest remain under that prefix.
-- **Canonical / social URLs:** when `SITE_URL` is set, `BaseLayout.astro` emits
-  `<link rel="canonical">`, `og:url` and absolute `og:image` / `twitter:image`
-  URLs (with `og:image:alt` and `twitter:image:alt`). When it is unset, the
-  image tags fall back to the relative `og.png` so the build stays portable.
-- **Launch step when deploying without `SITE_URL`:** most social scrapers need
-  an absolute image URL — rebuild with `SITE_URL` (and `BASE_PATH` if needed)
-  before announcing the site, or accept the relative image in previews.
+- `BASE_PATH` moves every public asset (icons, textures, OG image) through
+  `asset()` in `src/lib/url.ts`.
+- `SITE_URL` makes `BaseLayout.astro` emit `<link rel="canonical">`, `og:url`
+  and absolute `og:image` / `twitter:image` URLs with alt text.
+- Without `SITE_URL`, the social image stays relative; rebuild with it before
+  launch if scrapers need an absolute URL.
 
-## Assets
+## Licensing and credit
 
-- Official mod logos and the Industrial Foregoing GUI screenshot were resized
-  from each project's artwork (the GUI screenshot is cropped to remove the
-  debug overlay). The Mekanism icon and wordmark come from
-  `mekanism-refabricated/media/`. They belong to their respective authors; see
-  the footer credits, including the Fatin-Ishraq base-port credit.
-- The hero machine bay and mod card scenes are original inline pixel art: the
-  Mekanism cells show a live teal/green energy core module and a reactor-bay
-  scene with the atom motif and bundled modules.
-- `public/og.png` (1200 × 630) is a screenshot of the hero in `?og=1` mode — the
-  page frames a social card only when the query parameter is exactly `1`.
+Site code and original pixel art live in this repository. Mod names and
+original artwork belong to their authors and are used here only to identify
+the ports; the footer credits and links each upstream project. The
+Refabricators is an unofficial community project, not affiliated with Mojang,
+the original mod authors, or their teams.

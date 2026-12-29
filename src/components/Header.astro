@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+import { SITE, navLinks } from "../data/refabricators";
+import { asset } from "../lib/url";
+---
+
+<header class="rf-header">
+  <div class="rf-shell rf-header__bar">
+    <a class="rf-brand" href="#top" aria-label="The Refabricators — back to top">
+      <img
+        class="rf-brand__mark"
+        src={asset("icon.png")}
+        alt=""
+        width="40"
+        height="40"
+        decoding="async"
+      />
+      <span class="rf-brand__text"
+        ><span class="rf-brand__the">The </span>Refabricators</span
+      >
+    </a>
+    <nav class="rf-nav" aria-label="Primary">
+      {
+        navLinks.map((link) => (
+          <a class="rf-nav__link" href={link.href}>
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        class="rf-nav__link rf-nav__link--ext"
+        href={SITE.orgUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+        <Icon name="external" size={11} />
+        <span class="rf-sr">(opens in a new tab)</span>
+      </a>
+    </nav>
+  </div>
+</header>

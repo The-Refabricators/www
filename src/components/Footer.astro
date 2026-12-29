@@ -1,0 +1,70 @@
+---
+import Icon from "./Icon.astro";
+import { SITE, upstreamCredits } from "../data/refabricators";
+import { asset } from "../lib/url";
+---
+
+<footer class="rf-footer">
+  <div class="rf-shell">
+    <div class="rf-footer__top">
+      <a
+        class="rf-brand"
+        href="#top"
+        aria-label="The Refabricators — back to top"
+      >
+        <img
+          class="rf-brand__mark"
+          src={asset("icon.png")}
+          alt=""
+          width="40"
+          height="40"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="rf-brand__text"
+          ><span class="rf-brand__the">The </span>Refabricators</span
+        >
+      </a>
+      <nav class="rf-footer__links" aria-label="Elsewhere">
+        <a href={SITE.orgUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="github" size={15} />
+          GitHub
+          <span class="rf-sr">(opens in a new tab)</span>
+        </a>
+        <a href={SITE.sourceUrl} target="_blank" rel="noopener noreferrer">
+          Website source
+          <Icon name="external" size={11} />
+          <span class="rf-sr">(opens in a new tab)</span>
+        </a>
+        <a href={SITE.kofiUrl} target="_blank" rel="noopener noreferrer">
+          Ko-fi
+          <Icon name="external" size={11} />
+          <span class="rf-sr">(opens in a new tab)</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="rf-footer__bottom">
+      <p class="rf-footer__disclaimer">
+        Unofficial ports. Not affiliated with Mojang, the original mod authors,
+        or their teams.
+      </p>
+      <ul class="rf-footer__credits" aria-label="Upstream projects">
+        {
+          upstreamCredits.map((credit) => (
+            <li>
+              <a
+                href={credit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {credit.name}
+                <span class="rf-sr">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

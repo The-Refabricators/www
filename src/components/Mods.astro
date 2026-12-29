@@ -1,0 +1,85 @@
+---
+import Icon from "./Icon.astro";
+import { ports, type ModId } from "../data/refabricators";
+import {
+  ccaScene,
+  createScene,
+  ifScene,
+  snrScene,
+  type Scene,
+} from "../lib/scenes";
+
+const scenes: Record<ModId, Scene> = {
+  create: createScene(),
+  "create-additions": ccaScene(),
+  "industrial-foregoing": ifScene(),
+  "steam-n-rails": snrScene(),
+};
+---
+
+<section class="rf-mods rf-shell" id="mods" aria-labelledby="mods-title">
+  <header class="rf-sechead">
+    <h2 id="mods-title">Four ports. One Fabric.</h2>
+    <p>
+      Each port rebuilds the full upstream release on Fabric, keeps its
+      namespaced IDs and bundles the libraries it needs.
+    </p>
+  </header>
+
+  <div class="rf-grid">
+    {
+      ports.map((port) => (
+        <article class="rf-card" data-mod={port.id}>
+          <div class="rf-card__banner" aria-hidden="true">
+            <svg
+              viewBox={scenes[port.id].viewBox}
+              shape-rendering="crispEdges"
+              set:html={scenes[port.id].defs + scenes[port.id].body}
+            />
+          </div>
+          <div class="rf-card__body">
+            <p class="rf-card__version">
+              <span class="rf-card__dot" aria-hidden="true" />v{port.version}
+            </p>
+            <h3 class="rf-card__name">{port.name}</h3>
+            <p class="rf-card__desc">{port.description}</p>
+            <div class="rf-card__foot">
+              <p class="rf-card__req">{port.requirementLine}</p>
+              <div class="rf-card__links">
+                <a
+                  class="rf-link"
+                  href={port.releasesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Release
+                  <Icon name="external" size={12} />
+                  <span class="rf-sr">
+                    of {port.name} (opens in a new tab)
+                  </span>
+                </a>
+                <a
+                  class="rf-link"
+                  href={port.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Source
+                  <Icon name="external" size={12} />
+                  <span class="rf-sr">
+                    of {port.name} (opens in a new tab)
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="rf-grid__note">
+    Supported Minecraft versions and exact requirements are listed on each
+    release page.
+  </p>
+</section>
