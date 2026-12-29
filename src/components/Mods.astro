@@ -1,21 +1,37 @@
 ---
 import Icon from "./Icon.astro";
-import { ports } from "../data/refabricators";
+import {
+  ACCENTS,
+  gridColumns,
+  ports,
+  requirementFor,
+} from "../data/refabricators";
+
+const columns = gridColumns(ports.length);
 ---
 
 <section class="rf-mods rf-shell" id="mods" aria-labelledby="mods-title">
   <header class="rf-sechead">
-    <h2 id="mods-title">Four ports. One Fabric.</h2>
+    <h2 id="mods-title">Pick your factory.</h2>
     <p>
       Each port rebuilds the full upstream release on Fabric, keeps its
       namespaced IDs and bundles the libraries it needs.
     </p>
   </header>
 
-  <div class="rf-grid">
+  <div
+    class="rf-grid"
+    data-count={ports.length}
+    style={`--rf-cols:${columns}`}
+  >
     {
       ports.map((port) => (
-        <article class="rf-card" data-mod={port.id}>
+        <article
+          class="rf-card"
+          data-mod={port.id}
+          data-accent={port.accent}
+          style={`--accent:${ACCENTS[port.accent].strip};--accent-ink:${ACCENTS[port.accent].ink}`}
+        >
           <div class="rf-card__body">
             <p class="rf-card__version">
               <span class="rf-card__dot" aria-hidden="true" />v{port.version}
@@ -23,7 +39,7 @@ import { ports } from "../data/refabricators";
             <h3 class="rf-card__name">{port.name}</h3>
             <p class="rf-card__desc">{port.description}</p>
             <div class="rf-card__foot">
-              <p class="rf-card__req">{port.requirementLine}</p>
+              <p class="rf-card__req">{requirementFor(port)}</p>
               <div class="rf-card__links">
                 <a
                   class="rf-link"

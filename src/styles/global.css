@@ -1,6 +1,6 @@
 /* ==========================================================================
    The Refabricators — calm pixel page
-   Neutral charcoal hero, stepped parchment edge, four text-only cards,
+   Neutral charcoal hero, stepped parchment edge, text-only port cards,
    install steps, footer. Zero runtime JavaScript.
    ========================================================================== */
 
@@ -37,26 +37,6 @@
 
   --gutter: clamp(16px, 4vw, 36px);
   --shell: 1200px;
-}
-
-[data-mod="create"] {
-  --accent: #e8a33d;
-  --accent-ink: #7d4e0b;
-}
-
-[data-mod="create-additions"] {
-  --accent: #4fd6e6;
-  --accent-ink: #0b6470;
-}
-
-[data-mod="industrial-foregoing"] {
-  --accent: #6aa5f2;
-  --accent-ink: #275a9e;
-}
-
-[data-mod="steam-n-rails"] {
-  --accent: #ef6353;
-  --accent-ink: #96302a;
 }
 
 /* --------------------------------------------------------------------------
@@ -480,7 +460,7 @@ em {
 
 .rf-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--rf-cols, 2), minmax(0, 1fr));
   gap: clamp(18px, 2.4vw, 28px);
   margin-top: clamp(24px, 3vw, 34px);
 }
@@ -853,6 +833,12 @@ em {
   .rf-hero {
     padding-top: clamp(32px, 4.4vw, 60px);
     padding-bottom: clamp(44px, 5.4vw, 70px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .rf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -1,6 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import { SITE, upstreamCredits } from "../data/refabricators";
+import { SITE, ports } from "../data/refabricators";
 import { asset } from "../lib/url";
 ---
 
@@ -51,14 +51,14 @@ import { asset } from "../lib/url";
       </p>
       <ul class="rf-footer__credits" aria-label="Upstream projects">
         {
-          upstreamCredits.map((credit) => (
+          ports.map((port) => (
             <li>
               <a
-                href={credit.url}
+                href={port.upstream.url}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {credit.name}
+                {port.upstream.name}
                 <span class="rf-sr">(opens in a new tab)</span>
               </a>
             </li>
