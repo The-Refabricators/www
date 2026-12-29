@@ -2,7 +2,7 @@ export const SITE = {
   name: "The Refabricators",
   title: "The Refabricators — Fabric 1.21.1 mod ports",
   description:
-    "Unofficial Fabric 1.21.1 ports of Create, Create Crafts & Additions, Industrial Foregoing and Create: Steam 'n' Rails. Blocks, namespaced IDs and recipes stay intact. Mekanism is next on the workbench.",
+    "Unofficial Fabric 1.21.1 ports of Create, Create Crafts & Additions, Industrial Foregoing, Create: Steam 'n' Rails and Mekanism. Blocks, namespaced IDs and recipes stay intact.",
   orgUrl: "https://github.com/The-Refabricators",
   kofiUrl: "https://ko-fi.com/xhyrom",
 } as const;
@@ -28,6 +28,8 @@ export interface ModPort {
   upstream: { name: string; version: string; url: string };
   repoUrl: string;
   releasesUrl?: string;
+  /** Specific release tag/page link; falls back to releasesUrl. */
+  releaseUrl?: string;
   releaseTag?: string;
   jar?: string;
   description: string;
@@ -41,6 +43,12 @@ export interface ModPort {
   optional: string[];
   overview: string[];
   installNote: string;
+  /** Optional replacement for the generic "Fresh Fabric worlds..." fine print. */
+  installFineprint?: string;
+  /** Optional attribution block shown in the details dialog. */
+  credit?: { label: string; text: string; url: string; urlLabel: string };
+  /** Optional identity plate shown in the details dialog. */
+  emblem?: { src: string; alt: string; width: number; height: number };
   /** Path relative to the site base, e.g. "logos/create.png". */
   logo: { src: string; alt: string };
   dialogImage?: {
@@ -272,24 +280,75 @@ export const ports: ModPort[] = [
     id: "mekanism",
     name: "Mekanism Refabricated",
     shortName: "Mekanism",
-    status: "dev",
+    status: "live",
+    version: "10.7.20",
     upstream: {
       name: "Mekanism",
-      version: "—",
+      version: "10.7.20",
       url: "https://github.com/mekanism/Mekanism",
     },
-    repoUrl: SITE.orgUrl,
+    repoUrl: "https://github.com/The-Refabricators/Mekanism",
+    releasesUrl: "https://github.com/The-Refabricators/Mekanism/releases",
+    releaseUrl:
+      "https://github.com/The-Refabricators/Mekanism/releases/tag/v1.21.1-10.7.20.0",
+    releaseTag: "v1.21.1-10.7.20.0",
+    jar: "mekanism-fabric-1.21.1-10.7.20.0+mc1.21.1.jar",
     description:
-      "Mekanism is the next mod on the workbench: an unofficial Fabric 1.21.1 port in development. There is no public release, version or download yet.",
-    features: [],
-    requirementLine: "No public release yet — watch the GitHub org",
+      "Mekanism's high-tech machinery, ore processing, energy, chemicals, teleporters, QIO storage, MekaSuit and tools — all four modules in one Fabric jar.",
+    features: [
+      "Four modules bundled",
+      "Ore processing & energy",
+      "MekaSuit & Digital Miner",
+    ],
+    requirementLine: "Fabric API only — all four modules bundled",
     dependsOn: [],
-    requirements: [],
-    bundled: [],
-    optional: [],
-    overview: [],
-    installNote: "",
-    logo: { src: "", alt: "" },
+    requirements: [
+      { label: "Minecraft", value: "1.21.1" },
+      { label: "Java", value: "21" },
+      { label: "Fabric Loader", value: "0.17.3+" },
+      { label: "Fabric API", value: "0.116.19+1.21.1" },
+    ],
+    bundled: [
+      "Generators",
+      "Additions",
+      "Tools",
+      "Forge Config API Port 21.1.6 (Night Config 3.8.0)",
+      "Team Reborn Energy 4.1.0",
+      "TypeTools 0.6.3",
+      "Maven Artifact 3.9.9",
+    ],
+    optional: [
+      "JEI",
+      "EMI",
+      "Jade",
+      "WTHIT",
+      "CC: Tweaked",
+      "CraftTweaker",
+      "Trinkets (replaces Curios for jetpacks, free runners and other gear)",
+      "Wildfire's Female Gender Mod",
+    ],
+    overview: [
+      "An unofficial Fabric 1.21.1 port of Mekanism 10.7.20. Mekanism is a tech mod built around a tier system: machines multiply ores, enrich materials, combine chemicals and run on energy stored in cubes and moved through cables. Later tiers add the Digital Miner, quantum entangloporters, the QIO Drive Array, the MekaSuit and the Meka-Tool.",
+      "All four Mekanism mods ship in one jar. Generators adds heat, solar, wind, gas, bio and advanced generators, turbines, and fission and fusion. Additions adds plastic blocks, glow panels, balloons, baby mobs and extras. Tools adds paxels, armor sets and tools.",
+      "Keeps the upstream 10.7.20 content set — 499 blocks, 782 items, 178 block entity types, 44 fluids, 10 entity types, 87 menus, 68 chemicals and 2,814 recipes — under the upstream namespaces mekanism, mekanismgenerators, mekanismadditions and mekanismtools. Fabric API is the only external mod dependency; everything else is bundled inside the jar.",
+    ],
+    installNote:
+      "Drop mekanism-fabric-1.21.1-10.7.20.0+mc1.21.1.jar into your mods folder alongside Fabric API. Configs generate in config/Mekanism/ on first launch.",
+    installFineprint:
+      "Fresh Fabric worlds and datapacks are supported; NeoForge worlds are not migrated.",
+    credit: {
+      label: "Port credit",
+      text: "An MIT-licensed port based on Fatin-Ishraq's Fabric port, updated to 10.7.20 and repackaged as Mekanism Refabricated by The Refabricators. Not affiliated with or endorsed by the Mekanism team.",
+      url: "https://github.com/Fatin-Ishraq/mekanism-fabric",
+      urlLabel: "Fatin-Ishraq/mekanism-fabric",
+    },
+    emblem: {
+      src: "logos/mekanism-wordmark.png",
+      alt: "Mekanism Refabricated wordmark",
+      width: 256,
+      height: 256,
+    },
+    logo: { src: "logos/mekanism.png", alt: "Mekanism Refabricated logo" },
   },
 ];
 
@@ -301,9 +360,34 @@ export function portById(id: ModId): ModPort {
 
 export const livePorts = ports.filter((p) => p.status === "live");
 
+const NUMBER_WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+];
+
+export function countWord(n: number): string {
+  return NUMBER_WORDS[n] ?? String(n);
+}
+
+export const liveCountWord = countWord(livePorts.length);
+
 /** Drop the "Refabricated" suffix for compact prose. */
 export function plainName(port: ModPort): string {
   return port.name.replace(/ Refabricated$/, "");
+}
+
+/** Link to a port's release: its specific release page when set, otherwise the releases list. */
+export function releaseLink(port: ModPort): string {
+  return port.releaseUrl ?? port.releasesUrl ?? SITE.orgUrl;
 }
 
 /** Read a requirement value from a port's requirement table. */
@@ -357,9 +441,10 @@ export const loadoutOrder: ModId[] = [
   "create-additions",
   "industrial-foregoing",
   "steam-n-rails",
+  "mekanism",
 ];
 
-/** Newest requirements across all four ports; every one of them is satisfied by this set. */
+/** Newest requirements across all live ports; every one of them is satisfied by this set. */
 export const baseStack = [
   { label: "Minecraft", value: requirementOf(portById("create"), "Minecraft") },
   { label: "Java", value: requirementOf(portById("create"), "Java") },
@@ -410,6 +495,7 @@ export const presets = [
       "create-additions",
       "industrial-foregoing",
       "steam-n-rails",
+      "mekanism",
     ] as ModId[],
   },
 ];
@@ -417,11 +503,13 @@ export const presets = [
 export interface FaqItem {
   q: string;
   a: string;
+  links?: { label: string; url: string }[];
 }
 
 const create = portById("create");
 const cca = portById("create-additions");
 const snr = portById("steam-n-rails");
+const mek = portById("mekanism");
 
 const loaderFaq = loaderGroups
   .map((group, index) => {
@@ -429,7 +517,7 @@ const loaderFaq = loaderGroups
     const verb = group.ports.length === 1 ? "asks" : "ask";
     const tail =
       index === loaderGroups.length - 1 && loaderGroups.length > 1
-        ? `, which covers all four`
+        ? `, which covers all ${liveCountWord}`
         : "";
     return `${names} ${verb} for ${group.value}${tail}`;
   })
@@ -442,11 +530,11 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Do existing IDs, schematics and datapacks still work?",
-    a: "Namespaced IDs are preserved, including create:, createaddition: and railways:, so blocks, items, fluids and recipes keep their identifiers. Create Refabricated also reads legacy Create fluid NBT and old deployer item NBT from 1.20.1 structures and schematics. Fresh Fabric worlds and datapacks are supported.",
+    a: "Namespaced IDs are preserved, including create:, createaddition:, railways: and Mekanism's mekanism, mekanismgenerators, mekanismadditions and mekanismtools namespaces, with mod ids matching upstream. Create Refabricated also reads legacy Create fluid NBT and old deployer item NBT from 1.20.1 structures and schematics. Fresh Fabric worlds and datapacks are supported; NeoForge worlds are not migrated.",
   },
   {
     q: "What do I need to install?",
-    a: `Minecraft ${baseValue("Minecraft")}, Java ${baseValue("Java")}, Fabric Loader and Fabric API ${baseValue("Fabric API")}. ${plainName(cca)} and ${plainName(snr)} also need ${create.name} ${create.version}. Fabric Loader: ${loaderFaq}. Everything else — Porting Lib, Ponder, Flywheel, Registrate, Titanium, Graft, the Energy API and friends — is bundled inside the jars.`,
+    a: `Minecraft ${baseValue("Minecraft")}, Java ${baseValue("Java")}, Fabric Loader and Fabric API ${baseValue("Fabric API")}. ${plainName(cca)} and ${plainName(snr)} also need ${create.name} ${create.version}. Fabric Loader: ${loaderFaq}. Everything else — Porting Lib, Ponder, Flywheel, Registrate, Titanium, Graft, Mekanism's Generators, Additions and Tools modules, the Energy API and friends — is bundled inside the jars.`,
   },
   {
     q: "Is Quilt supported?",
@@ -454,7 +542,15 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "What about Mekanism?",
-    a: "Mekanism Refabricated is in development. There is no public release, version number or download yet. It is the next project on the workbench; watch the GitHub org for the first release.",
+    a: `Mekanism Refabricated is live at version ${mek.version}: all four modules — Mekanism, Generators, Additions and Tools — ship in one jar and need Fabric API only. It runs on Minecraft ${requirementOf(mek, "Minecraft")}, Java ${requirementOf(mek, "Java")}, Fabric Loader ${requirementOf(mek, "Fabric Loader")} and Fabric API ${requirementOf(mek, "Fabric API")}. The port is MIT-licensed and builds on Fatin-Ishraq's Fabric port.`,
+    links: [
+      { label: `Release ${mek.releaseTag}`, url: releaseLink(mek) },
+      {
+        label: "Fatin-Ishraq/mekanism-fabric",
+        url:
+          mek.credit?.url ?? "https://github.com/Fatin-Ishraq/mekanism-fabric",
+      },
+    ],
   },
 ];
 
@@ -492,6 +588,13 @@ export const upstreamCredits: Credit[] = [
   },
 ];
 
+/** Base-port attribution rendered under the upstream credits and in the Mekanism dialog. */
+export const basePortCredit = {
+  text: "Mekanism Refabricated builds on Fatin-Ishraq's MIT-licensed Fabric port, updated to 10.7.20 and repackaged by The Refabricators.",
+  url: "https://github.com/Fatin-Ishraq/mekanism-fabric",
+  label: "Fatin-Ishraq/mekanism-fabric",
+};
+
 export const navLinks = [
   { label: "Mods", href: "#mods" },
   { label: "Loadout", href: "#loadout" },
@@ -510,7 +613,7 @@ export function loadoutPayload() {
       name: p.name,
       version: p.version ?? "",
       jar: p.jar ?? "",
-      releaseUrl: p.releasesUrl ?? SITE.orgUrl,
+      releaseUrl: releaseLink(p),
       dependsOn: p.dependsOn as string[],
       needs: loadoutNeed(p),
     })),

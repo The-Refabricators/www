@@ -58,10 +58,6 @@ export function heroBay(): Scene {
     <rect x="0" y="11" width="20" height="1" fill="#0a101b"/>
     <rect x="19" y="0" width="1" height="12" fill="#0a101b"/>
   </pattern>
-  <pattern id="rfBlueprintGrid" width="8" height="8" patternUnits="userSpaceOnUse">
-    <rect x="0" y="0" width="8" height="1" fill="#1c3468"/>
-    <rect x="0" y="0" width="1" height="8" fill="#1c3468"/>
-  </pattern>
   <pattern id="rfBeltChevron" width="16" height="6" patternUnits="userSpaceOnUse">
     <rect x="2" y="0" width="2" height="1" fill="#9a7434"/>
     <rect x="4" y="1" width="2" height="1" fill="#9a7434"/>
@@ -178,17 +174,79 @@ export function heroBay(): Scene {
     s += rect(173 - half + 5, y, (half - 5) * 2, 8, "#7fe4ff", 'opacity=".06"');
   }
 
-  /* ---------------- Mekanism blueprint board ---------------- */
-  s += rect(226, 24, 68, 74, "#8b7a55");
-  s += rect(226, 24, 68, 1, "#c8b382");
-  s += rect(226, 97, 68, 1, "#3d3320");
-  s += rect(226, 24, 1, 74, "#b7a377");
-  s += rect(293, 24, 1, 74, "#3d3320");
-  s += rect(228, 26, 64, 70, "#12224a");
-  s += rect(228, 26, 64, 70, "url(#rfBlueprintGrid)", 'opacity=".85"');
-  s += `<rect x="232" y="30" width="56" height="62" fill="none" stroke="#3d5aa8" stroke-width="1" stroke-dasharray="2 3"/>`;
-  // ghost atom rings (centred at y=51 so the caption clears the dashed frame)
-  const AY = 51;
+  /* ---------------- Mekanism energy core module ---------------- */
+  // soft teal glow on the wall behind the unit
+  s += rect(218, 20, 84, 92, "#3fe0a0", 'opacity=".04"');
+  s += rect(226, 30, 68, 70, "#3fe0a0", 'opacity=".035"');
+  // ceiling cable into the unit
+  s += rect(257, 16, 6, 8, "#132436");
+  s += rect(258, 16, 2, 8, "#2f8f74");
+  s += rect(259, 16, 1, 8, "#7df0c6");
+  s += rect(261, 16, 1, 8, "#0a141f");
+  s += rect(254, 21, 12, 3, "#3a5278");
+  s += rect(254, 21, 12, 1, "#8ea9cc");
+  // blue steel casing with gold corner brackets
+  s += rect(224, 24, 72, 82, "#05080e");
+  s += rect(225, 25, 70, 80, "#243c5c");
+  s += rect(225, 25, 70, 2, "#3f618f");
+  s += rect(225, 25, 2, 80, "#355380");
+  s += rect(225, 103, 70, 2, "#12233a");
+  s += rect(293, 25, 2, 80, "#12233a");
+  for (const [bx, by, hx, hy] of [
+    [225, 25, 1, 1],
+    [284, 25, -1, 1],
+    [225, 102, 1, -1],
+    [284, 102, -1, -1],
+  ] as [number, number, number, number][]) {
+    const x0 = Math.min(bx, bx + hx * 11);
+    const y0 = Math.min(by, by + hy * 3);
+    s += rect(x0, y0, 11, 3, "#e8c35a");
+    const vx = Math.min(bx, bx + hx * 3);
+    const vy = Math.min(by, by + hy * 11);
+    s += rect(vx, vy, 3, 11, "#e8c35a");
+    s += rect(x0, Math.min(by, by + hy), 9, 1, "#fff0b0");
+    s += rect(Math.min(bx, bx + hx), vy, 1, 9, "#fff0b0");
+    s += rect(x0 + 7, Math.max(y0, y0 + hy * 2), 4, 1, "#8a6424");
+    s += rect(Math.max(vx, vx + hx * 2), vy + 7, 1, 4, "#8a6424");
+  }
+
+  // inner chamber + glow
+  s += rect(232, 31, 56, 58, "#081520");
+  s += rect(232, 31, 56, 2, "#050d15");
+  s += rect(232, 31, 1, 58, "#050d15");
+  s += rect(288, 32, 1, 57, "#12283a");
+  s += rect(244, 36, 32, 48, "#0a2430");
+  s += rect(250, 42, 20, 34, "#0d2a35");
+
+  // side energy conduits
+  for (const cx of [235, 277]) {
+    s += rect(cx - 1, 36, 10, 3, "#3a5278");
+    s += rect(cx - 1, 36, 10, 1, "#8ea9cc");
+    s += rect(cx - 1, 81, 10, 3, "#3a5278");
+    s += rect(cx - 1, 81, 10, 1, "#8ea9cc");
+    s += rect(cx, 39, 8, 42, "#102436");
+    s += rect(cx, 39, 1, 42, "#1c3a55");
+    s += rect(cx + 7, 39, 1, 42, "#0a1624");
+    const lineX = cx === 235 ? 237 : 280;
+    s += rect(lineX, 40, 3, 40, "#0f3a33");
+    s += rect(lineX, 40, 1, 40, "#1f8a6c");
+    for (const y of [42, 49, 56, 63, 70, 77]) {
+      s += rect(lineX, y, 3, 2, "#3fe0a0");
+      s += rect(lineX, y, 1, 1, "#c9ffe6");
+    }
+  }
+
+  // octagonal atom chamber
+  s += rect(250, 44, 20, 1, "#1e4258");
+  s += rect(248, 45, 24, 1, "#1e4258");
+  s += rect(246, 46, 28, 27, "#12293a");
+  s += rect(248, 73, 24, 1, "#0c1c2b");
+  s += rect(250, 74, 20, 1, "#0a1826");
+  s += rect(246, 46, 1, 27, "#1e4258");
+  s += rect(247, 45, 1, 1, "#2b5670");
+  s += rect(273, 46, 1, 27, "#0a1826");
+
+  // atom orbit rings
   const ring = (
     rx: number,
     ry: number,
@@ -197,39 +255,63 @@ export function heroBay(): Scene {
     phase = 0,
   ) => {
     let out = "";
-    const n = 44;
+    const n = 48;
     for (let i = 0; i < n; i++) {
       if (i % skip === phase) continue;
       const t = (i / n) * Math.PI * 2;
       const x = Math.round(260 + rx * Math.cos(t));
-      const y = Math.round(AY + ry * Math.sin(t));
+      const y = Math.round(59 + ry * Math.sin(t));
       out += rect(x, y, 1, 1, color);
     }
     return out;
   };
-  s += ring(13, 13, "#34509a", 3, 0);
-  s += ring(22, 7, "#6f8cff", 2, 0);
-  s += ring(8, 16, "#8f7bf0", 2, 1);
-  // nucleus
-  s += rect(257, AY - 3, 6, 6, "#9d8cff");
-  s += rect(257, AY - 3, 3, 3, "#d9d2ff");
-  s += rect(261, AY, 2, 3, "#6a58c9");
-  s += rect(261, AY - 3, 2, 2, "#5ce0e8");
-  // electrons
-  s += `<g class="rf-ghost-dot rf-ghost-dot--a">${rect(280, AY - 1, 2, 2, "#5ce0e8")}${rect(244, AY + 7, 2, 2, "#5ce0e8")}</g>`;
-  s += `<g class="rf-ghost-dot rf-ghost-dot--b">${rect(257, AY - 18, 2, 2, "#b8f6ff")}${rect(264, AY + 16, 2, 2, "#b8f6ff")}</g>`;
-  s += `<text x="260" y="81" text-anchor="middle" font-family="Silkscreen, monospace" font-size="6" fill="#c7d4ff">MEKANISM</text>`;
-  s += `<text x="260" y="88" text-anchor="middle" font-family="Silkscreen, monospace" font-size="4.5" fill="#8fa4ff">IN DEVELOPMENT</text>`;
-  // pins
-  for (const [px, py] of [
-    [229, 27],
-    [289, 27],
-    [229, 93],
-    [289, 93],
-  ]) {
-    s += rect(px, py, 2, 2, "#e8a33c");
-    s += rect(px, py, 1, 1, "#ffd76e");
-  }
+  s += ring(16, 8, "#2fbf95", 3, 0);
+  s += ring(8, 14, "#7fd8ff", 3, 1);
+
+  // glowing core cube
+  s += rect(246, 45, 28, 28, "#1f8a6c", 'opacity=".25"');
+  s += rect(249, 48, 22, 22, "#3fe0a0", 'opacity=".22"');
+  s += rect(251, 50, 18, 18, "#0f5c46");
+  s += `<g class="rf-core-pulse">`;
+  s += rect(252, 51, 16, 16, "#2fd494");
+  s += rect(254, 53, 12, 12, "#7df0c6");
+  s += rect(256, 55, 8, 8, "#c9ffe6");
+  s += rect(258, 57, 4, 4, "#ffffff");
+  s += `</g>`;
+  s += rect(266, 63, 2, 2, "#1f9a75");
+  s += rect(252, 65, 2, 2, "#1f9a75");
+
+  // gold clamp arms
+  s += rect(256, 38, 8, 6, "#e8c35a");
+  s += rect(256, 38, 8, 1, "#fff0b0");
+  s += rect(256, 43, 8, 1, "#8a6424");
+  s += rect(256, 74, 8, 6, "#e8c35a");
+  s += rect(256, 74, 8, 1, "#fff0b0");
+  s += rect(256, 79, 8, 1, "#8a6424");
+  s += rect(242, 55, 5, 8, "#e8c35a");
+  s += rect(242, 55, 5, 1, "#fff0b0");
+  s += rect(246, 56, 1, 7, "#8a6424");
+  s += rect(273, 55, 5, 8, "#e8c35a");
+  s += rect(273, 55, 5, 1, "#fff0b0");
+  s += rect(273, 56, 1, 7, "#8a6424");
+
+  // electrons and sparks
+  s += `<g class="rf-core-dot rf-core-dot--a">${rect(275, 57, 2, 2, "#7fd8ff")}${rect(243, 63, 2, 2, "#7fd8ff")}</g>`;
+  s += `<g class="rf-core-dot rf-core-dot--b">${rect(259, 44, 2, 2, "#c9ffe6")}${rect(262, 72, 2, 2, "#c9ffe6")}</g>`;
+  s += `<g class="rf-spark rf-spark--6">${rect(247, 48, 2, 2, "#c9ffe6")}</g>`;
+  s += `<g class="rf-spark rf-spark--7">${rect(271, 46, 2, 2, "#7fd8ff")}</g>`;
+  s += `<g class="rf-spark rf-spark--8">${rect(248, 70, 2, 2, "#fff0b0")}</g>`;
+  s += `<g class="rf-spark rf-spark--9">${rect(270, 69, 2, 2, "#c9ffe6")}</g>`;
+
+  // label plate
+  s += rect(236, 91, 48, 12, "#0b1522");
+  s += rect(236, 91, 48, 1, "#1f3a57");
+  s += rect(236, 91, 1, 12, "#1f3a57");
+  s += rect(283, 92, 1, 11, "#050b12");
+  s += rect(239, 96, 2, 2, "#3fe0a0");
+  s += rect(239, 96, 1, 1, "#c9ffe6");
+  s += rect(279, 96, 2, 2, "#7fd8ff");
+  s += `<text x="260" y="99.5" text-anchor="middle" font-family="Silkscreen, monospace" font-size="5.5" fill="#b8ffe4">MEKANISM</text>`;
 
   // wall vent
   s += rect(198, 33, 20, 18, "#0a101b");
@@ -1327,33 +1409,204 @@ export function snrScene(): Scene {
   return { viewBox: "0 0 360 92", defs: bg.defs, body: s };
 }
 
-/* ---- Mekanism card art: 260 x 110 blueprint ---- */
+/* ---- Mekanism card art: 300 x 180 energy core bay ---- */
 export function mekScene(): Scene {
-  let s = "";
-  // blueprint sheet
-  s += rect(14, 8, 232, 94, "#0a1026");
-  s += rect(16, 10, 228, 90, "#101c40");
-  const gridDefs = `
-  <pattern id="rfScMekGrid" width="10" height="10" patternUnits="userSpaceOnUse">
-    <rect x="0" y="0" width="10" height="1" fill="#1b2f66"/>
-    <rect x="0" y="0" width="1" height="10" fill="#1b2f66"/>
-  </pattern>`;
-  s += rect(16, 10, 228, 90, "url(#rfScMekGrid)", 'opacity=".8"');
-  s += `<rect x="22" y="16" width="216" height="78" fill="none" stroke="#3a5cb5" stroke-width="1" stroke-dasharray="4 3"/>`;
-  // corner pins
-  for (const [px, py] of [
-    [17, 11],
-    [241, 11],
-    [17, 97],
-    [241, 97],
-  ]) {
-    s += rect(px, py, 4, 4, "#e8a33c");
-    s += rect(px, py, 2, 2, "#ffd76e");
+  const id = "rfScMek";
+  const bg = roomBg(
+    id,
+    300,
+    180,
+    "#0a1622",
+    "#0d1d2d",
+    "#050b12",
+    22,
+    "#0a1420",
+    "#213c54",
+  );
+  let s = bg.body;
+  const defs =
+    bg.defs +
+    `
+  <clipPath id="${id}-cableL"><rect x="78" y="92" width="36" height="3"/></clipPath>
+  <clipPath id="${id}-cableR"><rect x="182" y="92" width="40" height="3"/></clipPath>
+  `;
+
+  /* ---- upper wall: ceiling beam, conduit and hanging power lines ---- */
+  s += rect(0, 0, 300, 8, "#16273b");
+  s += rect(0, 0, 300, 1, "#3c5478");
+  s += rect(0, 1, 300, 1, "#253b57");
+  s += rect(0, 7, 300, 1, "#0a101b");
+  for (let x = 12; x < 300; x += 24) s += rect(x, 3, 2, 2, "#0c1626");
+  s += rect(0, 12, 300, 6, "#243a55");
+  s += rect(0, 12, 300, 1, "#5b769c");
+  s += rect(0, 17, 300, 1, "#0c1322");
+  for (const x of [30, 132, 218, 286]) {
+    s += rect(x, 11, 4, 8, "#3f5678");
+    s += rect(x, 11, 1, 8, "#8ea9cc");
+    s += rect(x + 3, 11, 1, 8, "#16243a");
   }
-  // concentric ghost rings around the core
+  // wall vents in the upper band
+  for (const vx of [16, 266]) {
+    s += rect(vx, 25, 20, 16, "#0a101b");
+    s += rect(vx, 25, 20, 1, "#1c2b45");
+    for (let i = 0; i < 3; i++) {
+      s += rect(vx + 2, 28 + i * 4, 16, 2, "#1b2a42");
+      s += rect(vx + 2, 28 + i * 4, 16, 1, "#33486a");
+    }
+  }
+  // power drops from the conduit to the core and both machines
+  const drop = (x: number, top: number, bottom: number) => {
+    let out = "";
+    out += rect(x, top, 4, bottom - top, "#132436");
+    out += rect(x + 1, top, 2, bottom - top, "#2f8f74");
+    out += rect(x + 2, top, 1, bottom - top, "#1f8a6c");
+    for (let y = top + 6; y < bottom - 4; y += 14) {
+      out += rect(x + 1, y, 2, 3, "#3fe0a0");
+      out += rect(x + 1, y, 1, 1, "#c9ffe6");
+    }
+    out += rect(x - 2, top + 24, 8, 4, "#3a5278");
+    out += rect(x - 2, top + 24, 8, 1, "#8ea9cc");
+    out += rect(x - 2, top + 27, 8, 1, "#16243a");
+    return out;
+  };
+  s += drop(68, 18, 107);
+  s += drop(148, 18, 64);
+  s += drop(248, 18, 112);
+
+  /* ---- lower scene (local coordinates, shifted onto the floor) ---- */
+  s += `<g transform="translate(0, 54)">`;
+
+  // wall glow behind the core
+  s += rect(94, 14, 112, 88, "#3fe0a0", 'opacity=".045"');
+  s += rect(112, 24, 76, 68, "#3fe0a0", 'opacity=".055"');
+
+  /* ---- left machine block ---- */
+  s += rect(18, 61, 62, 42, "#050b12");
+  s += rect(19, 62, 60, 40, "#1d3350");
+  s += rect(19, 62, 60, 2, "#355380");
+  s += rect(19, 62, 2, 40, "#2b4a70");
+  s += rect(77, 64, 2, 38, "#0e1c2e");
+  s += rect(19, 99, 60, 3, "#0e1c2e");
+  s += rect(19, 62, 60, 5, "#e8c35a");
+  s += rect(19, 62, 60, 1, "#fff0b0");
+  s += rect(19, 66, 60, 1, "#8a6424");
+  s += rect(23, 70, 32, 24, "#07131f");
+  s += rect(23, 70, 32, 1, "#2f5273");
+  s += rect(23, 70, 1, 24, "#2f5273");
+  s += rect(26, 84, 3, 7, "#3fe0a0");
+  s += rect(30, 79, 3, 12, "#7fd8ff");
+  s += rect(34, 82, 3, 9, "#e8c35a");
+  s += rect(38, 76, 3, 15, "#3fe0a0");
+  s += rect(42, 81, 3, 10, "#7df0c6");
+  s += rect(46, 86, 3, 5, "#e8c35a");
+  s += rect(38, 76, 3, 1, "#c9ffe6");
+  s += rect(42, 81, 3, 1, "#c9ffe6");
+  s += rect(30, 79, 3, 1, "#d6fbff");
+  s += rect(59, 72, 4, 4, "#3fe0a0");
+  s += rect(59, 72, 4, 1, "#c9ffe6");
+  s += rect(59, 79, 4, 4, "#7fd8ff");
+  s += rect(59, 79, 4, 1, "#d6fbff");
+  s += rect(59, 86, 4, 4, "#e8c35a");
+  s += rect(59, 86, 4, 1, "#fff0b0");
+  s += rect(59, 93, 14, 2, "#0e1c2e");
+  s += rect(59, 97, 14, 2, "#0e1c2e");
+  s += rect(65, 52, 7, 10, "#132436");
+  s += rect(67, 52, 2, 10, "#2f8f74");
+  s += rect(65, 52, 7, 1, "#3a5278");
+
+  /* ---- right machine block with chemical tank ---- */
+  s += rect(222, 57, 62, 46, "#050b12");
+  s += rect(223, 58, 60, 42, "#1d3350");
+  s += rect(223, 58, 60, 2, "#355380");
+  s += rect(223, 58, 2, 42, "#2b4a70");
+  s += rect(281, 60, 2, 40, "#0e1c2e");
+  s += rect(223, 97, 60, 3, "#0e1c2e");
+  s += rect(223, 58, 60, 5, "#e8c35a");
+  s += rect(223, 58, 60, 1, "#fff0b0");
+  s += rect(223, 62, 60, 1, "#8a6424");
+  // monitor
+  s += rect(228, 67, 24, 22, "#07131f");
+  s += rect(228, 67, 24, 1, "#2f5273");
+  s += rect(228, 67, 1, 22, "#2f5273");
+  s += rect(231, 80, 3, 6, "#3fe0a0");
+  s += rect(235, 76, 3, 10, "#7fd8ff");
+  s += rect(239, 78, 3, 8, "#e8c35a");
+  s += rect(243, 74, 3, 12, "#3fe0a0");
+  s += rect(247, 79, 3, 7, "#7df0c6");
+  s += rect(243, 74, 3, 1, "#c9ffe6");
+  s += rect(235, 76, 3, 1, "#d6fbff");
+  // indicator row
+  s += rect(229, 92, 4, 3, "#3fe0a0");
+  s += rect(236, 92, 4, 3, "#7fd8ff");
+  s += rect(243, 92, 4, 3, "#e8c35a");
+  // chemical tank
+  s += rect(256, 65, 20, 34, "#0e1c2e");
+  s += rect(257, 66, 18, 32, "#2f5273");
+  s += rect(258, 67, 16, 30, "#0b1c2a");
+  s += rect(260, 79, 12, 18, "#2fd494");
+  s += rect(260, 79, 12, 2, "#7df0c6");
+  s += rect(262, 84, 2, 2, "#c9ffe6");
+  s += rect(266, 89, 2, 2, "#c9ffe6");
+  s += rect(261, 93, 2, 2, "#1f9a75");
+  s += rect(259, 68, 2, 28, "#7fd8ff", 'opacity=".3"');
+  s += rect(265, 63, 2, 2, "#9fb2c8");
+  s += rect(256, 65, 20, 1, "#8ea9cc");
+  s += rect(217, 88, 7, 7, "#132436");
+  s += rect(217, 90, 7, 2, "#2f8f74");
+
+  /* ---- center energy core unit ---- */
+  // feed cable from the upper drop
+  s += rect(148, 0, 4, 25, "#132436");
+  s += rect(149, 0, 2, 25, "#2f8f74");
+  s += rect(150, 0, 1, 25, "#1f8a6c");
+  s += rect(144, 8, 12, 3, "#3a5278");
+  s += rect(144, 8, 12, 1, "#8ea9cc");
+  // emitter cap
+  s += rect(142, 24, 16, 9, "#050b12");
+  s += rect(143, 25, 14, 7, "#3a5278");
+  s += rect(143, 25, 14, 1, "#8ea9cc");
+  s += rect(147, 29, 6, 2, "#3fe0a0");
+  s += rect(147, 31, 6, 2, "#1b3350");
+  // plinth
+  s += rect(112, 99, 76, 8, "#050b12");
+  s += rect(114, 96, 72, 6, "#243c5c");
+  s += rect(114, 96, 72, 1, "#3f618f");
+  s += rect(114, 100, 72, 2, "#12233a");
+  s += rect(118, 96, 6, 6, "#e8c35a");
+  s += rect(176, 96, 6, 6, "#e8c35a");
+  s += rect(118, 96, 6, 1, "#fff0b0");
+  s += rect(176, 96, 6, 1, "#fff0b0");
+  // lower housing
+  s += rect(124, 82, 52, 16, "#050b12");
+  s += rect(125, 83, 50, 14, "#243c5c");
+  s += rect(125, 83, 50, 1, "#3f618f");
+  s += rect(125, 88, 50, 3, "#e8c35a");
+  s += rect(125, 88, 50, 1, "#fff0b0");
+  s += rect(125, 90, 50, 1, "#8a6424");
+  for (const vx of [130, 138, 146, 154, 162]) {
+    s += rect(vx, 93, 5, 2, "#0e1c2e");
+  }
+  s += rect(167, 92, 4, 4, "#3fe0a0");
+  s += rect(167, 92, 4, 1, "#c9ffe6");
+  // core chamber frame
+  s += rect(124, 32, 52, 52, "#050b12");
+  s += rect(125, 33, 50, 50, "#1b3350");
+  s += rect(125, 33, 50, 1, "#3f618f");
+  s += rect(125, 33, 50, 5, "#e8c35a");
+  s += rect(125, 33, 50, 1, "#fff0b0");
+  s += rect(125, 37, 50, 1, "#8a6424");
+  s += rect(125, 38, 5, 44, "#e8c35a");
+  s += rect(125, 38, 1, 44, "#fff0b0");
+  s += rect(129, 39, 1, 43, "#8a6424");
+  s += rect(170, 38, 5, 44, "#e8c35a");
+  s += rect(174, 38, 1, 44, "#8a6424");
+  s += rect(170, 38, 1, 44, "#fff0b0");
+  // glass interior
+  s += rect(130, 39, 40, 43, "#07131f");
+  s += rect(132, 41, 36, 39, "#0b2a33");
+  s += rect(138, 47, 24, 27, "#0f3440");
+  // atom rings around the core
   const ring = (
-    cx: number,
-    cy: number,
     rx: number,
     ry: number,
     color: string,
@@ -1361,62 +1614,73 @@ export function mekScene(): Scene {
     phase = 0,
   ) => {
     let out = "";
-    const n = 72;
+    const n = 52;
     for (let i = 0; i < n; i++) {
       if (i % skip === phase) continue;
       const t = (i / n) * Math.PI * 2;
-      const x = Math.round(cx + rx * Math.cos(t));
-      const y = Math.round(cy + ry * Math.sin(t));
-      out += rect(x, y, 2, 2, color);
+      const x = Math.round(150 + rx * Math.cos(t));
+      const y = Math.round(60 + ry * Math.sin(t));
+      out += rect(x, y, 1, 1, color);
     }
     return out;
   };
-  s += ring(130, 54, 52, 32, "#2f4b97", 4, 0);
-  s += ring(130, 54, 42, 26, "#4f6fd0", 3, 0);
-  s += ring(130, 54, 30, 18, "#8f7bf0", 2, 0);
-  s += ring(130, 54, 18, 11, "#b8a8ff", 2, 1);
-  // ghost machine silhouette (dashed boxes)
-  s += `<rect x="196" y="26" width="34" height="58" fill="none" stroke="#4f6fd0" stroke-width="1" stroke-dasharray="3 3"/>`;
-  s += `<rect x="202" y="34" width="22" height="16" fill="none" stroke="#6f8cff" stroke-width="1" stroke-dasharray="2 2"/>`;
-  s += `<rect x="202" y="56" width="22" height="20" fill="none" stroke="#6f8cff" stroke-width="1" stroke-dasharray="2 2"/>`;
-  s += rect(208, 39, 10, 6, "#5ce0e8", 'opacity=".65"');
-  s += rect(206, 61, 4, 4, "#9d8cff", 'opacity=".7"');
-  s += rect(212, 61, 4, 4, "#9d8cff", 'opacity=".4"');
-  s += rect(206, 68, 14, 2, "#6f8cff", 'opacity=".5"');
-  // core
-  s += rect(118, 42, 24, 24, "#4a3ba6");
-  s += rect(120, 44, 20, 20, "#9d8cff");
-  s += rect(122, 46, 10, 8, "#e2dcff");
-  s += rect(136, 56, 4, 8, "#6a58c9");
-  s += rect(126, 50, 8, 8, "#5ce0e8");
-  s += rect(128, 52, 4, 4, "#e6fdff");
-  // energy lines
-  s += rect(102, 53, 16, 2, "#8f7bf0");
-  s += rect(142, 53, 16, 2, "#8f7bf0");
-  s += rect(54, 53, 48, 2, "#4f6fd0");
-  s += rect(180, 53, 16, 2, "#4f6fd0");
-  s += rect(130, 20, 2, 22, "#4f6fd0");
-  s += rect(130, 66, 2, 20, "#4f6fd0");
-  // orbit electrons (animated opacity)
-  s += `<g class="rf-ghost-dot rf-ghost-dot--a">${rect(82, 53, 4, 4, "#5ce0e8")}${rect(174, 53, 4, 4, "#5ce0e8")}${rect(182, 53, 2, 2, "#d6fbff")}${rect(86, 53, 2, 2, "#d6fbff")}</g>`;
-  s += `<g class="rf-ghost-dot rf-ghost-dot--b">${rect(130, 27, 4, 4, "#b8a8ff")}${rect(130, 77, 4, 4, "#b8a8ff")}${rect(128, 54, 2, 2, "#8fe6ff")}</g>`;
-  // measure ticks
-  for (let x = 24; x < 238; x += 12)
-    s += rect(x, 90, 1, x % 24 === 0 ? 5 : 3, "#4f6fd0");
-  // annotations
-  s += rect(28, 24, 26, 2, "#6f8cff");
-  s += rect(28, 29, 18, 2, "#3f5cae");
-  s += rect(28, 34, 22, 2, "#3f5cae");
-  s += rect(28, 74, 20, 2, "#6f8cff");
-  s += rect(28, 79, 14, 2, "#3f5cae");
-  // workbench tag
-  s += rect(60, 14, 56, 13, "#3a2a08");
-  s += rect(61, 15, 54, 11, "#e8a33c");
-  s += rect(61, 15, 54, 1, "#ffd76e");
-  s += `<text x="88" y="23.5" text-anchor="middle" font-family="Silkscreen, monospace" font-size="6.5" fill="#1b1204">ON THE BENCH</text>`;
-  return {
-    viewBox: "0 0 260 110",
-    defs: gridDefs,
-    body: s,
-  };
+  s += ring(17, 9, "#2fbf95", 3, 0);
+  s += ring(8, 15, "#7fd8ff", 3, 1);
+  // glowing core cube (pulses in stepped frames)
+  s += rect(137, 47, 26, 26, "#1f8a6c", 'opacity=".28"');
+  s += rect(140, 50, 20, 20, "#3fe0a0", 'opacity=".22"');
+  s += rect(141, 51, 18, 18, "#0f5c46");
+  s += `<g class="rf-sc-core">`;
+  s += rect(142, 52, 16, 16, "#2fd494");
+  s += rect(144, 54, 12, 12, "#7df0c6");
+  s += rect(146, 56, 8, 8, "#c9ffe6");
+  s += rect(148, 58, 4, 4, "#ffffff");
+  s += `</g>`;
+  s += rect(156, 64, 2, 2, "#1f9a75");
+  s += rect(142, 66, 2, 2, "#1f9a75");
+  // gold clamps
+  s += rect(146, 39, 8, 4, "#e8c35a");
+  s += rect(146, 39, 8, 1, "#fff0b0");
+  s += rect(146, 42, 8, 1, "#8a6424");
+  s += rect(146, 78, 8, 4, "#e8c35a");
+  s += rect(146, 78, 8, 1, "#fff0b0");
+  s += rect(146, 81, 8, 1, "#8a6424");
+  s += rect(130, 56, 4, 8, "#e8c35a");
+  s += rect(130, 56, 4, 1, "#fff0b0");
+  s += rect(133, 57, 1, 7, "#8a6424");
+  s += rect(166, 56, 4, 8, "#e8c35a");
+  s += rect(166, 56, 4, 1, "#fff0b0");
+  s += rect(166, 57, 1, 7, "#8a6424");
+  // electrons
+  s += `<g class="rf-sc-dot rf-sc-dot--a">${rect(166, 58, 2, 2, "#7fd8ff")}${rect(134, 64, 2, 2, "#7fd8ff")}</g>`;
+  s += `<g class="rf-sc-dot rf-sc-dot--b">${rect(149, 45, 2, 2, "#c9ffe6")}${rect(152, 74, 2, 2, "#c9ffe6")}</g>`;
+  // glass shine
+  s += rect(132, 42, 1, 30, "#7fd8ff", 'opacity=".28"');
+  s += rect(133, 42, 1, 8, "#d6fbff", 'opacity=".35"');
+
+  /* ---- cables to the side machines, with a flowing pulse ---- */
+  s += rect(78, 92, 36, 3, "#132436");
+  s += rect(78, 93, 36, 1, "#2f8f74");
+  s += `<g clip-path="url(#${id}-cableL)"><g class="rf-sc-flow">${rect(74, 92, 6, 3, "#3fe0a0")}${rect(75, 92, 2, 1, "#eafff6")}</g></g>`;
+  s += rect(182, 92, 40, 3, "#132436");
+  s += rect(182, 93, 40, 1, "#2f8f74");
+  s += `<g clip-path="url(#${id}-cableR)"><g class="rf-sc-flow rf-sc-flow--rev">${rect(224, 92, 6, 3, "#3fe0a0")}${rect(226, 92, 2, 1, "#eafff6")}</g></g>`;
+  // cable sockets at the machine housings
+  for (const sx of [76, 180, 219]) {
+    s += rect(sx, 90, 4, 7, "#3a5278");
+    s += rect(sx, 90, 4, 1, "#8ea9cc");
+  }
+
+  // floor reflections
+  s += rect(140, 106, 20, 4, "#3fe0a0", 'opacity=".2"');
+  s += rect(146, 108, 8, 2, "#7df0c6", 'opacity=".14"');
+  s += rect(36, 105, 18, 3, "#3fe0a0", 'opacity=".12"');
+  s += rect(242, 105, 18, 3, "#3fe0a0", 'opacity=".12"');
+
+  // sparks around the core
+  s += `<g class="rf-sc-spark">${rect(131, 47, 2, 2, "#c9ffe6")}${rect(168, 45, 2, 2, "#7fd8ff")}${rect(133, 72, 2, 2, "#fff0b0")}${rect(166, 70, 2, 2, "#c9ffe6")}</g>`;
+
+  s += `</g>`;
+
+  return { viewBox: "0 0 300 180", defs, body: s };
 }

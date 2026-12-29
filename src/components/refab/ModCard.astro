@@ -1,6 +1,10 @@
 ---
 import Icon from "./Icon.astro";
-import { cardRequirement, type ModPort } from "../../data/refabricators";
+import {
+  cardRequirement,
+  releaseLink,
+  type ModPort,
+} from "../../data/refabricators";
 import { asset } from "../../lib/url";
 import {
   ccaScene,
@@ -13,11 +17,10 @@ import {
 
 interface Props {
   port: ModPort;
-  size: "feature" | "standard" | "wide" | "ghost";
+  size: "feature" | "standard" | "wide" | "showcase";
 }
 
 const { port, size } = Astro.props;
-const live = port.status === "live";
 
 const scenes: Record<string, Scene> = {
   create: createScene(),
@@ -29,157 +32,88 @@ const scenes: Record<string, Scene> = {
 const scene = scenes[port.id];
 ---
 
-{
-  live ? (
-    <article class="rf-card" data-mod={port.id} data-size={size}>
-      <div class="rf-card__art">
-        <svg
-          class="rf-card__scene"
-          viewBox={scene.viewBox}
-          shape-rendering="crispEdges"
-          aria-hidden="true"
-          set:html={scene.defs + scene.body}
-        />
-        <span
-          class="rf-version rf-card__version"
-          aria-label={`Version ${port.version}`}
-        >
-          v{port.version}
-        </span>
-      </div>
-      <div class="rf-card__body">
-        <div class="rf-card__top">
-          <div class="rf-card__id">
-            <span class="rf-medallion">
-              <img
-                src={asset(port.logo.src)}
-                alt=""
-                width="52"
-                height="52"
-                loading="lazy"
-                decoding="async"
-              />
-            </span>
-            <div class="rf-card__heading">
-              <p class="rf-card__status">
-                <span class="rf-led rf-led--live" aria-hidden="true" />
-                <span>Live on Fabric 1.21.1</span>
-              </p>
-              <h3 class="rf-card__name">{port.name}</h3>
-            </div>
-          </div>
-        </div>
-
-        <p class="rf-card__desc">{port.description}</p>
-
-        <ul class="rf-chips" aria-label="Highlights">
-          {port.features.map((feature) => (
-            <li>{feature}</li>
-          ))}
-        </ul>
-
-        <p class="rf-card__req">
-          <span class="rf-reqtag">Requires</span>
-          <span>{cardRequirement(port)}</span>
-        </p>
-
-        <div class="rf-card__actions">
-          <button
-            class="rf-btn rf-btn--accent rf-btn--sm"
-            type="button"
-            data-dialog-open={port.id}
-            aria-haspopup="dialog"
-            aria-controls={`dlg-${port.id}`}
-          >
-            Details
-            <Icon name="arrow-right" size={13} />
-          </button>
-          <a
-            class="rf-linkbtn"
-            href={port.releasesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Release
-            <Icon name="external" size={12} />
-            <span class="rf-sr">of {port.name} (opens in a new tab)</span>
-          </a>
-          <a
-            class="rf-linkbtn"
-            href={port.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Source
-            <Icon name="external" size={12} />
-            <span class="rf-sr">
-              repository of {port.name} (opens in a new tab)
-            </span>
-          </a>
-        </div>
-      </div>
-    </article>
-  ) : (
-    <article
-      class="rf-card rf-card--ghost"
-      data-mod={port.id}
-      data-size="ghost"
+<article class="rf-card" data-mod={port.id} data-size={size}>
+  <div class="rf-card__art">
+    <svg
+      class="rf-card__scene"
+      viewBox={scene.viewBox}
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+      set:html={scene.defs + scene.body}
+    />
+    <span
+      class="rf-version rf-card__version"
+      aria-label={`Version ${port.version}`}
     >
-      <div class="rf-card__art">
-        <svg
-          class="rf-card__scene"
-          viewBox={scene.viewBox}
-          shape-rendering="crispEdges"
-          aria-hidden="true"
-          set:html={scene.defs + scene.body}
-        />
-      </div>
-      <div class="rf-card__body">
-        <p class="rf-card__status rf-card__status--dev">
-          <span class="rf-led rf-led--dev" aria-hidden="true" />
-          <span>In development · on the workbench</span>
-        </p>
-        <h3 class="rf-card__name rf-card__name--lg">{port.name}</h3>
-        <p class="rf-card__desc">
-          Mekanism is the next mod on the workbench. Mekanism Refabricated is an
-          unofficial Fabric 1.21.1 port in development — there is no public
-          release, version or download yet.
-        </p>
-        <ul class="rf-ghost__steps" aria-label="Status">
-          <li>
-            <span>01</span> Blueprint on the wall
-          </li>
-          <li>
-            <span>02</span> Port in progress
-          </li>
-          <li>
-            <span>03</span> Release: not yet
-          </li>
-        </ul>
-        <p class="rf-card__req">
-          <span class="rf-reqtag rf-reqtag--dev">Status</span>
-          <span>
-            No public release yet. Watch the GitHub org for the first build.
-          </span>
-        </p>
-        <div class="rf-card__actions">
-          <a
-            class="rf-btn rf-btn--ghost rf-btn--sm"
-            href={port.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="github" size={16} />
-            Follow the org
-            <Icon name="external" size={12} />
-            <span class="rf-sr">(opens in a new tab)</span>
-          </a>
-          <span class="rf-locktag">
-            <Icon name="lock" size={13} />
-            Not selectable in the loadout yet
-          </span>
+      v{port.version}
+    </span>
+  </div>
+  <div class="rf-card__body">
+    <div class="rf-card__top">
+      <div class="rf-card__id">
+        <span class="rf-medallion">
+          <img
+            src={asset(port.logo.src)}
+            alt=""
+            width="52"
+            height="52"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+        <div class="rf-card__heading">
+          <p class="rf-card__status">
+            <span class="rf-led rf-led--live" aria-hidden="true"></span>
+            <span>Live on Fabric 1.21.1</span>
+          </p>
+          <h3 class="rf-card__name">{port.name}</h3>
         </div>
       </div>
-    </article>
-  )
-}
+    </div>
+
+    <p class="rf-card__desc">{port.description}</p>
+
+    <ul class="rf-chips" aria-label="Highlights">
+      {port.features.map((feature) => <li>{feature}</li>)}
+    </ul>
+
+    <p class="rf-card__req">
+      <span class="rf-reqtag">Requires</span>
+      <span>{cardRequirement(port)}</span>
+    </p>
+
+    <div class="rf-card__actions">
+      <button
+        class="rf-btn rf-btn--accent rf-btn--sm"
+        type="button"
+        data-dialog-open={port.id}
+        aria-haspopup="dialog"
+        aria-controls={`dlg-${port.id}`}
+      >
+        Details
+        <Icon name="arrow-right" size={13} />
+      </button>
+      <a
+        class="rf-linkbtn"
+        href={releaseLink(port)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Release
+        <Icon name="external" size={12} />
+        <span class="rf-sr">of {port.name} (opens in a new tab)</span>
+      </a>
+      <a
+        class="rf-linkbtn"
+        href={port.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Source
+        <Icon name="external" size={12} />
+        <span class="rf-sr">repository of {port.name} (opens in a new tab)</span
+        >
+      </a>
+    </div>
+  </div>
+</article>

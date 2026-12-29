@@ -17,7 +17,8 @@ import { SITE, faqs } from "../../data/refabricators";
           Questions, answered plainly.
         </h2>
         <p class="rf-sechead__desc">
-          What these ports are, what they need, and where Mekanism stands.
+          What these ports are, what they need, and how to get them running on
+          Fabric 1.21.1.
         </p>
       </header>
 
@@ -59,7 +60,24 @@ import { SITE, faqs } from "../../data/refabricators";
               <span class="rf-faq-item__mark" aria-hidden="true" />
             </summary>
             <div class="rf-faq-item__a">
-              <p>{item.a}</p>
+              <p>
+                {item.a}
+                {item.links?.map((link) => (
+                  <>
+                    {" "}
+                    <a
+                      class="rf-faq__link"
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label}
+                      <Icon name="external" size={11} />
+                      <span class="rf-sr">(opens in a new tab)</span>
+                    </a>
+                  </>
+                ))}
+              </p>
             </div>
           </details>
         ))

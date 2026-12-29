@@ -1,7 +1,12 @@
 ---
 import BrandMark from "./BrandMark.astro";
 import Icon from "./Icon.astro";
-import { SITE, navLinks, upstreamCredits } from "../../data/refabricators";
+import {
+  SITE,
+  basePortCredit,
+  navLinks,
+  upstreamCredits,
+} from "../../data/refabricators";
 ---
 
 <footer class="rf-footer">
@@ -62,6 +67,14 @@ import { SITE, navLinks, upstreamCredits } from "../../data/refabricators";
           ))
         }
       </ul>
+      <p class="rf-footer__basecredit">
+        {basePortCredit.text}
+        <a href={basePortCredit.url} target="_blank" rel="noopener noreferrer">
+          {basePortCredit.label}
+          <Icon name="external" size={11} />
+          <span class="rf-sr">(opens in a new tab)</span>
+        </a>
+      </p>
       <p class="rf-footer__fine">
         Mod names, logos and original artwork belong to their respective authors
         and are used here to identify the ports.

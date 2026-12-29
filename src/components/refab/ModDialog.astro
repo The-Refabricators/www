@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import {
   externalDependencies,
+  releaseLink,
   requirementsFor,
   type ModPort,
 } from "../../data/refabricators";
@@ -56,8 +57,44 @@ const titleId = `dlg-${port.id}-title`;
     <div class="rf-dialog__body">
       <section class="rf-dialog__section">
         <h4 class="rf-dialog__h">Overview</h4>
-        {port.overview.map((paragraph) => <p>{paragraph}</p>)}
+        <div class="rf-dialog__prose">
+          {
+            port.emblem && (
+              <figure class="rf-dialog__emblem">
+                <img
+                  src={asset(port.emblem.src)}
+                  alt={port.emblem.alt}
+                  width={port.emblem.width}
+                  height={port.emblem.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            )
+          }
+          {port.overview.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
       </section>
+
+      {
+        port.credit && (
+          <section class="rf-dialog__credit" aria-label={port.credit.label}>
+            <span class="rf-dialog__credit-tag">{port.credit.label}</span>
+            <p>
+              {port.credit.text}{" "}
+              <a
+                href={port.credit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {port.credit.urlLabel}
+                <Icon name="external" size={11} />
+                <span class="rf-sr">(opens in a new tab)</span>
+              </a>
+            </p>
+          </section>
+        )
+      }
 
       <div class="rf-dialog__grid">
         <section class="rf-dialog__section">
@@ -125,14 +162,17 @@ const titleId = `dlg-${port.id}-title`;
           <code>{port.jar}</code>
         </p>
         <p class="rf-dialog__fine">
-          Fresh Fabric worlds and datapacks are supported.
+          {
+            port.installFineprint ??
+              "Fresh Fabric worlds and datapacks are supported."
+          }
         </p>
       </section>
 
       <footer class="rf-dialog__actions">
         <a
           class="rf-btn rf-btn--accent rf-btn--sm"
-          href={port.releasesUrl}
+          href={releaseLink(port)}
           target="_blank"
           rel="noopener noreferrer"
         >

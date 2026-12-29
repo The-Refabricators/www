@@ -185,7 +185,9 @@ function renderLoadout() {
   if (crateCountEl) {
     crateCountEl.textContent = `${ids.length} ${ids.length === 1 ? "item" : "items"}`;
   }
-  if (slotCountEl) slotCountEl.textContent = `${ids.length} / 4 slots`;
+  if (slotCountEl) {
+    slotCountEl.textContent = `${ids.length} / ${data.mods.length} slots`;
+  }
 
   presetBtns.forEach((btn) => {
     const preset = data.presets.find((p) => p.id === btn.dataset.preset);

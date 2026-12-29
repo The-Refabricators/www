@@ -2,9 +2,11 @@
 import Icon from "./Icon.astro";
 import {
   baseStack,
+  liveCountWord,
   livePorts,
   loadoutNeed,
   presets,
+  releaseLink,
 } from "../../data/refabricators";
 import { asset } from "../../lib/url";
 
@@ -32,7 +34,9 @@ const initial = livePorts.filter((p) => p.id === "create");
       <div class="rf-panel rf-workbench">
         <div class="rf-workbench__head">
           <h3 class="rf-panel__title">Pick your ports</h3>
-          <span class="rf-workbench__count" data-slot-count>1 / 4 slots</span>
+          <span class="rf-workbench__count" data-slot-count
+            >1 / {livePorts.length} slots</span
+          >
         </div>
 
         <div class="rf-presets" role="group" aria-label="Quick presets">
@@ -91,27 +95,6 @@ const initial = livePorts.filter((p) => p.id === "create");
               </label>
             ))
           }
-
-          <div
-            class="rf-tile rf-tile--locked"
-            data-mod="mekanism"
-            aria-disabled="true"
-          >
-            <span class="rf-tile__slot rf-tile__slot--ghost" aria-hidden="true">
-              <Icon name="atom" size={26} />
-            </span>
-            <span class="rf-tile__main">
-              <span class="rf-tile__name">Mekanism Refabricated</span>
-              <span class="rf-tile__meta">In development · no release yet</span>
-              <span class="rf-tile__hint"
-                >On the workbench — not selectable yet</span
-              >
-            </span>
-            <span class="rf-tile__lock" aria-hidden="true">
-              <Icon name="lock" size={12} />
-              Locked
-            </span>
-          </div>
         </div>
 
         <p class="rf-workbench__nojs" data-nojs-note>
@@ -121,7 +104,8 @@ const initial = livePorts.filter((p) => p.id === "create");
         </p>
         <p class="rf-workbench__note">
           Removing Create Refabricated also removes the two add-ons that need
-          it. Industrial Foregoing runs on its own. Quilt is not tested.
+          it. Industrial Foregoing and Mekanism run on their own. Quilt is not
+          tested.
         </p>
         <p
           class="rf-sr"
@@ -148,7 +132,8 @@ const initial = livePorts.filter((p) => p.id === "create");
         <div class="rf-crate__body">
           <div class="rf-manifest">
             <h4 class="rf-manifest__h">
-              Base stack <span>newest requirement across all four</span>
+              Base stack
+              <span>newest requirement across all {liveCountWord}</span>
             </h4>
             <ul class="rf-base">
               {
@@ -216,7 +201,7 @@ const initial = livePorts.filter((p) => p.id === "create");
                         <span class="rf-item__needs">{loadoutNeed(port)}</span>
                         <a
                           class="rf-item__link"
-                          href={port.releasesUrl}
+                          href={releaseLink(port)}
                           target="_blank"
                           rel="noopener noreferrer"
                         >

@@ -1,14 +1,14 @@
 ---
 import ModCard from "./ModCard.astro";
 import ModDialog from "./ModDialog.astro";
-import { livePorts, ports } from "../../data/refabricators";
+import { livePorts } from "../../data/refabricators";
 
-const sizes: Record<string, "feature" | "standard" | "wide" | "ghost"> = {
+const sizes: Record<string, "feature" | "standard" | "wide" | "showcase"> = {
   create: "feature",
   "create-additions": "standard",
   "industrial-foregoing": "standard",
   "steam-n-rails": "wide",
-  mekanism: "ghost",
+  mekanism: "showcase",
 };
 ---
 
@@ -20,11 +20,11 @@ const sizes: Record<string, "feature" | "standard" | "wide" | "ghost"> = {
         <span class="rf-sechead__label">Mods</span>
         <span class="rf-sechead__rule" aria-hidden="true"></span>
         <span class="rf-sechead__stat"
-          >4 live on Fabric 1.21.1 · 1 on the workbench</span
+          >5 live on Fabric 1.21.1 · 1 base stack</span
         >
       </p>
       <h2 class="rf-sechead__title" id="mods-title">
-        Four ports live. One on the workbench.
+        Five ports live. One base stack.
       </h2>
       <p class="rf-sechead__desc">
         Each release rebuilds the full upstream content set for Minecraft 1.21.1
@@ -35,7 +35,7 @@ const sizes: Record<string, "feature" | "standard" | "wide" | "ghost"> = {
     </header>
 
     <div class="rf-mods">
-      {ports.map((port) => <ModCard port={port} size={sizes[port.id]} />)}
+      {livePorts.map((port) => <ModCard port={port} size={sizes[port.id]} />)}
     </div>
   </div>
 

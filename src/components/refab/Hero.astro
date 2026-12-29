@@ -1,14 +1,16 @@
 ---
 import Icon from "./Icon.astro";
-import { SITE } from "../../data/refabricators";
+import { SITE, liveCountWord, livePorts } from "../../data/refabricators";
 import { heroBay } from "../../lib/scenes";
 
 const bay = heroBay();
+const portCount = String(livePorts.length).padStart(2, "0");
 const legend = [
   { name: "Create", note: "kinetics & press", color: "#e8a33c" },
   { name: "CCA", note: "FE coil", color: "#4fd6e6" },
   { name: "Industrial Foregoing", note: "laser drill", color: "#6aa5f2" },
   { name: "Steam 'n' Rails", note: "rail & steam", color: "#ef6353" },
+  { name: "Mekanism", note: "energy core", color: "#3fe0a0" },
 ];
 ---
 
@@ -18,10 +20,11 @@ const legend = [
     <div class="rf-hero__copy">
       <div class="rf-hero__readout" data-boot style="--d: 0ms">
         <span class="rf-tag rf-tag--live"
-          ><span class="rf-led rf-led--live"></span>4 ports live</span
+          ><span class="rf-led rf-led--live"></span>{livePorts.length} ports live</span
         >
-        <span class="rf-tag rf-tag--dev"
-          ><span class="rf-led rf-led--dev"></span>1 on the workbench</span
+        <span class="rf-tag rf-tag--amber"
+          ><span class="rf-led rf-led--amber"></span>4 modules in one Mekanism
+          jar</span
         >
         <span class="rf-tag">MC 1.21.1 / Java 21</span>
       </div>
@@ -41,9 +44,9 @@ const legend = [
 
       <p class="rf-hero__lede" data-boot style="--d: 200ms">
         Unofficial ports of Create, Create Crafts &amp; Additions, Industrial
-        Foregoing and Create: Steam 'n' Rails for Minecraft 1.21.1 on Fabric.
-        Blocks, namespaced IDs and recipes stay intact — runtime libraries come
-        bundled in the jar.
+        Foregoing, Create: Steam 'n' Rails and Mekanism for Minecraft 1.21.1 on
+        Fabric. Blocks, namespaced IDs and recipes stay intact — runtime
+        libraries come bundled in the jar.
       </p>
 
       <div class="rf-hero__actions" data-boot style="--d: 260ms">
@@ -62,7 +65,7 @@ const legend = [
           <Icon name="external" size={13} />
         </a>
         <a class="rf-hero__textlink" href="#mods">
-          or browse the four ports
+          or browse the {liveCountWord} ports
           <Icon name="arrow-down" size={13} />
         </a>
       </div>
@@ -70,11 +73,11 @@ const legend = [
       <dl class="rf-stats" data-boot style="--d: 320ms">
         <div class="rf-stats__cell">
           <dt>Ports live on Fabric 1.21.1</dt>
-          <dd>04</dd>
+          <dd>{portCount}</dd>
         </div>
         <div class="rf-stats__cell rf-stats__cell--amber">
-          <dt>On the workbench</dt>
-          <dd>01</dd>
+          <dt>Mekanism modules in one jar</dt>
+          <dd>04</dd>
         </div>
         <div class="rf-stats__cell">
           <dt>Minecraft / Java</dt>
@@ -89,7 +92,7 @@ const legend = [
           <div class="rf-bay__hud">
             <span class="rf-bay__chip">
               <span class="rf-led rf-led--live"></span>
-              Bay B-1 · 4 lines running
+              Bay B-1 · {livePorts.length} lines running
             </span>
           </div>
           <svg
@@ -97,7 +100,7 @@ const legend = [
             viewBox={bay.viewBox}
             shape-rendering="crispEdges"
             role="img"
-            aria-label="Pixel-art cutaway of a machine bay: a brass cog drives a mechanical press on a conveyor, a Tesla coil crackles with electric arcs, an Industrial Foregoing laser drill bores into an ore block, a crimson steam locomotive waits at a semaphore, and a blue blueprint of an atom hangs on the wall."
+            aria-label="Pixel-art cutaway of a machine bay: a brass cog drives a mechanical press on a conveyor, a Tesla coil crackles with electric arcs, an Industrial Foregoing laser drill bores into an ore block, a crimson steam locomotive waits at a semaphore, and a Mekanism energy core glows in a blue-and-gold casing on the wall."
             set:html={bay.defs + bay.body}
           />
         </div>
@@ -113,10 +116,6 @@ const legend = [
                 </li>
               ))
             }
-            <li class="is-ghost">
-              <i aria-hidden="true"></i>
-              <span>Mekanism <em>blueprint, in development</em></span>
-            </li>
           </ul>
         </figcaption>
       </figure>

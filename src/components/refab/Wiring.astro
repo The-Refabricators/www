@@ -1,8 +1,8 @@
 ---
-import Icon from "./Icon.astro";
 import {
   baseValue,
   joinNames,
+  liveCountWord,
   loaderMin,
   plainName,
   portById,
@@ -33,7 +33,6 @@ const stageNodes: {
   cls: string;
   chip: string;
   need: string;
-  ghost?: boolean;
   aria: string;
 }[] = [
   {
@@ -72,17 +71,16 @@ const stageNodes: {
     key: "mek",
     port: mek,
     cls: "rf-node--mek",
-    chip: "In development",
-    need: "Not wired yet · on the workbench",
-    ghost: true,
-    aria: `${mek.name}, in development, no public release yet`,
+    chip: v(mek),
+    need: "Standalone · needs Fabric API",
+    aria: `${mek.name} ${mek.version}, standalone, needs Fabric API`,
   },
 ];
 
-const stageLabel = `Dependency schematic. Fabric API ${fabricApi}, Minecraft ${minecraft} and Java ${java} form the base. ${create.name} ${create.version} and ${fore.name} ${fore.version} sit on that base. ${cca.name} ${cca.version} and ${snr.name} ${snr.version} require ${create.name}. ${mek.name} is in development and not wired yet.`;
-const treeLabel = `Dependency tree. Fabric API ${fabricApi}, Minecraft ${minecraft}, Java ${java} and Fabric Loader form the base. ${create.name} ${create.version} branches to ${cca.name} ${cca.version} and ${snr.name} ${snr.version}. ${fore.name} ${fore.version} is standalone on the base. ${mek.name} is in development.`;
+const stageLabel = `Dependency schematic. Fabric API ${fabricApi}, Minecraft ${minecraft} and Java ${java} form the base. ${create.name} ${create.version}, ${fore.name} ${fore.version} and ${mek.name} ${mek.version} sit on that base. ${cca.name} ${cca.version} and ${snr.name} ${snr.version} require ${create.name}.`;
+const treeLabel = `Dependency tree. Fabric API ${fabricApi}, Minecraft ${minecraft}, Java ${java} and Fabric Loader form the base. ${create.name} ${create.version} branches to ${cca.name} ${cca.version} and ${snr.name} ${snr.version}. ${fore.name} ${fore.version} and ${mek.name} ${mek.version} are standalone on the base.`;
 const treeNote = `Newest requirements shown — they satisfy every port. Fabric Loader ${loader} covers every port; ${loaderMin.value} is enough for ${loaderLowerNames}. Quilt: not tested.`;
-const hint = `Hover, focus or tap a module to trace its wires. Click or press Enter to pin; click again or Escape to clear. Fabric Loader ${loader} covers all four — ${loaderMin.value} is enough for ${loaderLowerNames}.`;
+const hint = `Hover, focus or tap a module to trace its wires. Click or press Enter to pin; click again or Escape to clear. Fabric Loader ${loader} covers all ${liveCountWord} — ${loaderMin.value} is enough for ${loaderLowerNames}.`;
 ---
 
 <section class="rf-section" id="wiring" aria-labelledby="wiring-title">
@@ -93,14 +91,14 @@ const hint = `Hover, focus or tap a module to trace its wires. Click or press En
         <span class="rf-sechead__label">Wiring</span>
         <span class="rf-sechead__rule" aria-hidden="true"></span>
         <span class="rf-sechead__stat"
-          >Create is the hub · Industrial Foregoing runs standalone</span
+          >Create is the hub · Industrial Foregoing and Mekanism run standalone</span
         >
       </p>
       <h2 class="rf-sechead__title" id="wiring-title">What needs what.</h2>
       <p class="rf-sechead__desc">
         Every port plugs into the same Minecraft {minecraft}, Java {java} and Fabric
         API base. Create Refabricated sits in the middle because both Create add-ons
-        depend on it; Industrial Foregoing wires straight in.
+        depend on it; Industrial Foregoing and Mekanism wire straight in.
       </p>
     </header>
 
@@ -117,7 +115,7 @@ const hint = `Hover, focus or tap a module to trace its wires. Click or press En
           {
             stageNodes.map((node) => (
               <div
-                class={`rf-node ${node.cls}${node.ghost ? " rf-node--ghost" : ""}`}
+                class={`rf-node ${node.cls}`}
                 data-node={node.key}
                 data-mod={node.port.id}
                 tabindex="0"
@@ -127,24 +125,16 @@ const hint = `Hover, focus or tap a module to trace its wires. Click or press En
               >
                 <div class="rf-node__top">
                   <span class="rf-node__slot">
-                    {node.ghost ? (
-                      <Icon name="atom" size={22} />
-                    ) : (
-                      <img
-                        src={asset(node.port.logo.src)}
-                        alt=""
-                        width="36"
-                        height="36"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
+                    <img
+                      src={asset(node.port.logo.src)}
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </span>
-                  <span
-                    class={`rf-version rf-version--sm${node.ghost ? " rf-version--dev" : ""}`}
-                  >
-                    {node.chip}
-                  </span>
+                  <span class="rf-version rf-version--sm">{node.chip}</span>
                 </div>
                 <h3 class="rf-node__name">{node.port.shortName}</h3>
                 <p class="rf-node__need">{node.need}</p>
@@ -223,7 +213,9 @@ const hint = `Hover, focus or tap a module to trace its wires. Click or press En
             <div class="rf-bus__api">
               <span class="rf-bus__tag">Base bus</span>
               <strong>Fabric API {fabricApi}</strong>
-              <span class="rf-bus__note">one API for all four ports</span>
+              <span class="rf-bus__note"
+                >one API for all {liveCountWord} ports</span
+              >
             </div>
             <div class="rf-bus__row">
               <div class="rf-bus__cell">
@@ -258,7 +250,9 @@ const hint = `Hover, focus or tap a module to trace its wires. Click or press En
               loader
             }</strong
           >
-          <span>Fabric API {fabricApi} — one API for all four ports</span>
+          <span
+            >Fabric API {fabricApi} — one API for all {liveCountWord} ports</span
+          >
         </div>
 
         <ul class="rf-tree">
@@ -350,20 +344,25 @@ const hint = `Hover, focus or tap a module to trace its wires. Click or press En
               <span class="rf-version rf-version--sm">{v(fore)}</span>
             </div>
           </li>
-          <li class="rf-tree__item rf-tree__item--ghost" data-mod="mekanism">
+          <li class="rf-tree__item" data-mod="mekanism">
             <div class="rf-tree__card">
-              <span class="rf-node__slot rf-node__slot--ghost">
-                <Icon name="atom" size={22} />
+              <span class="rf-node__slot">
+                <img
+                  src={asset(mek.logo.src)}
+                  alt=""
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <div class="rf-tree__text">
                 <span class="rf-tree__name">{mek.name}</span>
                 <span class="rf-tree__meta"
-                  >In development · not wired yet · no release</span
+                  >Standalone · needs only Fabric API</span
                 >
               </div>
-              <span class="rf-version rf-version--sm rf-version--dev"
-                >In dev</span
-              >
+              <span class="rf-version rf-version--sm">{v(mek)}</span>
             </div>
           </li>
         </ul>

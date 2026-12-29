@@ -1,8 +1,9 @@
 # The Refabricators — website
 
 Source for the official website of The Refabricators: unofficial Fabric 1.21.1
-ports of Create, Create Crafts & Additions, Industrial Foregoing and
-Create: Steam 'n' Rails, with Mekanism Refabricated on the workbench.
+ports of Create, Create Crafts & Additions, Industrial Foregoing,
+Create: Steam 'n' Rails and Mekanism Refabricated. Five live ports, one Fabric
+API base stack.
 
 Live content: hero machine bay, mod cards with accessible detail dialogs, a
 loadout builder with dependency resolution and a copyable install list, a
@@ -39,7 +40,8 @@ bun run check      # astro check (types + templates)
 ```text
 public/
   favicon.svg, apple-touch-icon.png, og.png
-  logos/            optimized official mod logos + Industrial Foregoing GUI shot
+  logos/            optimized official mod logos (incl. Mekanism icon + wordmark)
+                    and the Industrial Foregoing GUI shot
   textures/         deepslate tile background
 src/
   pages/index.astro
@@ -71,17 +73,29 @@ These are derived from those records at build time, so bumping a version in
 - Wiring schematic and mobile tree: versions, requirement labels, "needs"
   lines, base bus values and loader notes. `baseStack` is computed from the
   ports' requirement tables.
-- FAQ answer "What do I need to install?" (base stack, loader groups and
-  add-on dependency versions).
+- FAQ answers "What do I need to install?" (base stack, loader groups and
+  add-on dependency versions) and "What about Mekanism?" (version, loader,
+  Fabric API and release link are pulled from the Mekanism record).
+- Counts in copy such as "five ports" and "all five" come from `livePorts` and
+  `liveCountWord`; hero/bay labels that name Mekanism's four modules are copy.
 
 Still written by hand (update these when a release changes): release tags, jar
 filenames, requirement tables themselves, prose such as `description`,
 `overview`, `installNote`, `features`, optional/bundled lists, the other FAQ
 answers, footer credits and the section descriptions in the Astro components.
 
-Mekanism Refabricated is intentionally marked as in development: it has no
-version, jar or release link and cannot be selected in the loadout builder
-until there is a real release to point to.
+All five ports are live, including Mekanism Refabricated 10.7.20: the single
+jar bundles Mekanism, Generators, Additions and Tools, needs Fabric API only,
+and is a selectable standalone port in the loadout builder and wiring diagram
+(no Create dependency). Optional per-port extras live on the record too:
+`releaseUrl` (specific release page such as Mekanism's release tag),
+`installFineprint` (for example "NeoForge worlds are not migrated"), `credit`
+(the Fatin-Ishraq MIT-licensed base-port attribution shown in the Mekanism
+dialog) and `emblem` (the Mekanism wordmark in the dialog).
+
+Mekanism Refabricated is a port of upstream Mekanism 10.7.20 built on
+Fatin-Ishraq's MIT-licensed Fabric port, updated to 10.7.20 and repackaged by
+The Refabricators. It is not affiliated with or endorsed by the Mekanism team.
 
 ## Hosting, base path and metadata
 
@@ -115,8 +129,12 @@ SITE_URL=https://example.org/ BASE_PATH=/www bun run build
 ## Assets
 
 - Official mod logos and the Industrial Foregoing GUI screenshot were resized
-  from each project's `.github/` artwork (the GUI screenshot is cropped to
-  remove the debug overlay); they belong to their respective authors; see the
-  footer credits.
+  from each project's artwork (the GUI screenshot is cropped to remove the
+  debug overlay). The Mekanism icon and wordmark come from
+  `mekanism-refabricated/media/`. They belong to their respective authors; see
+  the footer credits, including the Fatin-Ishraq base-port credit.
+- The hero machine bay and mod card scenes are original inline pixel art: the
+  Mekanism cells show a live teal/green energy core module and a reactor-bay
+  scene with the atom motif and bundled modules.
 - `public/og.png` (1200 × 630) is a screenshot of the hero in `?og=1` mode — the
   page frames a social card only when the query parameter is exactly `1`.
