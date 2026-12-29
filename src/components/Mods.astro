@@ -12,32 +12,53 @@ import {
 import { asset } from "../lib/url";
 
 const columns = gridColumns(ports.length);
+const dense = columns >= 4;
+const compact = columns === 3;
+
+const cardBody = dense
+  ? "flex flex-1 flex-col gap-2 px-4 pb-3 pt-4.5"
+  : compact
+    ? "flex flex-1 flex-col gap-2.5 px-5 pb-3.5 pt-5.5"
+    : "flex flex-1 flex-col gap-2.5 px-[clamp(20px,2.4vw,30px)] pb-[clamp(14px,1.6vw,18px)] pt-[clamp(22px,2.4vw,30px)] max-[820px]:px-4.5 max-[820px]:pb-3 max-[820px]:pt-5";
+const cardHead = dense ? "flex items-center gap-2.5 min-w-0" : compact ? "flex items-center gap-3 min-w-0" : "flex items-center gap-3.5 min-w-0";
+const slotSize = dense ? "h-11 w-11" : compact ? "h-12 w-12" : "h-13 w-13";
+const logoSize = dense ? "h-8 w-8" : compact ? "h-9 w-9" : "h-10 w-10";
+const nameSize = dense ? "text-[1.12rem]" : "text-[clamp(1.14rem,1.6vw,1.34rem)]";
+const descSize = dense ? "text-[15px]" : "text-base";
+const chipSize = dense ? "px-[7px] py-[3px] text-[10.5px]" : "px-2 py-1 text-[11px]";
+
+const filterChip =
+  "inline-flex min-h-11 cursor-pointer items-center justify-center border-2 border-rule-ink bg-paper px-3.5 font-mono text-[12.5px] font-medium leading-[1.2] tracking-[0.01em] text-paper-soft shadow-[3px_3px_0_#d3c29f] transition-[transform,box-shadow,background-color,color] duration-[80ms] [transition-timing-function:steps(2,end)] hover:bg-paper-2 hover:text-paper-ink active:translate-x-px active:translate-y-px active:shadow-[2px_2px_0_#d3c29f] aria-pressed:border-paper-ink aria-pressed:bg-paper-ink aria-pressed:text-paper aria-pressed:hover:bg-paper-ink aria-pressed:hover:text-paper-2";
 ---
 
-<section class="rf-mods rf-shell" id="mods" aria-labelledby="mods-title">
-  <header class="rf-sechead">
-    <h2 id="mods-title">Pick your factory.</h2>
-    <p>
+<section
+  class="mx-auto w-full max-w-[1200px] px-[clamp(16px,4vw,36px)] pt-[clamp(24px,3.2vw,40px)]"
+  id="mods"
+  aria-labelledby="mods-title"
+>
+  <header class="max-w-[700px]">
+    <h2 class="font-pixel text-[clamp(1.5rem,2.7vw,2.15rem)] font-bold leading-[1.3] tracking-[-0.005em] text-paper-ink text-balance" id="mods-title">Pick your factory.</h2>
+    <p class="mt-3 max-w-[58ch] text-[17px] leading-[1.62] text-paper-muted max-[620px]:text-base">
       Each port rebuilds the full upstream release on Fabric, keeps its
       namespaced IDs and bundles the libraries it needs.
     </p>
   </header>
 
   <div
-    class="rf-toolbar"
+    class="mt-[clamp(24px,3vw,34px)] flex flex-col gap-3 border-2 border-rule-ink bg-paper-2 p-4 shadow-[5px_5px_0_#d3c29f] max-[520px]:p-3"
     role="search"
     aria-label="Search and filter ports"
     hidden
     data-rf-toolbar
   >
-    <div class="rf-toolbar__row">
-      <div class="rf-search">
-        <label class="rf-sr" for="port-search">Search ports</label>
-        <span class="rf-search__icon" aria-hidden="true">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+      <div class="relative flex flex-[1_1_260px] min-w-0 max-[520px]:basis-full">
+        <label class="sr-only" for="port-search">Search ports</label>
+        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-paper-muted leading-none" aria-hidden="true">
           <Icon name="search" size={14} />
         </span>
         <input
-          class="rf-search__input"
+          class="w-full min-h-11 appearance-none rounded-none border-2 border-rule-ink bg-paper px-3 pl-9 py-2 font-mono text-sm leading-[1.4] text-paper-ink shadow-[inset_2px_2px_0_#e6dac1] placeholder:text-paper-muted placeholder:opacity-100"
           id="port-search"
           type="search"
           name="port-search"
@@ -48,15 +69,15 @@ const columns = gridColumns(ports.length);
           data-rf-search
         />
       </div>
-      <p class="rf-results" aria-live="polite" data-rf-results>
+      <p class="ml-auto shrink-0 font-mono text-[12.5px] leading-[1.5] text-paper-muted" aria-live="polite" data-rf-results>
         {ports.length}
         {ports.length === 1 ? "port" : "ports"}
       </p>
     </div>
-    <div class="rf-filters" role="group" aria-label="Filter by category">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
       <button
         type="button"
-        class="rf-filter"
+        class={filterChip}
         data-rf-filter="all"
         aria-pressed="true">All</button
       >
@@ -64,7 +85,7 @@ const columns = gridColumns(ports.length);
         filters.map((filter) => (
           <button
             type="button"
-            class="rf-filter"
+            class={filterChip}
             data-rf-filter={filter.id}
             aria-pressed="false"
           >
@@ -75,15 +96,15 @@ const columns = gridColumns(ports.length);
     </div>
   </div>
 
-  <div class="rf-empty" hidden data-rf-empty>
-    <p class="rf-empty__text" data-rf-empty-text>No ports match.</p>
-    <button type="button" class="rf-filter rf-empty__clear" data-rf-clear>
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-2 border-rule-ink bg-paper-2 px-4.5 py-4 text-[15.5px] leading-[1.55] text-paper-soft shadow-[5px_5px_0_#d3c29f]" hidden data-rf-empty>
+    <p class="m-0" data-rf-empty-text>No ports match.</p>
+    <button type="button" class={filterChip} data-rf-clear>
       Reset filters
     </button>
   </div>
 
   <div
-    class="rf-grid"
+    class="mt-[clamp(18px,2.2vw,24px)] grid grid-cols-[repeat(var(--rf-cols),minmax(0,1fr))] gap-[clamp(18px,2.4vw,28px)] max-[1200px]:grid-cols-2 max-[820px]:grid-cols-1"
     id="port-grid"
     data-rf-grid
     data-count={ports.length}
@@ -93,7 +114,7 @@ const columns = gridColumns(ports.length);
     {
       ports.map((port) => (
         <article
-          class="rf-card"
+          class="flex min-w-0 flex-col border-2 border-rule-ink border-t-8 border-t-(--accent) bg-paper-2 shadow-[6px_6px_0_#d3c29f] transition-[transform,box-shadow] duration-100 [transition-timing-function:steps(2,end)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_#d3c29f] motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
           id={`port-${port.id}`}
           data-port={port.id}
           data-accent={port.accent}
@@ -101,11 +122,11 @@ const columns = gridColumns(ports.length);
           data-search={searchTextFor(port)}
           style={`--accent:${ACCENTS[port.accent].strip};--accent-ink:${ACCENTS[port.accent].ink}`}
         >
-          <div class="rf-card__body">
-            <div class="rf-card__head">
-              <span class="rf-card__slot">
+          <div class={cardBody}>
+            <div class={cardHead}>
+              <span class={`grid shrink-0 place-items-center border-2 border-rule-ink bg-ink-950 shadow-[inset_0_0_0_1px_#24221f,inset_0_-3px_0_var(--accent),4px_4px_0_#d3c29f] ${slotSize}`}>
                 <img
-                  class="rf-card__logo"
+                  class={`object-contain ${logoSize}`}
                   src={asset(port.logo)}
                   alt=""
                   width="40"
@@ -113,52 +134,58 @@ const columns = gridColumns(ports.length);
                   decoding="async"
                 />
               </span>
-              <div class="rf-card__heading">
-                <p class="rf-card__meta">
-                  <span class="rf-card__version">
-                    <span class="rf-card__dot" aria-hidden="true" />v{
+              <div class="flex min-w-0 flex-col gap-1">
+                <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <span class="inline-flex items-center gap-1.75 font-mono text-[12.5px] font-medium leading-[1.4] tracking-[0.01em] text-(--accent-ink)">
+                    <span class="h-2.25 w-2.25 shrink-0 bg-(--accent) shadow-[0_0_0_1px_#202329]" aria-hidden="true" />v{
                       port.version
                     }
                   </span>
-                  <span class="rf-card__kind">{kindLabelFor(port)}</span>
+                  <span class="relative pl-2.5 font-mono text-[10.5px] uppercase leading-[1.4] tracking-[0.04em] text-paper-muted before:absolute before:left-0 before:top-1/2 before:h-1 before:w-1 before:-translate-y-1/2 before:bg-(--accent) before:shadow-[0_0_0_1px_#202329] before:content-['']">{kindLabelFor(port)}</span>
                 </p>
-                <h3 class="rf-card__name">{port.name}</h3>
+                <h3 class={`font-pixel font-bold leading-[1.3] text-paper-ink text-balance ${nameSize}`}>{port.name}</h3>
               </div>
             </div>
 
-            <p class="rf-card__desc">{port.description}</p>
+            <p class={`max-w-[52ch] leading-[1.62] text-paper-soft ${descSize}`}>{port.description}</p>
 
             <ul
-              class="rf-card__features"
+              class="flex flex-wrap gap-1.5 list-none p-0"
               aria-label={`${port.name} highlights`}
             >
-              {port.features.map((feature) => <li class="rf-chip">{feature}</li>)}
+              {port.features.map((feature) => (
+                <li class={`inline-flex items-center gap-1.5 border-2 border-rule-ink bg-paper font-mono leading-[1.45] text-paper-soft shadow-[2px_2px_0_#d3c29f] before:h-1 before:w-1 before:shrink-0 before:bg-(--accent) before:shadow-[0_0_0_1px_#202329] before:content-[''] ${chipSize}`}>{feature}</li>
+              ))}
             </ul>
 
-            <div class="rf-card__foot">
-              <p class="rf-card__req">{requirementFor(port)}</p>
-              <div class="rf-card__links">
+            <div class="mt-auto flex flex-col gap-1 border-t-2 border-paper-rule pt-3.5">
+              <p class="font-mono text-[12.5px] leading-[1.5] text-paper-muted">{requirementFor(port)}</p>
+              <div class="flex flex-wrap items-center gap-x-6.5 gap-y-0.5 pt-1.5">
                 <a
-                  class="rf-link"
+                  class="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold leading-[1.2] text-paper-ink underline decoration-(--accent) decoration-2 underline-offset-[5px] transition-colors duration-[80ms] [transition-timing-function:steps(2,end)] hover:text-(--accent-ink) hover:decoration-current"
                   href={port.releasesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   Release
-                  <Icon name="external" size={12} />
-                  <span class="rf-sr">
+                  <span class="shrink-0 text-paper-muted group-hover:text-(--accent-ink)">
+                    <Icon name="external" size={12} />
+                  </span>
+                  <span class="sr-only">
                     of {port.name} (opens in a new tab)
                   </span>
                 </a>
                 <a
-                  class="rf-link"
+                  class="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold leading-[1.2] text-paper-ink underline decoration-(--accent) decoration-2 underline-offset-[5px] transition-colors duration-[80ms] [transition-timing-function:steps(2,end)] hover:text-(--accent-ink) hover:decoration-current"
                   href={port.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   Source
-                  <Icon name="external" size={12} />
-                  <span class="rf-sr">
+                  <span class="shrink-0 text-paper-muted group-hover:text-(--accent-ink)">
+                    <Icon name="external" size={12} />
+                  </span>
+                  <span class="sr-only">
                     of {port.name} (opens in a new tab)
                   </span>
                 </a>
@@ -170,7 +197,7 @@ const columns = gridColumns(ports.length);
     }
   </div>
 
-  <p class="rf-grid__note">
+  <p class="mt-4.5 max-w-[60ch] font-mono text-[12.5px] leading-[1.55] text-paper-muted">
     Supported Minecraft versions and exact requirements are listed on each
     release page.
   </p>

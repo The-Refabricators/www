@@ -15,12 +15,14 @@ classic tech mods, including
 
 ## What is this website?
 
-It is a small static [Astro](https://astro.build) site for The Refabricators.
-A calm typographic hero on a neutral charcoal background leads into a stepped
-parchment edge, port cards, a short install guide and a footer with links and
-credits. The only images are the official organization icon, favicons and one
-small official mod mark per card; there are no banners or thumbnails. The
-pixel character comes from Silkscreen type, the stepped edge and the icons.
+It is a small static [Astro](https://astro.build) site for The Refabricators,
+styled with [Tailwind CSS v4](https://tailwindcss.com) utilities and theme
+tokens. A calm typographic hero on a neutral charcoal background leads into a
+stepped parchment edge, port cards, a short install guide and a footer with
+links and credits. The only images are the official organization icon,
+favicons and one small official mod mark per card; there are no banners or
+thumbnails. The pixel character comes from Silkscreen type, the stepped edge
+and the icons.
 
 All content is rendered as static HTML and works without JavaScript. With
 JavaScript enabled, one tiny Astro-bundled module reveals the search and
@@ -53,8 +55,11 @@ Port records live in `src/data/refabricators.ts`: names, versions, descriptions,
 dependencies, feature chips, category ids, small logo paths, repository and
 release links, upstream credits and accent keys, plus the `filters` list, the
 `ACCENTS` palette and the install checklist. Search/filter behaviour lives in
-`src/scripts/port-filter.ts`. All styles are in `src/styles/global.css`; the
-charcoal and parchment tile textures are in `public/textures/`.
+`src/scripts/port-filter.ts`. Styling uses **Tailwind CSS v4** utilities directly
+in the Astro components (via `@tailwindcss/vite`); `src/styles/tailwind.css` is
+only the Tailwind entry with the font imports, `@theme` design tokens and a few
+base rules (focus, selection, reduced motion) — there are no component CSS
+classes. The charcoal and parchment tile textures are in `public/textures/`.
 
 `public/icon.png` is the official The Refabricators icon used for the header
 and footer brand mark; `public/favicon.png` and `public/apple-touch-icon.png`
@@ -149,7 +154,7 @@ src/
   lib/            url.ts (base-aware asset helpers)
   pages/          index.astro
   scripts/        port-filter.ts (search + category filters enhancement)
-  styles/         global.css
+  styles/         tailwind.css (Tailwind v4 entry: fonts, @theme tokens, base rules)
 ```
 
 ## Hosting, base path and metadata

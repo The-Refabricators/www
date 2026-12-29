@@ -1,25 +1,40 @@
 ---
 import Icon from "./Icon.astro";
 import { SITE } from "../data/refabricators";
+
+const btn =
+  "inline-flex min-h-[52px] items-center justify-center gap-2.5 px-5 font-pixel text-[13px] font-bold uppercase leading-[1.2] tracking-[0.02em] text-center border-2 transition-[transform,box-shadow,background-color] duration-[80ms] [transition-timing-function:steps(2,end)] hover:-translate-x-px hover:-translate-y-px active:translate-x-0.5 active:translate-y-0.5 motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0 max-[620px]:w-full";
+const btnBrass =
+  "text-brass-ink bg-brass border-[#140d03] shadow-[inset_3px_3px_0_#ffd98a,inset_-3px_-3px_0_#9a5f14,4px_4px_0_#070706] hover:shadow-[inset_3px_3px_0_#ffd98a,inset_-3px_-3px_0_#9a5f14,5px_5px_0_#070706] active:shadow-[inset_3px_3px_0_#9a5f14,inset_-3px_-3px_0_#ffd98a,1px_1px_0_#070706]";
+const btnSteel =
+  "text-ink-text bg-ink-800 border-[#090908] shadow-[inset_3px_3px_0_#302e29,inset_-3px_-3px_0_#0b0b0a,4px_4px_0_#070706] hover:bg-[#24221f] hover:shadow-[inset_3px_3px_0_#3e3a34,inset_-3px_-3px_0_#0b0b0a,5px_5px_0_#070706] active:shadow-[inset_3px_3px_0_#0b0b0a,inset_-3px_-3px_0_#302e29,1px_1px_0_#070706]";
 ---
 
-<section class="rf-hero" id="top" aria-labelledby="rf-hero-title">
-  <div class="rf-shell rf-hero__inner">
-    <h1 class="rf-hero__title" id="rf-hero-title">
-      <span class="rf-hero__line">The factory floor,</span>{" "}
-      <span class="rf-hero__line">rebuilt for <em>Fabric.</em></span>
+<section
+  class="bg-ink-900 bg-[length:96px_96px] pt-[clamp(40px,5.6vw,84px)] pb-[clamp(48px,6.6vw,96px)] max-[1280px]:pt-[clamp(32px,4.4vw,60px)] max-[1280px]:pb-[clamp(44px,5.4vw,70px)] max-[620px]:pt-[30px] max-[620px]:pb-[54px]"
+  style="background-image: var(--rf-tile);"
+  id="top"
+  aria-labelledby="rf-hero-title"
+>
+  <div class="mx-auto w-full max-w-[1200px] min-w-0 px-[clamp(16px,4vw,36px)]">
+    <h1
+      class="font-pixel text-[clamp(2.25rem,4.9vw,4.3rem)] font-bold leading-[1.16] tracking-[-0.01em] text-ink-text max-[620px]:mt-4.5 max-[620px]:text-[clamp(1.5rem,7.4vw,2.8rem)] max-[620px]:leading-[1.22]"
+      id="rf-hero-title"
+    >
+      <span class="block whitespace-nowrap max-[620px]:inline max-[620px]:whitespace-normal">The factory floor,</span>{" "}
+      <span class="block whitespace-nowrap max-[620px]:inline max-[620px]:whitespace-normal">rebuilt for <em class="not-italic text-brass">Fabric.</em></span>
     </h1>
-    <p class="rf-hero__lede">
+    <p class="mt-6.5 max-w-[52ch] text-lg leading-[1.65] text-ink-soft max-[620px]:mt-5 max-[620px]:text-[16.5px]">
       Unofficial Fabric ports of classic tech mods. Same blocks, recipes and
       namespaced IDs, rebuilt on Fabric with runtime libraries bundled.
     </p>
-    <div class="rf-hero__actions">
-      <a class="rf-btn rf-btn--brass" href="#mods">
+    <div class="mt-7.5 flex flex-wrap items-center gap-3 max-[620px]:mt-6 max-[620px]:flex-col max-[620px]:items-stretch">
+      <a class={`${btn} ${btnBrass}`} href="#mods">
         See the mods
         <Icon name="arrow-down" size={14} />
       </a>
       <a
-        class="rf-btn rf-btn--steel"
+        class={`${btn} ${btnSteel}`}
         href={SITE.orgUrl}
         target="_blank"
         rel="noopener noreferrer"
@@ -27,7 +42,7 @@ import { SITE } from "../data/refabricators";
         <Icon name="github" size={17} />
         GitHub
         <Icon name="external" size={12} />
-        <span class="rf-sr">(opens in a new tab)</span>
+        <span class="sr-only">(opens in a new tab)</span>
       </a>
     </div>
   </div>

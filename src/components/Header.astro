@@ -2,40 +2,49 @@
 import Icon from "./Icon.astro";
 import { SITE, navLinks } from "../data/refabricators";
 import { asset } from "../lib/url";
+
+const brandMark = "h-10 w-10 shrink-0 [image-rendering:pixelated] max-[520px]:h-9 max-[520px]:w-9";
+const brandText =
+  "whitespace-nowrap font-pixel text-[15px] font-bold uppercase leading-none tracking-[0.02em] group-hover:text-brass-hi max-[520px]:text-[clamp(10px,3.25vw,13px)] max-[360px]:text-[10px]";
+const navLink =
+  "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[15px] font-medium leading-none text-ink-soft transition-colors duration-[80ms] [transition-timing-function:steps(2,end)] hover:text-brass-hi hover:underline hover:decoration-2 hover:underline-offset-[5px] max-[520px]:text-[clamp(11px,3.4vw,14px)] max-[360px]:text-[11px] group";
+const navIcon = "shrink-0 text-ink-muted group-hover:text-brass-hi";
 ---
 
-<header class="rf-header">
-  <div class="rf-shell rf-header__bar">
-    <a class="rf-brand" href="#top" aria-label="The Refabricators — back to top">
+<header class="bg-ink-900">
+  <div class="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-3 px-[clamp(16px,4vw,36px)] py-5 max-[520px]:gap-2 max-[520px]:py-3.5">
+    <a class="group inline-flex min-h-11 shrink-0 items-center gap-2.5 text-ink-text max-[520px]:gap-1.5" href="#top" aria-label="The Refabricators — back to top">
       <img
-        class="rf-brand__mark"
+        class={brandMark}
         src={asset("icon.png")}
         alt=""
         width="40"
         height="40"
         decoding="async"
       />
-      <span class="rf-brand__text"
-        ><span class="rf-brand__the">The </span>Refabricators</span
+      <span class={brandText}
+        ><span class="text-brass group-hover:text-brass-hi max-[520px]:hidden">The </span>Refabricators</span
       >
     </a>
-    <nav class="rf-nav" aria-label="Primary">
+    <nav class="flex items-center gap-6 max-[520px]:gap-[clamp(8px,3vw,16px)]" aria-label="Primary">
       {
         navLinks.map((link) => (
-          <a class="rf-nav__link" href={link.href}>
+          <a class={navLink} href={link.href}>
             {link.label}
           </a>
         ))
       }
       <a
-        class="rf-nav__link rf-nav__link--ext"
+        class={navLink}
         href={SITE.orgUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
         GitHub
-        <Icon name="external" size={11} />
-        <span class="rf-sr">(opens in a new tab)</span>
+        <span class={navIcon}>
+          <Icon name="external" size={11} />
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
       </a>
     </nav>
   </div>

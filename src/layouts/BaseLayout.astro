@@ -1,11 +1,5 @@
 ---
-import "@fontsource/silkscreen/latin-700.css";
-import "@fontsource/ibm-plex-sans/latin-400.css";
-import "@fontsource/ibm-plex-sans/latin-500.css";
-import "@fontsource/ibm-plex-sans/latin-600.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
-import "../styles/global.css";
+import "../styles/tailwind.css";
 import { SITE } from "../data/refabricators";
 import { absoluteUrl, asset } from "../lib/url";
 
@@ -56,9 +50,14 @@ const paperTileUrl = asset("textures/parchment.svg");
     <meta name="twitter:image:alt" content={imageAlt} />
   </head>
   <body
+    class="min-h-screen overflow-x-clip bg-ink-900 font-sans text-[17px] font-normal leading-[1.6] text-ink-text antialiased"
     style={`--rf-tile:url('${tileUrl}'); --rf-paper-tile:url('${paperTileUrl}')`}
   >
-    <a class="rf-skip" href="#main">Skip to content</a>
+    <a
+      class="fixed top-2.5 left-3 z-300 inline-flex min-h-11 -translate-y-[200%] items-center border-2 border-brass-ink bg-brass px-4 font-pixel text-xs font-bold uppercase text-brass-ink shadow-[inset_2px_2px_0_#ffd98a,inset_-2px_-2px_0_#9a5f14,4px_4px_0_#070706] focus:translate-y-0 focus:outline-3 focus:outline-focus-dark focus:outline-offset-[3px]"
+      href="#main"
+      >Skip to content</a
+    >
     <slot />
   </body>
 </html>

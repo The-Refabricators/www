@@ -17,7 +17,7 @@ export function initPortFilter(): void {
   const chips = Array.from(
     root.querySelectorAll<HTMLButtonElement>("[data-rf-filter]"),
   );
-  const cards = Array.from(root.querySelectorAll<HTMLElement>(".rf-card"));
+  const cards = Array.from(root.querySelectorAll<HTMLElement>("article[data-port]"));
 
   if (
     !toolbar ||

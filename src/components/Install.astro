@@ -1,62 +1,68 @@
 ---
 import { setupItems } from "../data/refabricators";
+
+const minorHeading = "font-sans text-[17px] font-semibold leading-[1.4] text-paper-ink";
 ---
 
-<section class="rf-install rf-shell" id="install" aria-labelledby="install-title">
-  <header class="rf-sechead">
-    <h2 id="install-title">Install</h2>
-    <p>
+<section
+  class="mx-auto mt-[clamp(46px,5.6vw,76px)] w-full max-w-[1200px] border-t-2 border-paper-ink px-[clamp(16px,4vw,36px)] pt-[clamp(30px,3.8vw,46px)] pb-[clamp(56px,6.8vw,88px)]"
+  id="install"
+  aria-labelledby="install-title"
+>
+  <header class="max-w-[700px]">
+    <h2 class="font-pixel text-[clamp(1.5rem,2.7vw,2.15rem)] font-bold leading-[1.3] tracking-[-0.005em] text-paper-ink text-balance" id="install-title">Install</h2>
+    <p class="mt-2.5 max-w-[58ch] text-[17px] leading-[1.62] text-paper-muted max-[620px]:text-base">
       One Fabric setup. Set up Fabric once, then add the jars you want. Runtime
       libraries are bundled inside each jar.
     </p>
   </header>
 
-  <div class="rf-install__grid">
-    <div class="rf-stack">
-      <h3 class="rf-minor-h">Base setup</h3>
-      <dl class="rf-stack__list">
+  <div class="mt-[clamp(22px,3vw,34px)] grid grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] items-start gap-[clamp(28px,4vw,56px)] max-[820px]:grid-cols-1 max-[820px]:gap-7.5">
+    <div class="max-w-[560px]">
+      <h3 class={minorHeading}>Base setup</h3>
+      <dl class="mt-3 border-2 border-rule-ink bg-paper-2 shadow-[5px_5px_0_#d3c29f]">
         {
           setupItems.map((item) => (
-            <div>
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
+            <div class="flex items-baseline justify-between gap-3.5 border-t-2 border-paper-rule px-3.5 py-2.5 first:border-t-0">
+              <dt class="text-[14.5px] leading-[1.5] text-paper-muted">{item.label}</dt>
+              <dd class="text-right font-mono text-[13.5px] font-medium leading-[1.5] text-paper-ink">{item.value}</dd>
             </div>
           ))
         }
       </dl>
-      <p class="rf-stack__note">
+      <p class="mt-3 font-mono text-xs leading-[1.55] text-paper-muted">
         Each release page lists the supported Minecraft version and exact
         requirements.
       </p>
     </div>
 
-    <ol class="rf-steps-list">
-      <li>
-        <span class="rf-step-no" aria-hidden="true">01</span>
+    <ol class="flex flex-col gap-5.5 list-none p-0">
+      <li class="grid grid-cols-[34px_minmax(0,1fr)] items-start gap-3.5">
+        <span class="grid h-8 w-8 place-items-center bg-paper-ink font-pixel text-[10px] text-paper shadow-[3px_3px_0_#d3c29f]" aria-hidden="true">01</span>
         <div>
-          <h3 class="rf-minor-h">Install Fabric</h3>
-          <p>
+          <h3 class={`${minorHeading} mb-1`}>Install Fabric</h3>
+          <p class="text-[15.5px] leading-[1.62] text-paper-soft">
             Install Fabric Loader and Fabric API for the Minecraft version you
             play, then create a Fabric profile.
           </p>
         </div>
       </li>
-      <li>
-        <span class="rf-step-no" aria-hidden="true">02</span>
+      <li class="grid grid-cols-[34px_minmax(0,1fr)] items-start gap-3.5">
+        <span class="grid h-8 w-8 place-items-center bg-paper-ink font-pixel text-[10px] text-paper shadow-[3px_3px_0_#d3c29f]" aria-hidden="true">02</span>
         <div>
-          <h3 class="rf-minor-h">Drop the jars in mods</h3>
-          <p>
+          <h3 class={`${minorHeading} mb-1`}>Drop the jars in mods</h3>
+          <p class="text-[15.5px] leading-[1.62] text-paper-soft">
             Download the ports you want from their release pages and put the
-            jars in your <code>mods</code> folder. Some add-ons need another
+            jars in your <code class="border border-[#cdbb97] bg-[#e9dec6] px-1.25 py-px font-mono text-[13px] text-paper-ink">mods</code> folder. Some add-ons need another
             port — the requirement line on each card says which.
           </p>
         </div>
       </li>
-      <li>
-        <span class="rf-step-no" aria-hidden="true">03</span>
+      <li class="grid grid-cols-[34px_minmax(0,1fr)] items-start gap-3.5">
+        <span class="grid h-8 w-8 place-items-center bg-paper-ink font-pixel text-[10px] text-paper shadow-[3px_3px_0_#d3c29f]" aria-hidden="true">03</span>
         <div>
-          <h3 class="rf-minor-h">Launch the game</h3>
-          <p>
+          <h3 class={`${minorHeading} mb-1`}>Launch the game</h3>
+          <p class="text-[15.5px] leading-[1.62] text-paper-soft">
             Start Minecraft with the Fabric profile. Fresh Fabric worlds and
             datapacks are supported.
           </p>
