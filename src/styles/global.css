@@ -356,28 +356,8 @@ em {
   min-width: 0;
 }
 
-.rf-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.4;
-  letter-spacing: 0.01em;
-  color: var(--ink-soft);
-}
-
-.rf-kicker::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  background: var(--brass);
-  box-shadow: 0 0 0 1px var(--shadow-dark);
-}
-
 .rf-hero__title {
-  margin-top: 22px;
+  margin-top: 0;
   font-family: var(--font-pixel);
   font-weight: 700;
   font-size: clamp(2.25rem, 4.9vw, 4.3rem);
