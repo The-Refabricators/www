@@ -49,6 +49,31 @@ bun run preview    # preview the production build
 bun run check      # astro check (types + templates)
 ```
 
+## Deploying
+
+The site deploys to Cloudflare Workers as static assets. `wrangler.jsonc` points
+Wrangler at `dist/` and names the Worker `the-refabricators-www`.
+
+Log in to Cloudflare once, then build and deploy from your machine:
+
+```bash
+bunx wrangler login
+bun run deploy
+```
+
+`bun run deploy` runs `bun run build` and then `wrangler deploy`.
+
+GitHub Actions deploys on every push to `develop` and can also be started from
+the Actions tab. Add these repository secrets in Settings > Secrets and
+variables > Actions:
+
+- `CLOUDFLARE_API_TOKEN`: API token created from the Edit Cloudflare Workers
+  template.
+- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account id.
+
+Add a `SITE_URL` repository variable (for example `https://example.org/`) to
+emit canonical and absolute social URLs in workflow builds.
+
 ## Editing content
 
 Port records live in `src/data/refabricators.ts`: names, versions, descriptions,
@@ -142,6 +167,8 @@ page, `#faf3e3` card).
 
 ```text
 .github/          logo.png (title banner), screenshot.png, FUNDING.yml
+  workflows/      deploy.yml (Cloudflare Workers deploy)
+wrangler.jsonc    Cloudflare Workers static assets config
 public/
   icon.png        official The Refabricators icon (brand mark)
   favicon.png, apple-touch-icon.png, og.png
